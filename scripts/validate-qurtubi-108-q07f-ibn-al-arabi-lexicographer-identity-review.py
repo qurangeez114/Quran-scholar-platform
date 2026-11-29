@@ -27,7 +27,7 @@ assert ar["source_url_kind"] == en["source_url_kind"] == "legacy_numeric_source_
 assert "ابن الأعرابي" in ar["anchor"] and "Ibn al-A'rabi" in en["anchor"]
 identity = D["finding"]["identity"]
 assert identity["person_named"] == "Ibn al-A'rabi (ابن الأعرابي), lexicographer"
-assert "محمد بن زياد" in identity["biographical_identification"]
+assert "Muhammad ibn Ziyad" in identity["biographical_identification"]
 assert "543 AH" in identity["distinct_person"]
 assert "الأعرابي and العربي differ" in identity["orthographic_boundary"]
 assert "no transmission route" in D["finding"]["qurtubi_attribution_scope"]
