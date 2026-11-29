@@ -19,4 +19,5 @@ assert d["status"]["live_database"] == "read_only_unchanged"
 assert d["status"]["sql_executed"] is False and d["status"]["pr_merged"] is False
 assert d["status"]["publication"] == "not_published" and d["status"]["holds_cleared"] == 0
 assert len(d["unresolved_holds"]) == 5
+assert d["validation"]["result"] == "PASS"
 print("PASS: Q07-F scan-access checkpoint, source boundary, and hold invariants")
