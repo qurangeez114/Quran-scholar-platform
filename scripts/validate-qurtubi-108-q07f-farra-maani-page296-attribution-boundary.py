@@ -28,7 +28,10 @@ def check():
     assert "vol. 3, printed p. 296" in src["al-Farra, Ma'ani al-Qur'an, IslamWeb digital text"]["locator"]
     assert "vol. 14" in src["Ibn Manzur, Lisan al-Arab, IslamWeb digital text"]["locator"]
     assert "printed p. 219" in src["al-Qurtubi, al-Jami li-Ahkam al-Qur'an, Quranpedia edition-bearing text"]["locator"]
+    note = next(s for s in d["source_anchors"] if "editor's note" in s["source"])
+    assert "note (2)" in note["locator"] and "وفيه تحريف" in note["text"]
     findings = d["findings"]
+    assert "does not establish direct descent" in findings["editorial_note_boundary"]
     assert "unnamed Arabs" in findings["source_layering"]
     assert "does not prove" in findings["identity_boundary"]
     assert "do not establish direct copying" in findings["conclusion"]
