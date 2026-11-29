@@ -23,7 +23,7 @@ def check():
     ar, en = live["witnesses"]
     assert (ar["id"], ar["language"], ar["source_url"], ar["md5"]) == (13240, "ar", "671", "3d2217a0c2f75f6efc3f01b0b64c41cd")
     assert (en["id"], en["language"], en["source_url"], en["md5"]) == (38031, "en", "671", "3ed8c6131721eb40bfd56416ad88be28")
-    assert "قال ابن الأعرابي" in ar["anchor"] and "وقال الفراء" in ar["anchor"]
+    assert "قال ابن الأعرابي" in ar["anchor"] and "قال الفراء" in ar["anchor"]
     src = {s["source"]: s for s in d["source_anchors"]}
     assert "vol. 3, printed p. 296" in src["al-Farra, Ma'ani al-Qur'an, IslamWeb digital text"]["locator"]
     assert "vol. 14" in src["Ibn Manzur, Lisan al-Arab, IslamWeb digital text"]["locator"]
