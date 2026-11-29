@@ -31,7 +31,7 @@ ids = {s["source_id"] for s in D["source_anchors"]}
 assert {"qurtubi_islamweb_108_2", "farra_maani_islamweb_108_2", "lisan_al_arab_nahr_islamweb", "qurtubi_quranpedia_book366_note3"} <= ids
 analysis = D["analysis"]
 assert len(analysis["voice_layers"]) == 2
-assert "unnamed Arabs" in analysis["route_boundary"]
+assert "informants remain unnamed" in analysis["route_boundary"]
 assert analysis["quranic_tafsir_chain"] is False
 assert analysis["qurtubi_adoption"] == "not_established"
 assert len(analysis["observed_variants"]) == 4
