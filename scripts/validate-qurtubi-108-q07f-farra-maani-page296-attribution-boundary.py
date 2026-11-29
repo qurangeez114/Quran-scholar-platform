@@ -31,7 +31,7 @@ def check():
     findings = d["findings"]
     assert "unnamed Arabs" in findings["source_layering"]
     assert "does not prove" in findings["identity_boundary"]
-    assert "does not establish direct copying" in findings["conclusion"]
+    assert "do not establish direct copying" in findings["conclusion"]
     status = d["status"]
     assert status["staging"] == "staged"
     assert status["independent_review"] == "pending"
