@@ -40,7 +40,7 @@ def main() -> None:
     require("No match" in islamweb["result"], "recorded non-finding")
     qurtubi = next(a for a in data["source_anchors"] if a["source"].startswith("Qurtubi"))
     jawhari = next(a for a in data["source_anchors"] if a["source"].startswith("Al-Jawhari"))
-    require("does not identify which Abu Ubayd work" in qurtubi["result"], "report/work boundary")
+    require("does not itself identify which Abu Ubayd work" in qurtubi["result"], "report/work boundary")
     require("separate lexicographic witness" in jawhari["result"], "direct/secondary distinction")
 
     live = data["live_read_only"]
