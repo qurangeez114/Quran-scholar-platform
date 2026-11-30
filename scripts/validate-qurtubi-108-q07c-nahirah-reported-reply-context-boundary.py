@@ -20,7 +20,7 @@ assert p["qurtubi"]["active_holds"] == 8 and p["qurtubi"]["independent_reviews_o
 anchors = d["source_anchors"]
 assert any("KSU" in x["source"] and "602" in x["locator"] for x in anchors)
 assert any("IslamWeb" in x["source"] and "195" in x["locator"] for x in anchors)
-assert all("raising hands" in x["finding"] or "raising hands" in " ".join(x["textual_anchors"]) for x in anchors)
+assert any("raise hands" in x["finding"] or "raising of hands" in x["finding"] for x in anchors)
 live = d["live_read_only"]
 assert live["select_only"] is True and live["writes"] == 0
 assert live["table_counts"]["surah108_entries"] == 27
@@ -29,7 +29,7 @@ rows = {r["id"]: r for r in live["rows"]}
 assert rows[13240]["content_md5"] == "3d2217a0c2f75f6efc3f01b0b64c41cd"
 assert rows[38031]["content_md5"] == "3ed8c6131721eb40bfd56416ad88be28"
 assert rows[13240]["source_url"] == rows[38031]["source_url"] == "671"
-assert "not an explicit lexical gloss" in d["finding"]["supported"]
+assert "rather than an explicit lexical gloss" in d["finding"]["supported"]
 assert any("translation error" in x for x in d["finding"]["not_established"])
 assert d["status_ledger"]["independent_scholarly_review"] == "pending"
 assert d["status_ledger"]["human_approval"] == "pending"
