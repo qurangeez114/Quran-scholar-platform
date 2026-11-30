@@ -23,5 +23,5 @@ assert "waq60479" in scan["archive_url"] and "06_60484.pdf" in scan["volume_6_pd
 assert "not inspected" in scan["access_boundary"]
 assert d["source_access"][1]["locator"] == "volume 6, page 354; page heading identifies al-Kawthar"
 assert "has not been inspected" in d["assessment"]["unresolved"]
-assert "does not establish" in d["assessment"]["limits"]
+assert "cannot establish" in d["assessment"]["limits"]
 print("PASS: T56 records edition-linked scan access without claiming page text; live baseline/holds preserved")
