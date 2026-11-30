@@ -35,7 +35,7 @@ def main() -> None:
 
     islamweb = next(a for a in data["source_anchors"] if "IslamWeb" in a["source"])
     require("Part 1" in islamweb["locator"] and "127-129" in islamweb["locator"], "page-labelled locator")
-    require("edition identity" in islamweb["locator"], "edition boundary stated")
+    require("edition" in islamweb["limits"], "edition boundary stated")
     require(islamweb["exact_phrase_checked"] == "مثعب الحوض", "bounded search phrase")
     require("No match" in islamweb["result"], "recorded non-finding")
     qurtubi = next(a for a in data["source_anchors"] if a["source"].startswith("Qurtubi"))
