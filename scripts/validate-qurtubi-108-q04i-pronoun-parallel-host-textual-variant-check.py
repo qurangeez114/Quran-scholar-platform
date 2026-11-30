@@ -35,7 +35,7 @@ def main() -> None:
     qpedia = next(s for s in d["source_anchors"] if s["source"].startswith("Quranpedia"))
     require("وعنه" in qcom["excerpt"] and "هو الشفاعة" in qcom["excerpt"], "Quran.com clause")
     require("وعنه" in qpedia["excerpt"] and "هو الشفاعة" in qpedia["excerpt"], "Quranpedia clause")
-    require("p.193" in qcom["locator"] and "p.194" in qcom["locator"], "Quran.com page markers")
+    require("[ص: 193]" in qcom["locator"] and "[ص: 194]" in qcom["locator"], "Quran.com page markers")
     require("not a printed tafsir page" in qpedia["locator"], "Quranpedia locator limit")
     require("adds no named antecedent" in qcom["finding"], "pronoun boundary")
     require("no named antecedent" in qpedia["finding"], "parallel witness boundary")
