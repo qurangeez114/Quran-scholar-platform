@@ -48,7 +48,7 @@ def main() -> None:
     require(words["jawhari"] == "إلا الازاء", "Jawhari reading")
     require("not priority or emendation" in words["finding"], "variant is not adjudicated")
     attr = data["assessment"]["attribution_boundary"]
-    require("not poem author" in attr["lisan_al_asmai"], "no authorship inference")
+    require("does not say he composed it" in attr["lisan_al_asmai"], "no authorship inference")
     require("No direct-copying" in attr["no_lineage_inference"], "no transmission-lineage inference")
 
     live = data["live_read_only"]
