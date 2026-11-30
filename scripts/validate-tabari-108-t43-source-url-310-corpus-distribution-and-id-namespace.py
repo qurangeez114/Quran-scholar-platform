@@ -33,7 +33,7 @@ anchors = d["source_anchors"]
 script = next(x for x in anchors if x["source"].endswith("extract_last5_tafsir.py"))
 assert "reporting_work_id" in script["finding"] and "source_url" in script["finding"]
 assert "does not provide a mapping" in script["finding"]
-assert "not a navigable URL" in d["finding"]["supported"]
+assert "not itself a navigable URL" in d["finding"]["supported"]
 assert any("original ETL/import" in x for x in d["finding"]["not_established"])
 assert d["status"]["source_id_mapping"] == "unresolved"
 assert d["status"]["independent_scholarly_review"] == "pending"
