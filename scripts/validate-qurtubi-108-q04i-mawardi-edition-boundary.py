@@ -22,7 +22,7 @@ assert len(d["source_anchors"]) == 4
 q, m1, m2, loc = d["source_anchors"]
 assert "lines 1017–1020" in q["locator"] and "وعنه" in q["source_text"]
 assert "rendered lines 20–29" in m1["locator"] and "فيه تسعة تأويلات" in m1["source_text"]
-assert "not treated as independent" in m2["bounded_observation"]
+assert "no claim is made that it is an independent textual witness" in m2["bounded_observation"]
 assert loc["locator"] == "vol. 6, p. 354; page header identifies Surah al-Kawthar"
 assert "not textual evidence" in loc["access_boundary"]
 assert "not assumed independent" in d["assessment"]["limits"]
