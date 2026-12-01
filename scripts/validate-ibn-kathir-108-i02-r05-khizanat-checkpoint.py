@@ -38,5 +38,5 @@ assert "24/682" in secondary["locator"] and secondary["observed_name"] == "سل�
 old_edition = next(item for item in data["source_anchors"] if item["role"] == "separate_30_207_edition_and_text_witness")
 assert "30" in old_edition["locator"] and old_edition["observed_name"] == "سليمان بن بلال"
 assert any("exact page 682 scan/text was not opened" in item for item in data["finding_boundary"]["established"])
-assert "24/682" in data["next_bounded_target"]
+assert "vol. 24 p. 682" in data["next_bounded_target"]
 print("PASS: S108 I02-R05 evidence, hold, and no-live-write invariants")
