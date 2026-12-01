@@ -23,7 +23,7 @@ assert data["status_ledger"]["live_database_changed"] is False
 assert data["status_ledger"]["published"] is False
 assert data["status_ledger"]["ui_validated"] is False
 assert data["reviewer_approval"]["independent_scholarly_review"] == "pending"
-assert len(data["source_anchors"]) == 13
+assert len(data["source_anchors"]) == 15
 edition = next(item for item in data["source_anchors"] if item["role"] == "edition_bearing_text_and_footnote_witness")
 assert edition["footnote_mapping"] == "web endnote 10 -> print note (7) -> al-Tabari 30/207"
 assert "vol. 24 p. 682" in data["next_bounded_target"]
@@ -60,4 +60,11 @@ assert "12.7 MB" in islamland["retrieval_result"]
 assert "not page content or absence" in islamland["evidence_boundary"]
 assert any("Islamweb's volume-8 digital text" in item for item in data["finding_boundary"]["established"])
 assert any("independent edition" in item for item in data["finding_boundary"]["not_established"])
+crosspost = next(item for item in data["source_anchors"] if item["role"] == "same_archive_scan_mirror_catalog_crosspost")
+assert "tqa8.pdf" in crosspost["locator"] and "1420/1999" in crosspost["locator"]
+assert "not an independent textual witness" in crosspost["relationship"]
+viewer = next(item for item in data["source_anchors"] if item["role"] == "google_viewer_scan_access_attempt")
+assert ">10 MB" in viewer["retrieval_result"] and "Loading" in viewer["retrieval_result"]
+assert "No edition-bearing title page" in viewer["evidence_boundary"]
+assert any("Dar Taybah volume-8 scan via the archive" in item for item in data["finding_boundary"]["not_established"])
 print("PASS: S108 I02-R05 evidence, hold, and no-live-write invariants")
