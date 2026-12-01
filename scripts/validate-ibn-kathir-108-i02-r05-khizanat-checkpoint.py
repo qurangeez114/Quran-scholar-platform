@@ -53,7 +53,7 @@ assert "Hilal/Bilal" in turath_api["evidence_boundary"]
 assert any("unqueried printed-page retrieval method" in item for item in data["finding_boundary"]["not_established"])
 islamweb = next(item for item in data["source_anchors"] if item["role"] == "third_portal_print_pagination_text_witness_not_scan")
 assert islamweb["observed_name"] == "سليمان بن هلال"
-assert "p. 499" in islamweb["locator"] and "edition/editor" in islamweb["relationship"]
+assert "printed page 499" in islamweb["locator"] and "edition/editor" in islamweb["relationship"]
 assert "no physical scan" in islamweb["evidence_boundary"]
 islamland = next(item for item in data["source_anchors"] if item["role"] == "dar_taybah_volume8_pdf_access_failure")
 assert "12.7 MB" in islamland["retrieval_result"]
