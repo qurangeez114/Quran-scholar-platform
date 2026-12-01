@@ -23,7 +23,7 @@ assert data["status_ledger"]["live_database_changed"] is False
 assert data["status_ledger"]["published"] is False
 assert data["status_ledger"]["ui_validated"] is False
 assert data["reviewer_approval"]["independent_scholarly_review"] == "pending"
-assert len(data["source_anchors"]) == 7
+assert len(data["source_anchors"]) == 10
 edition = next(item for item in data["source_anchors"] if item["role"] == "edition_bearing_text_and_footnote_witness")
 assert edition["footnote_mapping"] == "web endnote 10 -> print note (7) -> al-Tabari 30/207"
 assert "24/682" in data["next_bounded_target"]
@@ -31,4 +31,12 @@ names = {item.get("observed_name") for item in data["source_anchors"]}
 assert {"سليمان بن هلال", "سليمان بن بلال"} <= names
 assert any(item["role"] == "edition_bearing_digital_text_witness" for item in data["source_anchors"])
 assert any(item["role"] == "quoted_source_digital_witness" for item in data["source_anchors"])
+turki = next(item for item in data["source_anchors"] if item["role"] == "al_turki_edition_metadata_and_surah_locator")
+assert "Dar Hajr" in turki["locator"] and "1422/2001" in turki["locator"]
+secondary = next(item for item in data["source_anchors"] if item["role"] == "secondary_correction_note_identifying_turki_locator")
+assert "24/682" in secondary["locator"] and secondary["observed_name"] == "سليمان بن بلال"
+old_edition = next(item for item in data["source_anchors"] if item["role"] == "separate_30_207_edition_and_text_witness")
+assert "30" in old_edition["locator"] and old_edition["observed_name"] == "سليمان بن بلال"
+assert any("exact page 682 scan/text was not opened" in item for item in data["finding_boundary"]["established"])
+assert "24/682" in data["next_bounded_target"]
 print("PASS: S108 I02-R05 evidence, hold, and no-live-write invariants")
