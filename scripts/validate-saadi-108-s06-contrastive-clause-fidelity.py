@@ -14,7 +14,7 @@ assert (ar["id"],ar["sura"],ar["aya"],ar["language"],ar["source_url"],ar["sha256
 assert (en["id"],en["sura"],en["aya"],en["language"],en["source_url"],en["sha256"]) == (48105,108,3,"en","1376","dec0d77ea35a7debd407e43c7c7a97fdfffbc82f14c8365bddb8c4c6540951c7")
 assert "في حق المخلوق" in d["sources"][0]["reading"]
 assert "للمخلوق" in d["sources"][1]["reading"]
-assert "no reporter" in d["claim"]["voice"] and "no transmission route" in d["claim"]["voice"]
+assert "no reporter" in d["claim"]["voice"] and "transmission route is stated" in d["claim"]["voice"]
 assert "elevation of his remembrance" in en["anchor"] and "multitude of his helpers" in en["anchor"] and "his followers" in en["anchor"]
 assert d["assessment"]["variant_boundary"].find("no reading is selected") >= 0
 assert d["live_read_only"]["live_counts"] == {"tafsir_entries":54992,"surah108_entries":27,"tafsir_accuracy_analysis":331,"surah108_accuracy_analysis":0}
