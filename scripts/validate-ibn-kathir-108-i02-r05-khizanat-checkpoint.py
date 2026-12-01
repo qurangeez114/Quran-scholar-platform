@@ -23,7 +23,10 @@ assert data["status_ledger"]["live_database_changed"] is False
 assert data["status_ledger"]["published"] is False
 assert data["status_ledger"]["ui_validated"] is False
 assert data["reviewer_approval"]["independent_scholarly_review"] == "pending"
-assert len(data["source_anchors"]) == 6
+assert len(data["source_anchors"]) == 7
+edition = next(item for item in data["source_anchors"] if item["role"] == "edition_bearing_text_and_footnote_witness")
+assert edition["footnote_mapping"] == "web endnote 10 -> print note (7) -> al-Tabari 30/207"
+assert "24/682" in data["next_bounded_target"]
 names = {item.get("observed_name") for item in data["source_anchors"]}
 assert {"سليمان بن هلال", "سليمان بن بلال"} <= names
 assert any(item["role"] == "edition_bearing_digital_text_witness" for item in data["source_anchors"])
