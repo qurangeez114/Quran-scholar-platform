@@ -23,7 +23,7 @@ assert data["status_ledger"]["live_database_changed"] is False
 assert data["status_ledger"]["published"] is False
 assert data["status_ledger"]["ui_validated"] is False
 assert data["reviewer_approval"]["independent_scholarly_review"] == "pending"
-assert len(data["source_anchors"]) == 10
+assert len(data["source_anchors"]) == 11
 edition = next(item for item in data["source_anchors"] if item["role"] == "edition_bearing_text_and_footnote_witness")
 assert edition["footnote_mapping"] == "web endnote 10 -> print note (7) -> al-Tabari 30/207"
 assert "vol. 24 p. 682" in data["next_bounded_target"]
@@ -44,4 +44,11 @@ old_edition = next(item for item in data["source_anchors"] if item["role"] == "s
 assert "30" in old_edition["locator"] and old_edition["observed_name"] == "سليمان بن بلال"
 assert any("exact page 682 scan/text was not opened" in item for item in data["finding_boundary"]["established"])
 assert "vol. 24 p. 682" in data["next_bounded_target"]
+turath_api = next(item for item in data["source_anchors"] if item["role"] == "alternate_print_page_interface_discovery_not_queried")
+assert "printed page" in turath_api["locator"]
+assert "not enabled in this run" in turath_api["relationship"] or "not queried" in turath_api["relationship"]
+assert "No OCR passage" in turath_api["evidence_boundary"]
+assert "not accessible" in turath_api["retrieval_result"]
+assert "Hilal/Bilal" in turath_api["evidence_boundary"]
+assert any("unqueried printed-page retrieval method" in item for item in data["finding_boundary"]["not_established"])
 print("PASS: S108 I02-R05 evidence, hold, and no-live-write invariants")
