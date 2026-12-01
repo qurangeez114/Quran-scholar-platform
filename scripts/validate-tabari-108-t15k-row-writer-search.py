@@ -15,6 +15,11 @@ assert (live["tafsir_entries_total"],live["surah_108_entries"])==(54992,27)
 assert (live["tafsir_accuracy_analysis_total"],live["surah_108_accuracy_rows"])==(331,0)
 assert [x["id"] for x in live["rows"]]==[5261,5262,5263]
 assert all(x["source_url"]=="310" and x["source_name"]=="Tafsir al-Tabari" for x in live["rows"])
+assert all(x["fetched_at"]=="2026-05-05 02:23:27.262765+00" for x in live["rows"])
+logs=d["database_history_checks"]["supabase_log_query"]
+assert logs["range_start"]=="2026-05-05T00:00:00Z" and logs["range_end"]=="2026-05-06T00:00:00Z"
+assert logs["result"]=="empty result set"
+assert d["database_history_checks"]["migrations"]["inventory_count"]==612
 assert all(len(x["sha256"])==64 for x in live["rows"])
 manual=next(x for x in d["inspected_artifacts"] if x["path"]=="import_last5_manual_pending.py")
 assert "does not insert or update tafsir_entries" in manual["finding"]
@@ -23,5 +28,6 @@ assert d["disposition"]=="Keep live source_url='310' unchanged and unresolved. D
 assert d["holds"]=={"source_claims":74,"active":48,"cleared":0,"tabari_active":8}
 assert d["status"]["live_database"]=="read-only; no writes"
 assert d["status"]["published"] is False and d["status"]["deployed"] is False
-assert "audit trail" in d["next_bounded_step"]
+assert "retained database audit export" in d["next_bounded_step"]
+assert "move to another unfinished" in d["next_bounded_step"]
 print("T15k row-writer provenance validation: PASS")
