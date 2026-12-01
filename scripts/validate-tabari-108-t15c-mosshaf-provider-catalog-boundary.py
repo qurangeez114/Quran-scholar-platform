@@ -21,7 +21,7 @@ assert d["live_read_only"]["tabari_entry_ids"] == [5261, 5262, 5263]
 assert d["live_read_only"]["tabari_source_url"] == "310"
 assert d["live_read_only"]["surah108_entries"] == 27
 assert d["live_read_only"]["surah108_accuracy_rows"] == 0
-assert any("credits mosshaf.com" in x["finding"] for x in d["source_anchors"])
+assert any("KSU identifies mosshaf.com" in x["finding"] for x in d["source_anchors"])
 assert any("does not identify a specific Tabari edition" in x["finding"] for x in d["source_anchors"])
 assert "not the provenance" in " ".join(d["finding"]["supported"])
 assert any("not a row-level chain of custody" in d["finding"]["search_limit"] for _ in [0])
