@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Validate the bounded Ibn Kathir S108 I02-R05 evidence checkpoint."""
+import json
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(
+    "data/tafsir/staging/ibn-kathir-108-i02-r05-khizanat-edition-text-check-2026-12-01.json"
+)
+data = json.loads(path.read_text(encoding="utf-8"))
+assert data["checkpoint_id"] == "S108-IBN-KATHIR-I02-R05-KHIZANAT-EDITION-TEXT-CHECK-2026-12-01"
+assert data["claim"]["claim_id"] == "108-I02-R05"
+assert data["claim"]["live_entry_id"] == 48457
+assert data["baseline"]["source_level_claims"] == 74
+assert data["baseline"]["active_holds"] == 48
+assert data["baseline"]["holds_cleared"] == 0
+assert data["baseline"]["waived_holds"] == 0
+assert data["baseline"]["publication_ready_rows"] == 0
+assert data["live_read_only"]["tafsir_entries_surah_108_rows"] == 27
+assert data["live_read_only"]["tafsir_accuracy_analysis_surah_108_rows"] == 0
+assert data["live_read_only"]["database_writes"] == 0
+assert data["status_ledger"]["live_database_changed"] is False
+assert data["status_ledger"]["published"] is False
+assert data["status_ledger"]["ui_validated"] is False
+assert data["reviewer_approval"]["independent_scholarly_review"] == "pending"
+assert len(data["source_anchors"]) == 6
+names = {item.get("observed_name") for item in data["source_anchors"]}
+assert {"سليمان بن هلال", "سليمان بن بلال"} <= names
+assert any(item["role"] == "edition_bearing_digital_text_witness" for item in data["source_anchors"])
+assert any(item["role"] == "quoted_source_digital_witness" for item in data["source_anchors"])
+print("PASS: S108 I02-R05 evidence, hold, and no-live-write invariants")
