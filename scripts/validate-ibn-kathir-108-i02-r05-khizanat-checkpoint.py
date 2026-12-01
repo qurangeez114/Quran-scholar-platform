@@ -27,6 +27,11 @@ assert len(data["source_anchors"]) == 10
 edition = next(item for item in data["source_anchors"] if item["role"] == "edition_bearing_text_and_footnote_witness")
 assert edition["footnote_mapping"] == "web endnote 10 -> print note (7) -> al-Tabari 30/207"
 assert "vol. 24 p. 682" in data["next_bounded_target"]
+waq = next(item for item in data["source_anchors"] if item["role"] == "catalog_corroboration_and_unread_scan")
+attempt = waq["scan_retrieval_attempt_2026_12_01"]
+assert attempt["original_url"] == "https://archive.org/download/FP43005/tqa8.pdf"
+assert "no scan bytes/page image inspected" in attempt["retrieval_result"]
+assert "not evidence of text absence" in attempt["evidence_boundary"]
 names = {item.get("observed_name") for item in data["source_anchors"]}
 assert {"سليمان بن هلال", "سليمان بن بلال"} <= names
 assert any(item["role"] == "edition_bearing_digital_text_witness" for item in data["source_anchors"])
