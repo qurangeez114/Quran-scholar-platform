@@ -48,7 +48,7 @@ turath_api = next(item for item in data["source_anchors"] if item["role"] == "al
 assert "printed page" in turath_api["locator"]
 assert "no Turath MCP method" in turath_api["retrieval_result"]
 assert "No OCR passage" in turath_api["evidence_boundary"]
-assert "not accessible" in turath_api["retrieval_result"]
+assert "not-accessible errors" in turath_api["retrieval_result"]
 assert "Hilal/Bilal" in turath_api["evidence_boundary"]
 assert any("unqueried printed-page retrieval method" in item for item in data["finding_boundary"]["not_established"])
 print("PASS: S108 I02-R05 evidence, hold, and no-live-write invariants")
