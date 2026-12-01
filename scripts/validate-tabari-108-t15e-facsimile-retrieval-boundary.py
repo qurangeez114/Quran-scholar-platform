@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Validate the bounded Tabari T15e facsimile-access checkpoint."""
 import json
-import re
 import sys
 import unicodedata
 from pathlib import Path
@@ -26,7 +25,7 @@ assert d["live_read_only"]["strict_unvocalized_exact_search"] is False
 anchors = d["source_anchors"]
 abl = next(x for x in anchors if "Ahlulbayt" in x["source"])
 live = next(x for x in anchors if x["source"].startswith("Live Supabase"))
-assert "displayed p. 208" in abl["locator"] and "1323 AH" in abl["locator"]
+assert "page heading" in abl["locator"] and "1323 AH" in abl["locator"]
 assert "not a page image" in abl["finding"]
 assert abl["observed_heading"] != live["observed_heading"]
 def norm(s):
