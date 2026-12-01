@@ -17,8 +17,8 @@ live = data["live_read_only"]
 assert live["performed"] is True and live["writes"] == 0
 assert live["tabari_rows"] == [5261, 5262, 5263]
 assert live["surah108_entries"] == 27 and live["surah108_accuracy_rows"] == 0
-by_id = {r["id"]: r for r in data["source_anchors"] if r["source"] == "Live Supabase public.tafsir_entries read-only"}
-assert "source_url='310'" in by_id["Live Supabase public.tafsir_entries read-only"]["finding"]
+anchor = next(r for r in data["source_anchors"] if r["source"] == "Live Supabase public.tafsir_entries read-only")
+assert "source_url='310'" in anchor["finding"]
 repo_catalog = data["source_anchors"][0]["finding"] + data["source_anchors"][1]["finding"]
 assert "ID 310 as Russian Tafsir As-Saadi" in repo_catalog
 assert "Tabari as ID 37" in repo_catalog
