@@ -34,8 +34,8 @@ def norm(s):
     return "".join(ch for ch in s if not ch.isspace() and unicodedata.category(ch)[0] not in "PS")
 assert norm(abl["observed_heading"]) == norm(live["observed_heading"])
 scan = next(x for x in anchors if "Wikisource scan metadata" in x["source"])
-assert "1329" in scan["locator"] and "no page-208 image was inspected" in scan["finding"]
-assert "exceeded the search tool's size limit" in d["finding"]["retrieval_limit"]
+assert "1329" in scan["locator"] and "No page-208 image was inspected" in scan["finding"]
+assert "exceeded the search reader's content limit" in d["finding"]["retrieval_limit"]
 assert "Page-level visual confirmation from a facsimile." in d["finding"]["not_established"]
 assert d["status"]["independent_scholarly_review"] == "pending"
 assert d["status"]["published"] is False and d["status"]["ui_validated"] is False
