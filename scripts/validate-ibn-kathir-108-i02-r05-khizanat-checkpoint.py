@@ -46,7 +46,7 @@ assert any("exact page 682 scan/text was not opened" in item for item in data["f
 assert "vol. 24 p. 682" in data["next_bounded_target"]
 turath_api = next(item for item in data["source_anchors"] if item["role"] == "alternate_print_page_interface_discovery_not_queried")
 assert "printed page" in turath_api["locator"]
-assert "not enabled in this run" in turath_api["relationship"] or "not queried" in turath_api["relationship"]
+assert "no Turath MCP method" in turath_api["retrieval_result"]
 assert "No OCR passage" in turath_api["evidence_boundary"]
 assert "not accessible" in turath_api["retrieval_result"]
 assert "Hilal/Bilal" in turath_api["evidence_boundary"]
