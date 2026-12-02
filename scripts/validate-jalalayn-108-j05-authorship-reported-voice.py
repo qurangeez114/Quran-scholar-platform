@@ -135,3 +135,17 @@ assert run11["prior_automatic_preview"]["conclusion"] == "success"
 assert run11["holds_cleared"] == 0 and run11["source_864_remapped"] is False
 assert run11["independent_review"] == "pending" and run11["human_approval"] == "pending"
 assert run11["published"] is False and run11["ui_validated"] is False
+
+run1204 = d["run_20261202_1204"]
+assert run1204["at"] == "2026-12-02T12:04:55-08:00"
+assert run1204["scope"].startswith("same held J05 claim")
+assert "نزلت في العاصي بن وائل" in run1204["source_anchors"][0]["arabic"]
+assert "when his son al-Qāsim died" in run1204["source_anchors"][1]["english"]
+assert "[acts of]" in run1204["source_anchors"][1]["english"]
+assert "formatting/markup loss" in run1204["comparison"]["specific_storage_fidelity_issue"]
+assert "No reporter or transmission route is named" in run1204["comparison"]["observation"]
+assert "not a source_url crosswalk" in run1204["comparison"]["source_id_boundary"]
+assert run1204["live_snapshot"]["id"] == 23673 and run1204["live_snapshot"]["source_url"] == "864"
+assert run1204["state"]["holds_cleared"] == 0 and run1204["state"]["database_written"] is False
+assert run1204["state"]["review_status"].startswith("staged; independent review pending")
+assert run1204["state"]["published"] is False and run1204["state"]["ui_validated"] is False
