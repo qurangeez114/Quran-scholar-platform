@@ -118,3 +118,20 @@ assert recheck["preview_workflow"]["event"] == "push" and recheck["preview_workf
 assert recheck["machine_checkpoint_validation"]["status"] == "passed"
 assert recheck["holds_cleared"] == 0 and recheck["source_864_remapped"] is False and recheck["database_written"] is False
 assert recheck["independent_review"] == "pending" and recheck["human_approval"] == "pending"
+
+run11 = d["run_20261202_1106"]
+assert run11["at"] == "2026-12-02T11:06:58-08:00"
+assert run11["scope"].startswith("bounded continuation of claim 108-J05")
+assert run11["source_check"]["url"] == "https://turath.io/book/37041?page=25"
+assert "وتتميم ما فاته" in run11["source_check"]["quoted_arabic"]
+assert "Baqara through al-Isra" in run11["source_check"]["observation"]
+assert "not an independent medieval witness" in run11["source_check"]["source_role"]
+assert run11["preflight"]["matrix_claims"] == 74 and run11["preflight"]["matrix_active_holds"] == 48
+assert run11["preflight"]["matrix_resolved_holds"] == 0 and run11["preflight"]["jalalayn_active_holds"] == 8
+assert run11["live_read_only_after_prior_stage_update"]["source_url"] == "864"
+assert run11["live_read_only_after_prior_stage_update"]["write_performed"] is False
+assert run11["prior_automatic_preview"]["id"] == 46935635813
+assert run11["prior_automatic_preview"]["conclusion"] == "success"
+assert run11["holds_cleared"] == 0 and run11["source_864_remapped"] is False
+assert run11["independent_review"] == "pending" and run11["human_approval"] == "pending"
+assert run11["published"] is False and run11["ui_validated"] is False
