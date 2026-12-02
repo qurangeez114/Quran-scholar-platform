@@ -147,7 +147,7 @@ assert "unmapped corpus-level legacy ID" in may_history["finding"]
 assert d["preflight"]["active_holds"] == 48 and d["lifecycle"]["holds_cleared"] == 0
 
 post_readback = d["post_stage_readback"]
-assert post_readback["checked_at"] == "2026-12-02T00:05:40-08:00"
+assert post_readback["checked_at"] == "2026-12-02T02:08:30-08:00"
 assert post_readback["live_select_only"]["database_written"] is False
 assert post_readback["live_select_only"]["counts"]["surah108_entries"] == 27
 assert post_readback["publication"] == "not published" and post_readback["holds_cleared"] == 0
