@@ -104,4 +104,18 @@ assert history["action"].startswith("No database writes")
 assert d["preflight"]["baseline_claims"] == 74 and d["preflight"]["active_holds"] == 48
 assert d["preflight"]["resolved_holds"] == d["preflight"]["waived_holds"] == 0
 
+archive = d["archive_import_history_followup"]
+assert archive["claim_id"] == "108-S06"
+assert archive["checked_at"] == "2026-12-01T22:02:46-08:00"
+assert archive["probes"]["repository_main_sha"] == "5e20b3d33c2f7008d50d2500b03c3cc914818a02"
+assert archive["probes"]["recursive_tree_entries"] == 9242
+assert len(archive["probes"]["paths_matching_tafsir_archive_import_backup_etl_artifact_manifest_snapshot"]) == 8
+assert archive["probes"]["source_audit_run"]["artifacts"] == 0
+assert archive["probes"]["source_audit_run"]["job_conclusion"] == "success"
+assert archive["probes"]["supabase_catalog"]["matching_storage_buckets"] is None
+assert archive["probes"]["supabase_catalog"]["matching_storage_objects"] is None
+assert "does not map the ID" in archive["finding"]
+assert "No database writes" in archive["action"]
+assert d["preflight"]["active_holds"] == 48 and d["lifecycle"]["holds_cleared"] == 0
+
 print("PASS: S06 edition page witness, bounded historical source-ID audit, live readback, and held lifecycle")
