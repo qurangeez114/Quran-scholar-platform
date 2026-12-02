@@ -23,7 +23,7 @@ assert data["lifecycle"]["human_approval"] == "pending"
 assert data["lifecycle"]["publication"] == "not published"
 assert data["lifecycle"]["ui_validation"] == "not performed"
 assert data["lifecycle"]["holds_cleared"] == 0
-assert "not edition-controlled" in data["sources"][1]["limitation"]
+assert "does not identify translator" in data["sources"][1]["limitation"]
 assert "not proof of exact translation provenance" in data["assessment"]["translation_fidelity"]
 assert "no named reporter" in data["claim"]["voice"]
 assert "Keep separate from S02" in data["claim"]["scope"]
