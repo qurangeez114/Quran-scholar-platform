@@ -31,7 +31,7 @@ assert "not visually verified" in edition["locator"]
 assert "physical-copy collation" in edition["finding"]
 assert "للمخلوق" in d["sources"][1]["reading"]
 assert "remains unmapped" in d["assessment"]["variant_boundary"]
-assert d["next_bounded_step"].startswith("Inspect a retained original ETL/import artifact")
+assert d["next_bounded_step"].startswith("Inspect an archived Sūrah 108 import/ETL artifact")
 
 followup = d["edition_locator_followup"]
 assert followup["claim_id"] == "108-S06"
@@ -61,7 +61,7 @@ assert probe["database_read_only_checks"]["book_entries_rows_with_source_url_137
 assert probe["database_read_only_checks"]["research_sources_rows_for_source_ids_55_or_1376"] == 0
 assert probe["database_read_only_checks"]["external_link_map_matches_for_1376"] == 0
 assert probe["database_read_only_checks"]["external_reference_map_matches_for_1376"] == 0
-assert "historical ETL/import artifacts were not checked" in d["unresolved_holds"][-1]
+assert "current main code/tree search" in d["unresolved_holds"][-1] and "external artifact stores" in d["unresolved_holds"][-1]
 assert "No database writes" in probe["action"]
 assert d["lifecycle"]["holds_cleared"] == 0
 
@@ -82,4 +82,26 @@ assert d["preflight"]["resolved_holds"] == d["preflight"]["waived_holds"] == 0
 assert d["preflight"]["database_written"] is False
 assert d["lifecycle"]["publication"] == "not published" and d["lifecycle"]["holds_cleared"] == 0
 
-print("PASS: S06 variant, edition-specific printed-page text witness, source-ID crosswalk, live hashes, and held lifecycle")
+history = d["source_crosswalk_history_followup"]
+assert history["claim_id"] == "108-S06"
+assert history["checked_at"] == "2026-12-01T21:06:41-08:00"
+assert history["repository_main_sha"] == "5e20b3d33c2f7008d50d2500b03c3cc914818a02"
+assert "no S108 Saʿdī ETL/import file" in history["repository_probes"]["main_tree"]
+assert history["repository_probes"]["importer_review"].startswith("The S109 importer")
+assert history["repository_probes"]["source_audit_history"]["run_id"] == 38292202096
+assert history["repository_probes"]["source_audit_history"]["job_id"] == 114954707627
+assert history["repository_probes"]["source_audit_history"]["artifacts"] == 0
+assert "source_url as 1376" in history["repository_probes"]["source_audit_history"]["log_finding"]
+assert history["live_database_probe"]["source_registry"]["id_1376"] is None
+assert history["live_database_probe"]["source_registry"]["id_55"]["url"] is None
+assert history["live_database_probe"]["books_registry"]["id_53"]["editor"] is None
+assert history["live_database_probe"]["table_match_counts"] == {"book_entries_source_url_1376":0,"research_sources_source_ids_55_or_1376":0,"external_link_map_1376":0,"external_reference_map_1376":0}
+assert history["live_database_probe"]["live_counts"] == {"tafsir_entries":54992,"surah108_entries":27,"tafsir_accuracy_analysis":331,"surah108_accuracy_analysis":0}
+assert history["live_database_probe"]["database_written"] is False
+assert "Inconclusive" in history["external_search"]["result"]
+assert "source_url=1376" in history["next_bounded_step"]
+assert history["action"].startswith("No database writes")
+assert d["preflight"]["baseline_claims"] == 74 and d["preflight"]["active_holds"] == 48
+assert d["preflight"]["resolved_holds"] == d["preflight"]["waived_holds"] == 0
+
+print("PASS: S06 edition page witness, bounded historical source-ID audit, live readback, and held lifecycle")
