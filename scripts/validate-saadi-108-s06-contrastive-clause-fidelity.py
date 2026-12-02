@@ -118,4 +118,18 @@ assert "does not map the ID" in archive["finding"]
 assert "No database writes" in archive["action"]
 assert d["preflight"]["active_holds"] == 48 and d["lifecycle"]["holds_cleared"] == 0
 
+corpus_scope = d["live_source_id_scope_followup"]
+assert corpus_scope["claim_id"] == "108-S06"
+assert corpus_scope["checked_at"] == "2026-12-01T22:55:08-08:00"
+assert corpus_scope["read_only_live_query"]["results"][0]["row_count"] == 6236
+assert corpus_scope["read_only_live_query"]["results"][0]["distinct_suras"] == 114
+assert corpus_scope["read_only_live_query"]["results"][1]["row_count"] == 6236
+assert corpus_scope["read_only_live_query"]["write_performed"] is False
+assert "Death Year (AH)" in corpus_scope["external_identifier_comparison"]["observed"]
+assert "does not establish" in corpus_scope["external_identifier_comparison"]["interpretation_boundary"]
+assert corpus_scope["repository_history_probe"]["commit_search_for_1376"] == 0
+assert corpus_scope["repository_history_probe"]["s108_import_readiness"]["database_written"] is False
+assert "corpus-level legacy source identifier" in corpus_scope["finding"]
+assert "provider/edition unresolved" in corpus_scope["finding"]
+
 print("PASS: S06 edition page witness, bounded historical source-ID audit, live readback, and held lifecycle")
