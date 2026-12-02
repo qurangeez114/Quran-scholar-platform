@@ -147,7 +147,7 @@ assert "unmapped corpus-level legacy ID" in may_history["finding"]
 assert d["preflight"]["active_holds"] == 48 and d["lifecycle"]["holds_cleared"] == 0
 
 post_readback = d["post_stage_readback"]
-assert post_readback["checked_at"] == "2026-12-02T03:04:00-08:00"
+assert post_readback["checked_at"] == "2026-12-02T04:04:00-08:00"
 assert post_readback["live_select_only"]["database_written"] is False
 assert post_readback["live_select_only"]["counts"]["surah108_entries"] == 27
 assert post_readback["publication"] == "not published" and post_readback["holds_cleared"] == 0
@@ -203,3 +203,19 @@ assert len(english_print["anchors"]) == 5
 assert d["preflight"]["active_holds"] == 48 and d["lifecycle"]["holds_cleared"] == 0
 assert d["lifecycle"]["publication"] == "not published"
 print("PASS: S06 lexical helper/supporter check; no correction, mapping, or hold clearance")
+
+
+renown = english_print["raising_remembrance_followup"]
+assert renown["claim_id"] == "108-S06"
+assert renown["scope"] == "Translation nuance only for رفع الذكر in S06; no new tafsir attribution is inferred."
+assert renown["same_translation_edition"]["volume"] == "Tafseer as-Saʿdi Vol. 10 (Juz’ 28–30)"
+assert renown["same_translation_edition"]["printed_locator"] == "Sūrah al-Inshirah 94:4 commentary, printed p. 415 (digital folio P:418)"
+assert "exalted for you your renown" in renown["english_verse_rendering"]
+assert "raised you in status" in renown["commentary_rendering"]
+assert renown["arabic_parallel"]["page_label"] == 597
+assert "الثناء الحسن العالي" in renown["arabic_parallel"]["reading"]
+assert "semantic analogue" in renown["finding"]
+assert renown["result"]["no_translation_change_proposed"] is True
+assert "source_url=1376 remains unmapped" in renown["result"]["boundary"]
+assert d["preflight"]["active_holds"] == 48 and d["lifecycle"]["holds_cleared"] == 0
+print("PASS: S06 high-renown cross-verse translation analogue; no correction or source remapping")
