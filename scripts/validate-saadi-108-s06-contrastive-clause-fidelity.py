@@ -16,7 +16,7 @@ assert "في حق المخلوق" in d["sources"][0]["reading"]
 assert "للمخلوق" in d["sources"][1]["reading"]
 assert "no reporter" in d["claim"]["voice"] and "transmission route is stated" in d["claim"]["voice"]
 assert "elevation of his remembrance" in en["anchor"] and "multitude of his helpers" in en["anchor"] and "his followers" in en["anchor"]
-assert d["assessment"]["variant_boundary"].find("no reading is selected") >= 0
+assert "do not attribute the live row to the al-Risala edition" in d["assessment"]["variant_boundary"]
 assert d["live_read_only"]["live_counts"] == {"tafsir_entries":54992,"surah108_entries":27,"tafsir_accuracy_analysis":331,"surah108_accuracy_analysis":0}
 assert d["lifecycle"]["independent_scholarly_review"] == "pending"
 assert d["lifecycle"]["human_approval"] == "pending"
