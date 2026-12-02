@@ -183,7 +183,7 @@ assert english_print["comparison"]["live_content_md5"] == "962c0371e79da2e38b001
 assert english_print["comparison"]["translation_change_proposed"] is False
 assert "does not map source_url=1376" in english_print["source_boundary"]["live_mapping"]
 assert "publisher-hosted full-volume text page" in english_print["source_boundary"]["text_witness_limit"]
-assert len(english_print["anchors"]) == 4
+assert len(english_print["anchors"]) == 5
 assert d["preflight"]["active_holds"] == 48 and d["preflight"]["resolved_holds"] == 0
 assert d["lifecycle"]["holds_cleared"] == 0 and d["lifecycle"]["publication"] == "not published"
 print("PASS: S06 IIPH English witness, printed p. 458 locator, source boundary, and held lifecycle")
