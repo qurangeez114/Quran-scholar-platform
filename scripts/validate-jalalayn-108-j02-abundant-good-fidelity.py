@@ -38,7 +38,7 @@ require(row["md5"] == "9e979577977673cbd978c01aeacc83ef", "live MD5 mismatch")
 require(row["sha256"] == "cbcef7915018869e68c64deb57a9ebb6fd18e1d2b417437b0e4a0ea1463823e0",
         "live SHA-256 mismatch")
 ar = d["evidence"]["arabic_witness"]
-require("الخير الكثير" in ar["source_anchor"] and "نحوها" in ar["source_anchor_ar"],
+require("الخير الكثير" in ar["source_anchor"] and "نحوها" in ar["source_anchor"],
         "Arabic anchor must retain the abundant-good clause and open-ended examples")
 require("prophethood" in d["evidence"]["statement_en"].lower()
         and "quran" in d["evidence"]["statement_en"].lower()
