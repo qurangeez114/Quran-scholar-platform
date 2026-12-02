@@ -22,7 +22,7 @@ assert e["direct_subject_identification"] == {"text": "and he is al-'As ibn Wa'i
 assert e["anonymous_report_formula"] == {"text": "It is said that", "index0": 276}
 assert e["next_explicit_report"] == {"text": "Ikrimah mentioned from Ibn 'Abbas", "index0": 799}
 v = d["voice_boundary_finding"]
-assert v["dialogue_participants_are_transmission_route"] is False
+assert v["participants_are_transmission_route"] is False
 assert "do not retrofit" in v["later_explicit_report"]
 assert d["assessment"]["authenticity_state"] == "Not assessed."
 assert d["lifecycle"]["independent_scholarly_review"] == "pending"
