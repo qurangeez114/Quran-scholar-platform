@@ -147,7 +147,7 @@ assert "unmapped corpus-level legacy ID" in may_history["finding"]
 assert d["preflight"]["active_holds"] == 48 and d["lifecycle"]["holds_cleared"] == 0
 
 post_readback = d["post_stage_readback"]
-assert post_readback["checked_at"] == "2026-12-02T02:10:01-08:00"
+assert post_readback["checked_at"] == "2026-12-02T03:04:00-08:00"
 assert post_readback["live_select_only"]["database_written"] is False
 assert post_readback["live_select_only"]["counts"]["surah108_entries"] == 27
 assert post_readback["publication"] == "not published" and post_readback["holds_cleared"] == 0
@@ -187,3 +187,19 @@ assert len(english_print["anchors"]) == 4
 assert d["preflight"]["active_holds"] == 48 and d["preflight"]["resolved_holds"] == 0
 assert d["lifecycle"]["holds_cleared"] == 0 and d["lifecycle"]["publication"] == "not published"
 print("PASS: S06 IIPH English witness, printed p. 458 locator, source boundary, and held lifecycle")
+
+
+lexical = english_print["ansar_lexical_followup"]
+assert lexical["claim_id"] == "108-S06"
+assert lexical["exact_arabic_anchor"] == "وكثرة الأنصار"
+assert lexical["lexical_witness"]["author"] == "Edward William Lane"
+assert lexical["lexical_witness"]["locator"] == "ناصر entry, lines 10–11; root نصر"
+assert "aider/assister" in lexical["lexical_witness"]["relevant_result"]
+assert "plural form" in lexical["lexical_witness"]["relevant_result"]
+assert "both lexically defensible" in lexical["finding"]
+assert "not a tafsir witness" in lexical["source_boundary"]
+assert lexical["action"].startswith("Record the lexical support")
+assert len(english_print["anchors"]) == 5
+assert d["preflight"]["active_holds"] == 48 and d["lifecycle"]["holds_cleared"] == 0
+assert d["lifecycle"]["publication"] == "not published"
+print("PASS: S06 lexical helper/supporter check; no correction, mapping, or hold clearance")
