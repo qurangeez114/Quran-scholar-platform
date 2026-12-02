@@ -22,5 +22,14 @@ assert d["lifecycle"]["independent_scholarly_review"] == "pending"
 assert d["lifecycle"]["human_approval"] == "pending"
 assert d["lifecycle"]["publication"] == "not published"
 assert d["lifecycle"]["holds_cleared"] == 0
-assert d["next_bounded_step"].startswith("Continue 108-S06 variant provenance")
+edition = d["sources"][2]
+assert edition["edition"].startswith("Taysir al-Karim al-Rahman")
+assert "Muʾassasat al-Risāla" in edition["edition"]
+assert "1420 AH / 2000 CE" in edition["edition"]
+assert "في حق المخلوق" in edition["reading"]
+assert "not visually verified" in edition["locator"]
+assert "physical-copy collation" in edition["finding"]
+assert "للمخلوق" in d["sources"][1]["reading"]
+assert "remains unmapped" in d["assessment"]["variant_boundary"]
+assert d["next_bounded_step"].startswith("If a readable scan or verified source_url=1376 crosswalk")
 print("PASS: S06 contrastive clause, textual variant boundary, bilingual live hashes, and held lifecycle")
