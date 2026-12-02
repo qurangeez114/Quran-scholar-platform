@@ -84,4 +84,16 @@ assert d["status_ledger"]["published"] is False
 assert d["status_ledger"]["database_written"] is False
 assert d["status_ledger"]["live_rows_modified"] is False
 
-print("PASS J05: reported-voice boundary, live hashes, source ID 864 import-history limits, and all 48/8 holds preserved")
+
+archive = d["workflow_archive_probe"]
+assert archive["status"] == "no_artifacts_in_four_accessible_branch_preview_runs_historical_import_runs_not_enumerable"
+assert len(archive["checked_runs"]) == 4
+assert all(x["conclusion"] == "success" and x["artifact_count"] == 0 for x in archive["checked_runs"])
+assert archive["latest_run_review"]["id"] == 46932299677
+assert archive["latest_run_review"]["trigger"] == "push (automatic; no manual dispatch)"
+assert archive["latest_run_review"]["production_write_step_found"] is False
+assert archive["latest_run_review"]["publish_or_deploy_step_found"] is False
+assert "rejected by connector" in archive["archive_listing_limit"]
+assert archive["conclusion"].startswith("No import/source mapping artifact was present")
+
+print("PASS J05: reported-voice boundary, live hashes, bounded 864 import/archive probe, and all 48/8 holds preserved")
