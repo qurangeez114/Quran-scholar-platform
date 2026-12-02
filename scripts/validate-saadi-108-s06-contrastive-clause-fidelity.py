@@ -166,7 +166,9 @@ assert d["preflight"]["active_holds"] == 48
 
 print("PASS: S06 edition page witness, bounded historical source-ID audit, live readback, and held lifecycle")
 
-\n\nenglish_print = d["english_print_edition_followup"]
+
+
+english_print = d["english_print_edition_followup"]
 assert english_print["claim_id"] == "108-S06"
 assert english_print["edition"]["translator"] == "Nasiruddin al-Khattab"
 assert english_print["edition"]["editor"] == "Huda Khattab"
