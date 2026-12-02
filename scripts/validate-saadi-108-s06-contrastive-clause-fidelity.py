@@ -152,4 +152,16 @@ assert post_readback["live_select_only"]["database_written"] is False
 assert post_readback["live_select_only"]["counts"]["surah108_entries"] == 27
 assert post_readback["publication"] == "not published" and post_readback["holds_cleared"] == 0
 
+s06_alignment = d["english_arabic_s06_alignment_followup"]
+assert s06_alignment["claim_id"] == "108-S06"
+assert s06_alignment["checked_at"] == "2026-12-02T01:00:34-08:00"
+assert s06_alignment["live_source_url"] == "1376"
+assert s06_alignment["source_witnesses"][0]["url"].endswith("sura108-aya3.html")
+assert "not proof that live source_url=1376 maps to KSU" in s06_alignment["source_witnesses"][0]["boundary"]
+assert len(s06_alignment["alignment"]) == 5
+assert s06_alignment["voice_boundary"].startswith("Saʿdī")
+assert s06_alignment["lifecycle"]["independent_review"] == "pending"
+assert s06_alignment["lifecycle"]["holds_cleared"] == 0
+assert d["preflight"]["active_holds"] == 48
+
 print("PASS: S06 edition page witness, bounded historical source-ID audit, live readback, and held lifecycle")
