@@ -51,4 +51,36 @@ assert surfaces["public.book_entries"] == "0 rows"
 assert surfaces["public.external_link_map"] == "0 rows"
 assert "does not prove" in probe["conclusion"]
 assert len(probe["target_live_rows"]) == 3
-print("PASS J05: voice boundary, live hashes, 864 crosswalk probe, and all 48/8 holds preserved")
+
+history = d["historical_import_probe"]
+assert history["status"] == "historical_writer_unidentified_in_checked_repo_and_migration_surfaces"
+assert history["main_sha"] == "5e20b3d33c2f7008d50d2500b03c3cc914818a02"
+assert history["source_url_value"] == "864"
+assert history["database_written"] is False and history["source_url_remapped"] is False
+assert history["holds_cleared"] == 0
+surfaces_history = {x["surface"]: x["result"] for x in history["checked_surfaces"]}
+assert "110–114" in surfaces_history["tracked_repository_tree"]
+assert "range(110,115)" in surfaces_history["import_last5_jalalayn_ar.py"]
+assert "read-only GETs" in surfaces_history["Sūrah 108 Jalalayn workflow files"]
+assert "design_only_database_write_disabled" in surfaces_history["surah-108-import-readiness-2026-10-12.json"]
+assert "No row id=864" in surfaces_history["public.source_references"]
+assert "id=54" in surfaces_history["public.sources"]
+assert "id=55" in surfaces_history["public.books"]
+target_rows = history["target_live_rows"]
+assert [x["id"] for x in target_rows] == [23671,23672,23673]
+assert [x["md5"] for x in target_rows] == [
+    "9e979577977673cbd978c01aeacc83ef",
+    "7ea70f59952b881022f47c78cc6ed96a",
+    "bfc428d0a843cf72c672275e26f1d49f",
+]
+assert d["closure_baseline"]["claims"] == 74
+assert d["closure_baseline"]["active_holds"] == 48
+assert d["closure_baseline"]["resolved_holds"] == 0
+assert d["closure_baseline"]["publication_ready_rows"] == 0
+assert d["closure_baseline"]["jalalayn"]["active_holds"] == 8
+assert d["closure_baseline"]["jalalayn"]["resolved_holds"] == 0
+assert d["status_ledger"]["published"] is False
+assert d["status_ledger"]["database_written"] is False
+assert d["status_ledger"]["live_rows_modified"] is False
+
+print("PASS J05: reported-voice boundary, live hashes, source ID 864 import-history limits, and all 48/8 holds preserved")
