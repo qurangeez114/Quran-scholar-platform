@@ -31,7 +31,7 @@ assert "not visually verified" in edition["locator"]
 assert "physical-copy collation" in edition["finding"]
 assert "للمخلوق" in d["sources"][1]["reading"]
 assert "remains unmapped" in d["assessment"]["variant_boundary"]
-assert d["next_bounded_step"].startswith("Inspect an archived Sūrah 108 import/ETL artifact")
+assert d["next_bounded_step"].startswith("Have an independent bilingual reviewer")
 
 followup = d["edition_locator_followup"]
 assert followup["claim_id"] == "108-S06"
@@ -165,3 +165,23 @@ assert s06_alignment["lifecycle"]["holds_cleared"] == 0
 assert d["preflight"]["active_holds"] == 48
 
 print("PASS: S06 edition page witness, bounded historical source-ID audit, live readback, and held lifecycle")
+
+\n\nenglish_print = d["english_print_edition_followup"]
+assert english_print["claim_id"] == "108-S06"
+assert english_print["edition"]["translator"] == "Nasiruddin al-Khattab"
+assert english_print["edition"]["editor"] == "Huda Khattab"
+assert english_print["edition"]["publisher"] == "International Islamic Publishing House (IIPH), Riyadh"
+assert english_print["edition"]["isbn_volume_10"] == "978-603-501-369-7"
+assert english_print["locator"]["printed_page"] == 458
+assert "P:461" in english_print["locator"]["digital_folio"]
+assert "whole contrastive passage" in english_print["locator"]["observed_extent"]
+assert english_print["comparison"]["live_row_id"] == 48105
+assert english_print["comparison"]["live_source_url"] == "1376"
+assert english_print["comparison"]["live_content_md5"] == "962c0371e79da2e38b0014b5fa8da6a7"
+assert english_print["comparison"]["translation_change_proposed"] is False
+assert "does not map source_url=1376" in english_print["source_boundary"]["live_mapping"]
+assert "publisher-hosted full-volume text page" in english_print["source_boundary"]["text_witness_limit"]
+assert len(english_print["anchors"]) == 4
+assert d["preflight"]["active_holds"] == 48 and d["preflight"]["resolved_holds"] == 0
+assert d["lifecycle"]["holds_cleared"] == 0 and d["lifecycle"]["publication"] == "not published"
+print("PASS: S06 IIPH English witness, printed p. 458 locator, source boundary, and held lifecycle")
