@@ -32,4 +32,19 @@ assert "physical-copy collation" in edition["finding"]
 assert "للمخلوق" in d["sources"][1]["reading"]
 assert "remains unmapped" in d["assessment"]["variant_boundary"]
 assert d["next_bounded_step"].startswith("If a readable scan or verified source_url=1376 crosswalk")
-print("PASS: S06 contrastive clause, textual variant boundary, bilingual live hashes, and held lifecycle")
+
+followup = d["edition_locator_followup"]
+assert followup["claim_id"] == "108-S06"
+assert followup["checked_at"] == "2026-12-01T18:01:25-08:00"
+assert "lines 41–50" in followup["verified_sources"][0]["locator"]
+assert followup["verified_sources"][0]["reading"] == "الذي له الكمال الممكن في حق المخلوق"
+assert "936 page marker" in followup["verified_sources"][0]["pagination_note"]
+assert followup["verified_sources"][1]["reading"] == "not verified"
+assert followup["verified_sources"][1]["status"].startswith("Catalog record confirms edition metadata only")
+assert "12,873,509" in followup["retrieval_attempts"][0]["result"]
+assert "not a textual witness" in followup["finding"]
+assert followup["source_url_1376"] == "unmapped; no provider or edition crosswalk established"
+assert d["lifecycle"]["holds_cleared"] == 0
+assert d["lifecycle"]["publication"] == "not published"
+
+print("PASS: S06 variant boundary, line/page locator uncertainty, second-edition retrieval limit, live hashes, and held lifecycle")
