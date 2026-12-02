@@ -170,3 +170,13 @@ assert run1305["status"]["holds_cleared"] == 0 and run1305["status"]["source_864
 assert run1305["status"]["database_written"] is False and run1305["status"]["live_rows_modified"] is False
 assert run1305["status"]["published"] is False and run1305["status"]["ui_validated"] is False
 assert run1305["source_anchors"][0]["sha256"] == run1305["live_read_only"]["sha256"]
+
+
+# Record and assert the completed exact-readback validation for this run.
+validation1305 = d["run_20261202_1305"]["validation"]
+assert validation1305["exact_branch_readback_before_execution"] is True
+assert validation1305["offline_validator_result"].startswith("PASS J05:")
+assert validation1305["live_read_only_rechecked_after_stage_write"] is True
+assert validation1305["automatic_preview_workflow"]["id"] == 46970890639
+assert validation1305["automatic_preview_workflow"]["conclusion"] == "success"
+assert "not a scholarly review" in validation1305["automatic_preview_workflow"]["scope_note"]
