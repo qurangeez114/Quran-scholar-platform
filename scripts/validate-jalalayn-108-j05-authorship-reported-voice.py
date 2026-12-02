@@ -43,8 +43,8 @@ assert probe["status"] == "unmapped_within_checked_surfaces"
 assert probe["source_url_value"] == "864" and probe["database_written"] is False
 surfaces = {x["surface"]: x["result"] for x in probe["checked_surfaces"]}
 assert "No row id=864" in surfaces["public.sources"]
-assert "row id=54" in surfaces["public.sources"]
-assert "row id=55" in surfaces["public.books"]
+assert "Row id=54" in surfaces["public.sources"]
+assert "Row id=55" in surfaces["public.books"]
 assert surfaces["public.research_sources"] == "0 rows"
 assert surfaces["public.research_items"] == "0 rows"
 assert surfaces["public.book_entries"] == "0 rows"
