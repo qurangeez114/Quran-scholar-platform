@@ -76,7 +76,7 @@ assert "matching the stored Arabic row and KSU" in text_witness["comparison"]
 assert "uneditioned digital form reads للمخلوق" in text_witness["comparison"]
 assert any("facsimile PDF remains uninspected" in x for x in text_witness["limits"])
 assert any("source_url=1376" in x and "provenance remains unmapped" in x for x in text_witness["limits"])
-assert "The linked scan image has not been visually inspected" in d["unresolved_holds"]
+assert any("facsimile scan has not been visually inspected" in x and "printed p. 935" in x for x in d["unresolved_holds"])
 assert d["preflight"]["baseline_claims"] == 74 and d["preflight"]["active_holds"] == 48
 assert d["preflight"]["resolved_holds"] == d["preflight"]["waived_holds"] == 0
 assert d["preflight"]["database_written"] is False
