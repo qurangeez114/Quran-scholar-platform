@@ -38,4 +38,17 @@ assert ledger["live_rows_modified"] is False
 assert ledger["ui_validated"] is False
 assert ledger["chapter_complete"] is False
 assert all(s["url"].startswith("https://") for s in d["source_anchors"])
-print("PASS J05: authoring range, passive occasion formula, no-inferred-route, live hashes, and all 48/8 holds preserved")
+probe = d["read_only_crosswalk_probe"]
+assert probe["status"] == "unmapped_within_checked_surfaces"
+assert probe["source_url_value"] == "864" and probe["database_written"] is False
+surfaces = {x["surface"]: x["result"] for x in probe["checked_surfaces"]}
+assert "No row id=864" in surfaces["public.sources"]
+assert "row id=54" in surfaces["public.sources"]
+assert "row id=55" in surfaces["public.books"]
+assert surfaces["public.research_sources"] == "0 rows"
+assert surfaces["public.research_items"] == "0 rows"
+assert surfaces["public.book_entries"] == "0 rows"
+assert surfaces["public.external_link_map"] == "0 rows"
+assert "does not prove" in probe["conclusion"]
+assert len(probe["target_live_rows"]) == 3
+print("PASS J05: voice boundary, live hashes, 864 crosswalk probe, and all 48/8 holds preserved")
