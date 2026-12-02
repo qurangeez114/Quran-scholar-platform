@@ -149,3 +149,24 @@ assert run1204["live_snapshot"]["id"] == 23673 and run1204["live_snapshot"]["sou
 assert run1204["state"]["holds_cleared"] == 0 and run1204["state"]["database_written"] is False
 assert run1204["state"]["review_status"].startswith("staged; independent review pending")
 assert run1204["state"]["published"] is False and run1204["state"]["ui_validated"] is False
+
+
+# Pinned upstream English text-form comparison added 2026-12-02.
+run1305 = d["run_20261202_1305"]
+assert run1305["preflight"]["closure_artifacts"]["claims"] == 74
+assert run1305["preflight"]["closure_artifacts"]["active_holds"] == 48
+assert run1305["preflight"]["closure_artifacts"]["resolved_holds"] == 0
+assert run1305["preflight"]["closure_artifacts"]["jalalayn_active_holds"] == 8
+assert run1305["preflight"]["pr470"]["state"] == "open" and run1305["preflight"]["pr470"]["draft"] is True
+assert run1305["live_read_only"]["source_url"] == "864"
+assert run1305["live_read_only"]["row_id"] == 23673
+assert run1305["live_read_only"]["md5"] == "bfc428d0a843cf72c672275e26f1d49f"
+assert run1305["live_read_only"]["sha256"] == "c87e16c462a22f83487462994014cd5c4628e5e427ad8474883f32ca63a9e8b8"
+assert run1305["live_read_only"]["content_matches_pinned_api_snapshot"] is True
+assert "already present upstream" in run1305["comparison"]["correction_to_2026_12_02_1204"]
+assert "not evidence that QuranHikma removed those marks" in run1305["source_anchors"][2]["observation"]
+assert run1305["comparison"]["unresolved_source_identity"].find("remains an unmapped legacy value") >= 0
+assert run1305["status"]["holds_cleared"] == 0 and run1305["status"]["source_864_remapped"] is False
+assert run1305["status"]["database_written"] is False and run1305["status"]["live_rows_modified"] is False
+assert run1305["status"]["published"] is False and run1305["status"]["ui_validated"] is False
+assert run1305["source_anchors"][0]["sha256"] == run1305["live_read_only"]["sha256"]
