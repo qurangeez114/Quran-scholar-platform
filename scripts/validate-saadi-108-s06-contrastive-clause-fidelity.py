@@ -31,7 +31,7 @@ assert "not visually verified" in edition["locator"]
 assert "physical-copy collation" in edition["finding"]
 assert "للمخلوق" in d["sources"][1]["reading"]
 assert "remains unmapped" in d["assessment"]["variant_boundary"]
-assert d["next_bounded_step"].startswith("If a readable scan or verified source_url=1376 crosswalk")
+assert d["next_bounded_step"].startswith("Inspect a retained original ETL/import artifact")
 
 followup = d["edition_locator_followup"]
 assert followup["claim_id"] == "108-S06"
@@ -65,4 +65,21 @@ assert "historical ETL/import artifacts were not checked" in d["unresolved_holds
 assert "No database writes" in probe["action"]
 assert d["lifecycle"]["holds_cleared"] == 0
 
-print("PASS: S06 variant, locator, source-ID crosswalk audit, live hashes, and held lifecycle")
+text_witness = d["turath_first_edition_text_followup"]
+assert text_witness["claim_id"] == "108-S06"
+assert text_witness["checked_at"] == "2026-12-01T20:05:23-08:00"
+assert "first edition 1420 AH / 2000 CE" in text_witness["edition"]
+assert text_witness["text_page_url"] == "https://turath.io/book/42?page=2132"
+assert "printed page footer 935" in text_witness["locator"]
+assert "في حق المخلوق" in text_witness["reading"]
+assert "matching the stored Arabic row and KSU" in text_witness["comparison"]
+assert "uneditioned digital form reads للمخلوق" in text_witness["comparison"]
+assert any("facsimile PDF remains uninspected" in x for x in text_witness["limits"])
+assert any("source_url=1376" in x and "provenance remains unmapped" in x for x in text_witness["limits"])
+assert "The linked scan image has not been visually inspected" in d["unresolved_holds"]
+assert d["preflight"]["baseline_claims"] == 74 and d["preflight"]["active_holds"] == 48
+assert d["preflight"]["resolved_holds"] == d["preflight"]["waived_holds"] == 0
+assert d["preflight"]["database_written"] is False
+assert d["lifecycle"]["publication"] == "not published" and d["lifecycle"]["holds_cleared"] == 0
+
+print("PASS: S06 variant, edition-specific printed-page text witness, source-ID crosswalk, live hashes, and held lifecycle")
