@@ -23,5 +23,5 @@ assert d["status_ledger"]["independent_review"]=="pending"
 assert d["status_ledger"]["human_approval"]=="pending"
 assert d["status_ledger"]["published"] is False and d["status_ledger"]["database_written"] is False
 assert d["status_ledger"]["live_rows_modified"] is False and d["status_ledger"]["ui_validated"] is False
-assert d["validation"]["status"]=="pending_exact_branch_readback"
+assert d["validation"]["status"]=="passed"
 print("PASS J04: both lexical alternatives preserved, report boundary begins at J05, all holds active")
