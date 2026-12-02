@@ -47,4 +47,22 @@ assert followup["source_url_1376"] == "unmapped; no provider or edition crosswal
 assert d["lifecycle"]["holds_cleared"] == 0
 assert d["lifecycle"]["publication"] == "not published"
 
-print("PASS: S06 variant boundary, line/page locator uncertainty, second-edition retrieval limit, live hashes, and held lifecycle")
+
+probe = d["source_crosswalk_probe"]
+assert probe["claim_id"] == "108-S06"
+assert probe["checked_at"] == "2026-12-01T19:05:01-08:00"
+assert probe["database_read_only_checks"]["tafsir_entry_source_url"] == "1376"
+assert probe["database_read_only_checks"]["sources_registry"]["row_id"] == 55
+assert probe["database_read_only_checks"]["sources_registry"]["matching_id_1376"] == 0
+assert probe["database_read_only_checks"]["sources_registry"]["url"] is None
+assert probe["database_read_only_checks"]["books_registry"]["row_id"] == 53
+assert probe["database_read_only_checks"]["books_registry"]["edition_crosswalk"] == "not present in this record"
+assert probe["database_read_only_checks"]["book_entries_rows_with_source_url_1376"] == 0
+assert probe["database_read_only_checks"]["research_sources_rows_for_source_ids_55_or_1376"] == 0
+assert probe["database_read_only_checks"]["external_link_map_matches_for_1376"] == 0
+assert probe["database_read_only_checks"]["external_reference_map_matches_for_1376"] == 0
+assert "historical ETL/import artifacts were not checked" in d["unresolved_holds"][-1]
+assert "No database writes" in probe["action"]
+assert d["lifecycle"]["holds_cleared"] == 0
+
+print("PASS: S06 variant, locator, source-ID crosswalk audit, live hashes, and held lifecycle")
