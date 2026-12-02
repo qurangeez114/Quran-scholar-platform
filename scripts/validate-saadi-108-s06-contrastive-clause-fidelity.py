@@ -31,7 +31,7 @@ assert "not visually verified" in edition["locator"]
 assert "physical-copy collation" in edition["finding"]
 assert "للمخلوق" in d["sources"][1]["reading"]
 assert "remains unmapped" in d["assessment"]["variant_boundary"]
-assert d["next_bounded_step"].startswith("Have an independent bilingual reviewer")
+assert d["next_bounded_step"].startswith("Independent bilingual review should compare")
 
 followup = d["edition_locator_followup"]
 assert followup["claim_id"] == "108-S06"
