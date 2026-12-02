@@ -132,4 +132,18 @@ assert corpus_scope["repository_history_probe"]["s108_import_readiness"]["databa
 assert "corpus-level legacy source identifier" in corpus_scope["finding"]
 assert "provider/edition unresolved" in corpus_scope["finding"]
 
+may_history = d["may_ingestion_history_followup"]
+assert may_history["claim_id"] == "108-S06"
+assert may_history["checked_at"] == "2026-12-01T23:59:33-08:00"
+assert may_history["commit_window"]["commits_reviewed"] == 68
+assert may_history["commit_window"]["unique_changed_paths"] == ["index.html","research.html","index-1.html"]
+assert may_history["commit_window"]["tafsir_or_source_related_paths"] == 0
+assert "110-114" in may_history["source_fetch_code_review"]["script_scope"]
+assert may_history["import_readiness_recheck"]["database_written"] is False
+assert may_history["live_readback"]["all_source_url_1376_rows"]["arabic"] == 6236
+assert may_history["live_readback"]["all_source_url_1376_rows"]["english"] == 6236
+assert may_history["live_readback"]["source_registry_1376"] is None
+assert "unmapped corpus-level legacy ID" in may_history["finding"]
+assert d["preflight"]["active_holds"] == 48 and d["lifecycle"]["holds_cleared"] == 0
+
 print("PASS: S06 edition page witness, bounded historical source-ID audit, live readback, and held lifecycle")
