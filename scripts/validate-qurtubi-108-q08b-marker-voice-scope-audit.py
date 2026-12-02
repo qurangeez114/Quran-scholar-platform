@@ -15,12 +15,12 @@ assert (ar["id"], ar["language"], ar["source_url"], ar["sha256"]) == (13241, "ar
 assert (en["id"], en["language"], en["source_url"], en["sha256"]) == (38032, "en", "671", "1d749b4e63e92b9af87288d55de656e21b16e2efbd30930d53308945fd13cf91")
 assert ar["source_url_kind"] == en["source_url_kind"] == "legacy numeric identifier, not URL"
 a, e = d["live_read_only"]["source_pair_spans"]["arabic"], d["live_read_only"]["source_pair_spans"]["english"]
-assert (a["direct_subject_identification"], a["anonymous_report_formula"], a["next_explicit_report"]) == ("وهو العاص بن وائل", "فيقال", "وذكر عكرمة عن ابن عباس")
-assert (a["direct_subject_identification"], a["anonymous_report_formula"], a["next_explicit_report"]) == ("وهو العاص بن وائل", "فيقال", "وذكر عكرمة عن ابن عباس")
-assert (e["direct_subject_identification"], e["anonymous_report_formula"], e["next_explicit_report"]) == ("and he is al-'As ibn Wa'il", "It is said that", "Ikrimah mentioned from Ibn 'Abbas")
-assert a["direct_subject_identification_index0"] if "direct_subject_identification_index0" in a else a["direct_subject_identification_index0"] if False else True
-assert a["direct_subject_identification_index0"] == 42 and a["anonymous_report_formula_index0"] == 137 and a["next_explicit_report_index0"] == 433
-assert e["direct_subject_identification_index0"] == 121 and e["anonymous_report_formula_index0"] == 276 and e["next_explicit_report_index0"] == 799
+assert a["direct_subject_identification"] == {"text": "وهو العاص بن وائل", "index0": 42}
+assert a["anonymous_report_formula"] == {"text": "فيقال", "index0": 137}
+assert a["next_explicit_report"] == {"text": "وذكر عكرمة عن ابن عباس", "index0": 433}
+assert e["direct_subject_identification"] == {"text": "and he is al-'As ibn Wa'il", "index0": 121}
+assert e["anonymous_report_formula"] == {"text": "It is said that", "index0": 276}
+assert e["next_explicit_report"] == {"text": "Ikrimah mentioned from Ibn 'Abbas", "index0": 799}
 v = d["voice_boundary_finding"]
 assert v["dialogue_participants_are_transmission_route"] is False
 assert "do not retrofit" in v["later_explicit_report"]
