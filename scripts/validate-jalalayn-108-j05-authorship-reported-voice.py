@@ -6,6 +6,7 @@ from pathlib import Path
 DATA = Path("data/tafsir/staging/jalalayn-108-j05-authorship-reported-voice-2026-12-02.json")
 d = json.loads(DATA.read_text(encoding="utf-8"))
 assert d["scope"]["claim_id"] == "108-J05" and d["scope"]["verse"] == 3
+assert d["validation"]["status"] == "passed" and d["validation"]["exact_GitHub_readback_before_execution"] is True
 assert d["scope"]["surah"] == 108 and d["scope"]["scholar_key"] == "jalalayn"
 live = d["live_read_only_witness"]
 assert (live["id"], live["sura"], live["aya"], live["scholar_key"]) == (23673,108,3,"jalalayn")
