@@ -97,3 +97,24 @@ assert "rejected by connector" in archive["archive_listing_limit"]
 assert archive["conclusion"].startswith("No import/source mapping artifact was present")
 
 print("PASS J05: reported-voice boundary, live hashes, bounded 864 import/archive probe, and all 48/8 holds preserved")
+
+
+recheck = d["run_recheck"]
+assert recheck["at"] == "2026-12-02T10:05:14-08:00"
+assert recheck["git"]["latest_main_sha"] == "5e20b3d33c2f7008d50d2500b03c3cc914818a02"
+assert recheck["git"]["branch_head_before_this_checkpoint"] == "f9cfd8646a0dc4129e3986d55f6506593662d888"
+assert recheck["git"]["other_open_108_drafts"] == [470,489,492,493]
+assert recheck["git"]["pr470"]["state"] == "open" and recheck["git"]["pr470"]["draft"] is True
+assert recheck["closure_baseline"]["claims"] == 74 and recheck["closure_baseline"]["active_holds"] == 48
+assert recheck["closure_baseline"]["resolved_holds"] == 0 and recheck["closure_baseline"]["publication_ready_rows"] == 0
+assert recheck["closure_baseline"]["jalalayn_active_holds"] == 8 and recheck["closure_baseline"]["jalalayn_resolved_holds"] == 0
+live_now = recheck["live_read_only"]
+assert live_now["counts"] == {"tafsir_entries_total":54992,"tafsir_entries_s108":27,"tafsir_accuracy_analysis_total":331,"tafsir_accuracy_analysis_s108":0}
+assert live_now["jalalayn_s108_ids"] == [23671,23672,23673] and live_now["source_url"] == "864"
+assert live_now["md5"] == ["9e979577977673cbd978c01aeacc83ef","7ea70f59952b881022f47c78cc6ed96a","bfc428d0a843cf72c672275e26f1d49f"]
+assert live_now["row23673_sha256"] == "c87e16c462a22f83487462994014cd5c4628e5e427ad8474883f32ca63a9e8b8"
+assert recheck["preview_workflow"]["id"] == 46935324738 and recheck["preview_workflow"]["conclusion"] == "success"
+assert recheck["preview_workflow"]["event"] == "push" and recheck["preview_workflow"]["deployment_or_publish_step_found"] is False
+assert recheck["machine_checkpoint_validation"]["status"] == "passed"
+assert recheck["holds_cleared"] == 0 and recheck["source_864_remapped"] is False and recheck["database_written"] is False
+assert recheck["independent_review"] == "pending" and recheck["human_approval"] == "pending"
