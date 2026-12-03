@@ -44,4 +44,11 @@ s=D["status"]
 need(s["staged"] and not s["independently_reviewed"] and not s["human_approved"] and not s["published"] and not s["ui_validated"],"review gates")
 need(not s["live_database_changed"] and not s["sql_executed"] and not s["pr_merged"] and not s["deployed"],"no writes")
 need(len(D["unresolved_holds"])==8 and len(set(D["unresolved_holds"]))==8,"Qurtubi holds")
-print("PASS: Q04J adjacent page-label crosswalk, scan boundary, wording, attribution, live readback, and hold-preservation checks")
+st={x["source_id"]:x for x in D["source_locators"]}
+need("scribetools.com" in st["al_thalabi_scribetools_indexed_ocr_text"]["url"],"ScribeTools URL")
+need("page marker 310" in st["al_thalabi_scribetools_indexed_ocr_text"]["locator"] and "indexed OCR" in st["al_thalabi_scribetools_indexed_ocr_text"]["locator"],"OCR locator")
+need(st["al_thalabi_scribetools_indexed_ocr_text"]["text_anchor"]=="وقيل: معجزات أكثرت بها أهل الإجابة لدعوتك","OCR wording")
+sct=f["scribetools_textual_crosscheck"]
+need(sct["corresponding_text_present"] and sct["q04j_context_page_marker"]==310 and sct["origin_marker"]=="qīla_unnamed","OCR context")
+need(sct["textual_reading_corroborated"] and not sct["physical_scan_image_reviewed"] and not sct["digital_witness_independence_established"],"OCR limitations")
+print("PASS: Q04J digital page crosswalk, OCR-vs-scan boundary, wording, attribution, live readback, and hold-preservation checks")
