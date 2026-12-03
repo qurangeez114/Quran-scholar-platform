@@ -31,7 +31,7 @@ require((b["jalalayn_claims"], b["jalalayn_active_holds"],
         "Jalalayn baseline must remain 5 claims / 8 active / 0 resolved")
 ar, en, live = (d["witness_comparison"][k]
                 for k in ("arabic", "english_edition", "live_english"))
-require("نَزَلَتْ فِي" in ar["anchor"] and "العَاصِي" in ar["anchor"],
+require("نَزَلَتْ فِي" in ar["anchor"] and "بْن وَائِل" in ar["anchor"],
         "Arabic witness must retain passive occasion wording and named subject")
 require("PDF viewer p. 783" in en["locator"] and "108:3" in en["locator"],
         "English edition locator must remain page-specific")
