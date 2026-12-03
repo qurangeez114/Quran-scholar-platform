@@ -46,7 +46,7 @@ need(not s["live_database_changed"] and not s["sql_executed"] and not s["pr_merg
 need(len(D["unresolved_holds"])==8 and len(set(D["unresolved_holds"]))==8,"Qurtubi holds")
 st={x["source_id"]:x for x in D["source_locators"]}
 need("scribetools.com" in st["al_thalabi_scribetools_indexed_ocr_text"]["url"],"ScribeTools URL")
-need("page marker 310" in st["al_thalabi_scribetools_indexed_ocr_text"]["locator"] and "indexed OCR" in st["al_thalabi_scribetools_indexed_ocr_text"]["locator"],"OCR locator")
+need("printed page marker 310" in st["al_thalabi_scribetools_indexed_ocr_text"]["locator"] and "Indexed OCR" in st["al_thalabi_scribetools_indexed_ocr_text"]["locator"],"OCR locator")
 need(st["al_thalabi_scribetools_indexed_ocr_text"]["text_anchor"]=="وقيل: معجزات أكثرت بها أهل الإجابة لدعوتك","OCR wording")
 sct=f["scribetools_textual_crosscheck"]
 need(sct["corresponding_text_present"] and sct["q04j_context_page_marker"]==310 and sct["origin_marker"]=="qīla_unnamed","OCR context")
