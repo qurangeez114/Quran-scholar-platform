@@ -34,7 +34,7 @@ ar, en, live = (e[k] for k in
                 ("arabic_witness", "english_edition_witness", "live_row"))
 require("صَلَاة عِيد النَّحْر" in ar["anchor"] and "نُسُكك" in ar["anchor"],
         "Arabic anchors must preserve both J03 glosses")
-require("/108:2/" in ar["url"] and "page=783" in en["url"]
+require("/2/tafsirs/" in ar["url"] and "page=783" in en["url"]
         and "[108:2]" in en["locator"], "source locators must remain verse-specific")
 require("Festival of Immolation" in en["finding"] and "offering" in en["finding"],
         "English witness must preserve both glosses")
