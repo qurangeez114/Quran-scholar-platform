@@ -19,7 +19,7 @@ def validate(d):
     assert set(d["unresolved_holds"]) == REQUIRED_HOLDS
     assert d["bounded_finding"]["q06_voice_boundary"].startswith("UNRESOLVED")
     assert d["bounded_finding"]["edition_mapping"].endswith("unmapped.")
-    assert all(r["source_url"] == "671" for r in d["preflight"]["live_qurtubi_s108_v2"].values() if isinstance(r, dict) and "source_url" in r)
+    assert d["preflight"]["live_qurtubi_s108_v2"]["source_url"] == "671"
     assert all(s["url"].startswith("https://") for s in d["source_anchors"])
     assert d["action"]["live_rows_changed"] is False
     assert d["action"]["sql_executed"] is False
