@@ -33,7 +33,18 @@ def check(d):
     assert ocr["ocr_quality_label"] == "medium"
     assert ocr["exact_text"] == "وقيل: معجزات أكثرت بها أهل الإجابة لدعوتك"
     assert "anonymous qīla" in ocr["speaker_boundary"]
-    assert d["bounded_finding"]["page_locator_status"] == "OCR_consistent_with_printed_p310; visual_facsimile_confirmation_pending"
+    assert d["bounded_finding"]["page_locator_status"] == "visually_confirmed_archive_printed_p310; archive_to_turath_binary_identity_unverified"
+    visual = d["visual_scan_confirmation"]
+    assert visual["status"] == "visually_confirmed_archive_facsimile_page_locator_only"
+    assert visual["archive_item_id"] == "FP56776"
+    assert visual["selected_file"] == "10_56785.pdf"
+    assert visual["viewer_sequence"] == 309
+    assert visual["printed_pages_visible"] == {"right":310,"left":311}
+    assert visual["target_printed_page_side"] == "right"
+    assert visual["visible_text"] == "وقيل: معجزات أكثرت بها أهل الإجابة لدعوتك"
+    assert visual["archive_to_turath_binary_identity_verified"] is False
+    assert "does not prove byte identity" in visual["scope"]
+    assert anchors["turath_volume_10_scan"]["locator"].endswith("binary identity remains unverified.")
     assert d["bounded_finding"]["source_url_671_mapping"] is False
     assert d["bounded_finding"]["ingestion_provenance"] == "not_established"
     assert d["live_read_only"]["project_id"] == "ylosytbxpzxzwfzjpaej"
@@ -62,7 +73,9 @@ def main():
         lambda x: x["baseline"].update(active_holds=47),
         lambda x: x["status"].update(published=True),
         lambda x: x["status"].update(holds_cleared=True),
-        lambda x: x["bounded_finding"].update(page_locator_status="visually_verified"),
+        lambda x: x["bounded_finding"].update(page_locator_status="unverified"),
+        lambda x: x["visual_scan_confirmation"].update(printed_pages_visible={"right":311,"left":312}),
+        lambda x: x["visual_scan_confirmation"].update(archive_to_turath_binary_identity_verified=True),
         lambda x: x["bounded_finding"].update(ingestion_provenance="proved"),
         lambda x: x["source_anchors"][2]["asset_basename_concordance"].update(byte_identity_verified=True),
         lambda x: x["live_read_only"].update(writes=1),
@@ -76,7 +89,7 @@ def main():
         except (AssertionError, KeyError):
             continue
         raise AssertionError("unsafe status/evidence mutation was accepted")
-    print("PASS: Turath vol.10 edition metadata, 10_56785 asset-name crosswalk, OCR p.310 locator, voice boundary, live fingerprints, and hold/publication controls")
+    print("PASS: Turath catalog metadata, archive facsimile printed p.310 visual locator, archive/Turath identity limit, Q04J voice boundary, live fingerprints, and hold/publication controls")
 
 
 if __name__ == "__main__":
