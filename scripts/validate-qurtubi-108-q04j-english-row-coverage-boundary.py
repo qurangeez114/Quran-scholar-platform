@@ -5,7 +5,7 @@ from pathlib import Path
 
 def check(d):
     assert d["target"]["claim_id"] == "108-Q04J"
-    assert d["correction_note"]["created_at_pt"] if "created_at_pt" in d["correction_note"] else True
+    assert d["created_at_pt"] == "2026-12-03"
     assert d["preflight"]["baseline"] == {
         "source_level_claims":74,"active_holds":48,"cleared_holds":0,
         "publication_ready_rows":0,"chapter_complete":False
