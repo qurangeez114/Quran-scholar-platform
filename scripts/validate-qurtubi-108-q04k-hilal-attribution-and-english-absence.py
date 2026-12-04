@@ -20,9 +20,9 @@ def check(d):
     assert "الثالث عشر" in ar["exact_context"]
     assert "no transmission chain" in ar["voice_boundary"]
     assert "vol.20" in a["islamweb_qurtubi_volume20"]["locator"]
-    assert "does not establish a transmission chain" in d["bounded_finding"]["voice_limit"]
+    assert "authenticate a transmission chain" in d["bounded_finding"]["voice_limit"]
     assert "not a demonstrated mistranslation" in d["bounded_finding"]["english_fidelity"]
-    assert "cause remains unknown" in d["bounded_finding"]["english_fidelity"]
+    assert "cause is unknown" in d["bounded_finding"]["english_fidelity"]
     assert d["live_read_only"]["writes"] == 0
     assert d["status"] == {"staged":True,"independently_reviewed":False,"human_approved":False,"published":False,"ui_validated":False,"live_database_changed":False,"sql_executed":False,"holds_cleared":False,"deployed":False}
     assert len(d["unresolved_holds"]) == 6
