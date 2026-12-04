@@ -26,7 +26,7 @@ def main():
     d=json.loads(FILE.read_text(encoding="utf-8")); validate(d)
     mutations=(
       lambda x:x["finding"].update(voice="RESOLVED"),
-      lambda x:x["preflight"]["matrix"].update(holds_cleared=1),
+      lambda x:x["preflight"]["matrix"].update(cleared=1),
       lambda x:x["unresolved_holds"].pop(),
       lambda x:x["finding"].update(locator="verified printed page"),
       lambda x:x["action"].update(live_rows_changed=True),
