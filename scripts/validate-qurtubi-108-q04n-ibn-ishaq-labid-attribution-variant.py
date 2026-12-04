@@ -16,7 +16,7 @@ def check(d):
     assert en["md5"]=="a2ed72b9348cbf3c4fbcfff5e7567bb7"
     assert "وقال ابن إسحاق" in ar["exact_context"] and "وذكر بيت لبيد" in ar["exact_context"]
     assert "فجعنا بفقده" in ar["exact_context"]
-    assert "said: Labid" in d["bounded_finding"]["voice_boundary"]
+    assert "nested attribution" in d["bounded_finding"]["voice_boundary"] and "poet" in d["bounded_finding"]["voice_boundary"]
     assert "بيومه" in d["bounded_finding"]["variant_boundary"]
     assert "No isnad" in d["bounded_finding"]["route_boundary"]
     assert "first and second" in d["bounded_finding"]["preference_boundary"]
