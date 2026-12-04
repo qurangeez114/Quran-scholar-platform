@@ -22,7 +22,7 @@ def validate(d):
     assert d["bounded_finding"]["q06_voice_boundary"].startswith("UNRESOLVED")
     assert d["bounded_finding"]["edition_mapping"].endswith("remains unmapped.")
     pdf = next(s for s in d["source_anchors"] if s["source_id"] == "waqfeya_archive_volume4_candidate")
-    assert "could not be inspected" in pdf["finding"]
+    assert "inaccessible" in pdf["finding"]
     assert d["live_rows"][0]["source_url"] == "671"
     assert d["live_rows"][1]["source_url"] == "671"
     a = d["action"]
