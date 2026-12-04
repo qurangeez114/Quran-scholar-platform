@@ -7,7 +7,7 @@ def check(d):
  assert d["target"]["claim_id"]=="108-Q06"
  assert d["finding"]["voice_boundary_in_live_arabic"].startswith("SOURCE-TEXT CLEAR")
  assert d["finding"]["status"].startswith("staged_for_independent")
- assert "Malik" in d["finding"]["reporter_vs_originator"]
+ assert d["finding"]["reporter_vs_originator"].startswith("Malik is the authority reported by Ibn al-Arabi")
  assert d["preflight"]["claims"]==74 and d["preflight"]["active_holds"]==48 and d["preflight"]["cleared_holds"]==0
  assert d["baseline"]["active_holds"]==48 and d["baseline"]["holds_cleared"]==0
  assert d["preflight"]["live"]["legacy_source_url"]=="671"
