@@ -26,7 +26,7 @@ def check(d):
     anchors = {a["id"]: a for a in d["source_anchors"]}
     assert anchors["turath_edition_catalog"]["metadata"]["editor"] == "Abu Muhammad Ibn Ashur"
     assert anchors["turath_edition_catalog"]["metadata"]["edition"] == "First edition, 1422 AH / 2002 CE"
-    assert anchors["turath_volume_10_scan"]["asset"].endswith("10_56785.pdf")
+    assert anchors["turath_volume_10_scan"]["url"].endsWith("10_56785.pdf")
     ocr = anchors["scribetools_volume_10_ocr"]
     assert ocr["asset_basename_concordance"]["scribetools_file_identifier"].startswith("10_56785-")
     assert ocr["asset_basename_concordance"]["byte_identity_verified"] is False
