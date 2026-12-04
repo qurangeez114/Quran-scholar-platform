@@ -10,7 +10,7 @@ def validate(d):
     assert d["target"]["claim_id"]=="108-Q06"
     assert d["preflight"]["matrix"]["claims"]==74
     assert d["preflight"]["matrix"]["active_holds"]==48
-    assert d["preflight"]["matrix"]["holds_cleared"]==0
+    assert d["preflight"]["matrix"]["cleared"]==0
     assert d["baseline"]["qurtubi_active_holds"]==8
     assert set(d["unresolved_holds"])==HOLDS
     assert d["finding"]["voice"].startswith("UNRESOLVED")
