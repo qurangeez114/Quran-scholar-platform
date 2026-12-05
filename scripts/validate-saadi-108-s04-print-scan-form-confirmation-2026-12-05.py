@@ -32,7 +32,7 @@ def validate(d):
     assert "moves them" in en["anchor"]
     a=d["assessment"]
     assert "Unresolved" in a["english_antecedent"]
-    assert "unknown" in a["digital_variant"]
+    assert "Unresolved" in a["digital_variant"] and "lineage" in a["digital_variant"]
     assert "1376 remains an unmapped" in a["source_id"]
     status=d["status"]
     assert status["staged"] is True and status["reviewed"] is False
