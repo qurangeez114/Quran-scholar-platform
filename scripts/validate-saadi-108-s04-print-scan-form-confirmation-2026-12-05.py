@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Validate the bounded Saʿdi S04 printed-scan reading checkpoint."""
+import copy, json, sys
+from pathlib import Path
+
+def validate(d):
+    assert d["schema_version"] == "quranhikma-source-fidelity-checkpoint-v1"
+    assert d["claim"]["claim_id"] == "108-S04"
+    assert d["claim"]["surah"] == 108 and d["claim"]["ayah"] == 2
+    p=d["preflight"]
+    assert p["latest_main_sha"] == "5e20b3d33c2f7008d50d2500b03c3cc914818a02"
+    assert p["chapter_claims"] == 74 and p["active_holds"] == 48 and p["holds_cleared"] == 0
+    assert p["publication_ready_rows"] == 0 and p["target_pr_status"] == "open_draft_unmerged"
+    assert p["qurtubi_pr_470"]["state"] == "open" and p["qurtubi_pr_470"]["draft"] is True
+    assert p["qurtubi_pr_470"]["status"] == "proposed_correction_not_applied"
+    assert p["qurtubi_pr_470"]["source_url_671"] == "legacy_numeric_source_identifier_not_url"
+    scan=next(s for s in d["source_anchors"] if "scanned copy" in s.get("source",""))
+    assert "Book_3_1.pdf" in scan["url"] and "page=936" in scan["url"]
+    assert "٩٣٦" in scan["locator"] and "وتنقلها" in scan["observed_arabic"]
+    assert "Visual inspection" in scan["finding"] and "not OCR" in scan["finding"]
+    enc=next(s for s in d["source_anchors"] if s.get("provider") == "QuranEnc v1.0.0 via Ar-Risalah digital witness")
+    assert "وتنقله" in enc["reading"] and "unknown" in enc["finding"]
+    live=d["live_read_only"]
+    assert live["read_only"] is True and live["writes"] == 0
+    assert live["tafsir_entries_total"] == 54992 and live["tafsir_entries_surah108"] == 27
+    assert live["accuracy_analysis_total"] == 331 and live["accuracy_analysis_surah108"] == 0
+    ar,en=live["rows"]
+    assert (ar["id"],en["id"]) == (36287,48104)
+    assert ar["source_url"] == en["source_url"] == "1376"
+    assert ar["sha256"] == "94b52b9fc5d2c9345998c69b4eeb7e3a9c98fe308440c91e162a7f48a691a368"
+    assert en["sha256"] == "b592916ce3c51178cc313e96a714c70b23f8a136917c7620f2e5bd279e333696"
+    assert "moves them" in en["anchor"]
+    a=d["assessment"]
+    assert "Unresolved" in a["english_antecedent"]
+    assert "unknown" in a["digital_variant"]
+    assert "1376 remains an unmapped" in a["source_id"]
+    status=d["status"]
+    assert status["staged"] is True and status["reviewed"] is False
+    assert status["published"] is False and status["ui_validated"] is False
+    assert status["deployed"] is False and status["live_changed"] is False
+    assert status["hold_cleared"] is False
+    assert d["reviewer_approval"]["independent_scholarly_review"] == "pending"
+    assert d["reviewer_approval"]["human_approval"] == "pending"
+    assert len(d["unresolved_holds"]) >= 3
+
+def main():
+    d=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    validate(d)
+    rejected=0
+    for mutate in (
+        lambda x: x["preflight"].update(active_holds=47),
+        lambda x: x["status"].update(live_changed=True),
+        lambda x: x["status"].update(published=True),
+        lambda x: x["assessment"].update(english_antecedent="resolved"),
+        lambda x: x["source_anchors"][1].update(reading="وتنقله"),
+        lambda x: x["preflight"]["qurtubi_pr_470"].update(source_url_671="url"),
+    ):
+        bad=copy.deepcopy(d); mutate(bad)
+        try: validate(bad)
+        except (AssertionError, KeyError): rejected += 1
+    assert rejected == 6
+    print("PASS: S04 printed form is source-anchored; English antecedent and variant remain held; 6 unsafe mutations rejected.")
+if __name__ == "__main__":
+    main()
