@@ -34,7 +34,7 @@ def validate(d):
     assert "Unresolved" in a["english_antecedent"]
     assert "Unresolved" in a["digital_variant"] and "provenance" in a["digital_variant"]
     assert "1376 remains an unmapped" in a["source_id"]
-    follow=d["follow_up_addenda"][-1]
+    follow=d["follow_up_addenda"][-2]
     assert follow["checkpoint_id"] == "saadi-108-s04-english-witness-antecedent-2026-12-05"
     witness=follow["source_anchor"]
     assert "madeenah.com/wp-content/uploads" in witness["url"]
