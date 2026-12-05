@@ -49,6 +49,7 @@ def validate(d):
     assert provenance["checkpoint_id"] == "saadi-108-s04-legacy-source-english-provenance-probe-2026-12-05"
     assert provenance["assessment"]["source_id"] == "1376 remains unresolved; neither QuranEnc's general English translation catalogue nor the Shafee3 page is linked to live row 48104 as its source."
     assert provenance["assessment"]["live_english_decision"] == "unresolved"
+    assert provenance["status"]["published"] is False and provenance["status"]["hold_cleared"] is False
     quranenc=next(x for x in provenance["source_anchors"] if x["source"] == "QuranEnc English catalogue")
     assert quranenc["url"] == "https://quranenc.com/en/"
     shafee3=next(x for x in provenance["source_anchors"] if x["source"] == "Shafee3 digital Sūrah 108:2 page")
