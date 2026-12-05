@@ -45,6 +45,15 @@ def validate(d):
     assert follow["comparison"]["live_english_row_id"] == 48104
     assert follow["comparison"]["live_english_sha256"] == "b592916ce3c51178cc313e96a714c70b23f8a136917c7620f2e5bd279e333696"
     assert follow["status"]["hold_cleared"] is False and follow["status"]["published"] is False
+    provenance=d["follow_up_addenda"][-1]
+    assert provenance["checkpoint_id"] == "saadi-108-s04-legacy-source-english-provenance-probe-2026-12-05"
+    assert provenance["assessment"]["source_id"] == "1376 remains unresolved; neither QuranEnc's general English translation catalogue nor the Shafee3 page is linked to live row 48104 as its source."
+    assert provenance["assessment"]["live_english_decision"] == "unresolved"
+    quranenc=next(x for x in provenance["source_anchors"] if x["source"] == "QuranEnc English catalogue")
+    assert quranenc["url"] == "https://quranenc.com/en/"
+    shafee3=next(x for x in provenance["source_anchors"] if x["source"] == "Shafee3 digital Sūrah 108:2 page")
+    assert "lines 39-41" in shafee3["locator"] and "lines 56-58" in shafee3["locator"]
+    assert "does not map" in quranenc["finding"]
     status=d["status"]
     assert status["staged"] is True and status["reviewed"] is False
     assert status["published"] is False and status["ui_validated"] is False
@@ -66,12 +75,14 @@ def main():
         lambda x: x["source_anchors"][1].update(observed_arabic="وتنقله"),
         lambda x: x["follow_up_addenda"][-1]["assessment"].update(live_english_decision="resolved"),
         lambda x: x["follow_up_addenda"][-1]["status"].update(hold_cleared=True),
+        lambda x: x["follow_up_addenda"][-1]["assessment"].update(source_id="mapped_to_quranenc"),
+        lambda x: x["follow_up_addenda"][-1]["status"].update(published=True),
         lambda x: x["preflight"]["qurtubi_pr_470"].update(source_url_671="url"),
     ):
         bad=copy.deepcopy(d); mutate(bad)
         try: validate(bad)
         except (AssertionError, KeyError): rejected += 1
-    assert rejected == 8
-    print("PASS: S04 printed form is source-anchored; English antecedent and variant remain held; 8 unsafe mutations rejected.")
+    assert rejected == 10
+    print("PASS: S04 printed form is source-anchored; English antecedent and variant remain held; 10 unsafe mutations rejected.")
 if __name__ == "__main__":
     main()
