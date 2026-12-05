@@ -36,7 +36,7 @@ def validate(d):
     assert "Unresolved" in a["english_antecedent"]
     assert "Unresolved" in a["digital_variant"] and "provenance" in a["digital_variant"]
     assert "1376 remains an unmapped" in a["source_id"]
-    follow=d["follow_up_addenda"][-5]
+    follow=d["follow_up_addenda"][-6]
     assert follow["checkpoint_id"] == "saadi-108-s04-english-witness-antecedent-2026-12-05"
     witness=follow["source_anchor"]
     assert "madeenah.com/wp-content/uploads" in witness["url"]
@@ -47,12 +47,12 @@ def validate(d):
     assert follow["comparison"]["live_english_row_id"] == 48104
     assert follow["comparison"]["live_english_sha256"] == "b592916ce3c51178cc313e96a714c70b23f8a136917c7620f2e5bd279e333696"
     assert follow["status"]["hold_cleared"] is False and follow["status"]["published"] is False
-    provenance=d["follow_up_addenda"][-4]
+    provenance=d["follow_up_addenda"][-5]
     assert provenance["checkpoint_id"] == "saadi-108-s04-legacy-source-english-provenance-probe-2026-12-05"
     assert provenance["assessment"]["source_id"] == "1376 remains unresolved; neither QuranEnc's general English translation catalogue nor the Shafee3 page is linked to live row 48104 as its source."
     assert provenance["assessment"]["live_english_decision"] == "unresolved"
     assert provenance["status"]["published"] is False and provenance["status"]["hold_cleared"] is False
-    iiph=d["follow_up_addenda"][-3]
+    iiph=d["follow_up_addenda"][-4]
     assert iiph["checkpoint_id"] == "saadi-108-s04-iiph-english-witness-2026-12-05"
     assert "Nasiruddin al-Khattab" in iiph["source_anchor"]["source"]
     assert "printed p. 458" in iiph["source_anchor"]["text_locator"]
@@ -60,7 +60,7 @@ def validate(d):
     assert iiph["assessment"]["live_english_decision"] == "unresolved"
     assert "not attributed to IIPH" in iiph["assessment"]["source_id"]
     assert iiph["status"]["published"] is False and iiph["status"]["hold_cleared"] is False
-    storage=d["follow_up_addenda"][-2]
+    storage=d["follow_up_addenda"][-3]
     assert storage["checkpoint_id"] == "saadi-108-s04-stored-source-metadata-crosswalk-probe-2026-12-05"
     assert len(storage["checks"]) == 5
     assert "No matching source record" in storage["checks"][0]["result"]
@@ -74,7 +74,7 @@ def validate(d):
     assert storage["reviewer_approval"]["independent_scholarly_review"] == "pending"
     assert len(storage["unresolved_holds"]) >= 3
     assert "does not rule out an ETL manifest" in storage["assessment"]["limitation"]
-    footprint=d["follow_up_addenda"][-1]
+    footprint=d["follow_up_addenda"][-2]
     assert footprint["checkpoint_id"] == "saadi-108-s04-source-id-collection-footprint-2026-12-05"
     agg=footprint["live_aggregate"]
     assert agg["read_only"] is True and agg["writes"] == 0
@@ -85,6 +85,14 @@ def validate(d):
     assert "does not reveal" in footprint["assessment"]["source_id"]
     assert footprint["status"]["hold_cleared"] is False and footprint["status"]["published"] is False
     assert footprint["reviewer_approval"]["independent_scholarly_review"] == "pending"
+    ingest=d["follow_up_addenda"][-1]
+    assert ingest["checkpoint_id"] == "saadi-108-s04-fetched-at-import-pattern-probe-2026-12-05"
+    assert "one distinct timestamp" in ingest["source_anchors"][0]["finding"]
+    assert "6,236 distinct timestamps" in ingest["source_anchors"][0]["finding"]
+    assert "No matching lines" in ingest["source_anchors"][1]["finding"]
+    assert "do not map" in ingest["assessment"]["source_id"]
+    assert ingest["status"]["live_changed"] is False and ingest["status"]["hold_cleared"] is False
+    assert ingest["reviewer_approval"]["independent_scholarly_review"] == "pending"
     quranenc=next(x for x in provenance["source_anchors"] if x["source"] == "QuranEnc English catalogue")
     assert quranenc["url"] == "https://quranenc.com/en/"
     shafee3=next(x for x in provenance["source_anchors"] if x["source"] == "Shafee3 digital Sūrah 108:2 page")
@@ -109,26 +117,30 @@ def main():
         lambda x: x["status"].update(published=True),
         lambda x: x["assessment"].update(english_antecedent="resolved"),
         lambda x: x["source_anchors"][1].update(observed_arabic="وتنقله"),
-        lambda x: x["follow_up_addenda"][-3]["assessment"].update(live_english_decision="resolved"),
-        lambda x: x["follow_up_addenda"][-3]["status"].update(hold_cleared=True),
-        lambda x: x["follow_up_addenda"][-3]["assessment"].update(source_id="mapped_to_quranenc"),
-        lambda x: x["follow_up_addenda"][-3]["status"].update(published=True),
-        lambda x: x["follow_up_addenda"][-3]["assessment"].update(source_id="mapped_to_iiph"),
-        lambda x: x["follow_up_addenda"][-3]["assessment"].update(live_english_decision="resolved"),
+        lambda x: x["follow_up_addenda"][-4]["assessment"].update(live_english_decision="resolved"),
+        lambda x: x["follow_up_addenda"][-4]["status"].update(hold_cleared=True),
+        lambda x: x["follow_up_addenda"][-4]["assessment"].update(source_id="mapped_to_quranenc"),
+        lambda x: x["follow_up_addenda"][-4]["status"].update(published=True),
+        lambda x: x["follow_up_addenda"][-4]["assessment"].update(source_id="mapped_to_iiph"),
+        lambda x: x["follow_up_addenda"][-4]["assessment"].update(live_english_decision="resolved"),
         lambda x: x["preflight"]["qurtubi_pr_470"].update(source_url_671="url"),
-        lambda x: x["follow_up_addenda"][-2]["checks"][0].update(result="mapping found"),
-        lambda x: x["follow_up_addenda"][-2]["assessment"].update(source_id="mapped_to_iiph"),
-        lambda x: x["follow_up_addenda"][-2]["status"].update(hold_cleared=True),
-        lambda x: x["follow_up_addenda"][-2]["reviewer_approval"].update(independent_scholarly_review="approved"),
-        lambda x: x["follow_up_addenda"][-1]["live_aggregate"]["languages"]["ar"].update(row_count=0),
-        lambda x: x["follow_up_addenda"][-1]["live_aggregate"]["languages"]["en"].update(s108_rows=4),
-        lambda x: x["follow_up_addenda"][-1]["live_aggregate"].update(source_url="https://source"),
+        lambda x: x["follow_up_addenda"][-3]["checks"][0].update(result="mapping found"),
+        lambda x: x["follow_up_addenda"][-4]["assessment"].update(source_id="mapped_to_iiph"),
+        lambda x: x["follow_up_addenda"][-4]["status"].update(hold_cleared=True),
+        lambda x: x["follow_up_addenda"][-3]["reviewer_approval"].update(independent_scholarly_review="approved"),
+        lambda x: x["follow_up_addenda"][-2]["live_aggregate"]["languages"]["ar"].update(row_count=0),
+        lambda x: x["follow_up_addenda"][-2]["live_aggregate"]["languages"]["en"].update(s108_rows=4),
+        lambda x: x["follow_up_addenda"][-2]["live_aggregate"].update(source_url="https://source"),
         lambda x: x["follow_up_addenda"][-1]["status"].update(hold_cleared=True),
+        lambda x: x["follow_up_addenda"][-2]["source_anchors"][0].update(finding="mapped to edition"),
+        lambda x: x["follow_up_addenda"][-2]["assessment"].update(source_id="mapped"),
+        lambda x: x["follow_up_addenda"][-2]["status"].update(hold_cleared=True),
+        lambda x: x["follow_up_addenda"][-2]["status"].update(published=True),
     ):
         bad=copy.deepcopy(d); mutate(bad)
         try: validate(bad)
         except (AssertionError, KeyError): rejected += 1
-    assert rejected == 20
-    print("PASS: S04 printed form is source-anchored; English antecedent and variant remain held; 20 unsafe mutations rejected.")
+    assert rejected == 24
+    print("PASS: S04 printed form is source-anchored; English antecedent and variant remain held; 24 unsafe mutations rejected.")
 if __name__ == "__main__":
     main()
