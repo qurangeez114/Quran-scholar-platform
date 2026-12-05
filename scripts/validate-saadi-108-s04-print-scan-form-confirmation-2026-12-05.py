@@ -11,6 +11,8 @@ def validate(d):
     assert p["latest_main_sha"] == "5e20b3d33c2f7008d50d2500b03c3cc914818a02"
     assert p["chapter_claims"] == 74 and p["active_holds"] == 48 and p["holds_cleared"] == 0
     assert p["publication_ready_rows"] == 0 and p["target_pr_status"] == "open_draft_unmerged"
+    assert p["closure_readiness"]["path"] == "data/tafsir/staging/surah-108-six-scholar-closure-readiness-final-2026-11-11.json"
+    assert p["closure_readiness"]["blob"] == "a11c785d921c8f34b96fc8d4403a05d316800165"
     assert p["qurtubi_pr_470"]["state"] == "open" and p["qurtubi_pr_470"]["draft"] is True
     assert p["qurtubi_pr_470"]["status"] == "proposed_correction_not_applied"
     assert p["qurtubi_pr_470"]["source_url_671"] == "legacy_numeric_source_identifier_not_url"
@@ -64,7 +66,7 @@ def validate(d):
     assert "No matching source record" in storage["checks"][0]["result"]
     assert "No matching object rows" in storage["checks"][1]["result"]
     assert "No matching rows" in storage["checks"][2]["result"]
-    assert "bounded" in storage["checks"][3]["result"]
+    assert "bounded" in storage["checks"][3]["result"] and "chapter_complete=false" in storage["checks"][3]["result"]
     assert "not a retained source-specific import manifest" in storage["checks"][4]["result"]
     assert storage["assessment"]["source_id"] == "The live source_url='1376' remains an unmapped legacy identifier in the inspected records."
     assert storage["status"]["live_changed"] is False and storage["status"]["hold_cleared"] is False
