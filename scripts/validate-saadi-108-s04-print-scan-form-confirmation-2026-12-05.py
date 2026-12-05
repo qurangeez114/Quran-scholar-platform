@@ -53,7 +53,7 @@ def validate(d):
     assert quranenc["url"] == "https://quranenc.com/en/"
     shafee3=next(x for x in provenance["source_anchors"] if x["source"] == "Shafee3 digital Sūrah 108:2 page")
     assert "lines 39-41" in shafee3["locator"] and "lines 56-58" in shafee3["locator"]
-    assert "does not map" in quranenc["finding"]
+    assert "does not identify" in quranenc["finding"] and "map live source_url=1376" in quranenc["finding"]
     status=d["status"]
     assert status["staged"] is True and status["reviewed"] is False
     assert status["published"] is False and status["ui_validated"] is False
