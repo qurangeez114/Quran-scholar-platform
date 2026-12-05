@@ -34,6 +34,17 @@ def validate(d):
     assert "Unresolved" in a["english_antecedent"]
     assert "Unresolved" in a["digital_variant"] and "provenance" in a["digital_variant"]
     assert "1376 remains an unmapped" in a["source_id"]
+    follow=d["follow_up_addenda"][-1]
+    assert follow["checkpoint_id"] == "saadi-108-s04-english-witness-antecedent-2026-12-05"
+    witness=follow["source_anchor"]
+    assert "madeenah.com/wp-content/uploads" in witness["url"]
+    assert "printed p. 238" in witness["edition_locator"]
+    assert "body’s moving from one posture of servitude to another" in witness["observed_english"]
+    assert "does not identify the translator" in witness["bibliographic_anchor"]
+    assert follow["assessment"]["live_english_decision"] == "unresolved"
+    assert follow["comparison"]["live_english_row_id"] == 48104
+    assert follow["comparison"]["live_english_sha256"] == "b592916ce3c51178cc313e96a714c70b23f8a136917c7620f2e5bd279e333696"
+    assert follow["status"]["hold_cleared"] is False and follow["status"]["published"] is False
     status=d["status"]
     assert status["staged"] is True and status["reviewed"] is False
     assert status["published"] is False and status["ui_validated"] is False
@@ -53,12 +64,14 @@ def main():
         lambda x: x["status"].update(published=True),
         lambda x: x["assessment"].update(english_antecedent="resolved"),
         lambda x: x["source_anchors"][1].update(observed_arabic="وتنقله"),
+        lambda x: x["follow_up_addenda"][-1]["assessment"].update(live_english_decision="resolved"),
+        lambda x: x["follow_up_addenda"][-1]["status"].update(hold_cleared=True),
         lambda x: x["preflight"]["qurtubi_pr_470"].update(source_url_671="url"),
     ):
         bad=copy.deepcopy(d); mutate(bad)
         try: validate(bad)
         except (AssertionError, KeyError): rejected += 1
-    assert rejected == 6
-    print("PASS: S04 printed form is source-anchored; English antecedent and variant remain held; 6 unsafe mutations rejected.")
+    assert rejected == 8
+    print("PASS: S04 printed form is source-anchored; English antecedent and variant remain held; 8 unsafe mutations rejected.")
 if __name__ == "__main__":
     main()
