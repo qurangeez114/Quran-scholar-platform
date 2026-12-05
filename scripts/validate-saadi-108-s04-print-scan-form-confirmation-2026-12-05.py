@@ -18,7 +18,7 @@ def validate(d):
     assert "Book_3_1.pdf" in scan["url"] and "page=936" in scan["url"]
     assert "٩٣٦" in scan["locator"] and "وتنقلها" in scan["observed_arabic"]
     assert "Visual inspection" in scan["finding"] and "not OCR" in scan["finding"]
-    enc=next(s for s in d["source_anchors"] if s.get("provider") == "QuranEnc v1.0.0 via Ar-Risalah digital witness")
+    enc=next(s for s in d["source_anchors"] if s.get("source","").startswith("QuranEnc v1.0.0"))
     assert "وتنقله" in enc["reading"] and "unknown" in enc["finding"]
     live=d["live_read_only"]
     assert live["read_only"] is True and live["writes"] == 0
@@ -52,7 +52,7 @@ def main():
         lambda x: x["status"].update(live_changed=True),
         lambda x: x["status"].update(published=True),
         lambda x: x["assessment"].update(english_antecedent="resolved"),
-        lambda x: x["source_anchors"][1].update(reading="وتنقله"),
+        lambda x: x["source_anchors"][1].update(observed_arabic="وتنقله"),
         lambda x: x["preflight"]["qurtubi_pr_470"].update(source_url_671="url"),
     ):
         bad=copy.deepcopy(d); mutate(bad)
