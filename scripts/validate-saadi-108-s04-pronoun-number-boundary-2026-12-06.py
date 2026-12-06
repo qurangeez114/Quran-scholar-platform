@@ -7,7 +7,7 @@ assert (en["id"],en["source_url"],en["md5"],en["exact_fragment"])==(48104,"1376"
 assert d["status"]=={"staged":"yes","independently_reviewed":"no","human_approved":"no","published":"no","ui_validated":"no"}
 assert d["safeguards"]["live_database_changed"] is False and d["safeguards"]["sql_executed"] is False and d["safeguards"]["holds_cleared"]==0
 assert d["safeguards"]["baseline_claims"]==74 and d["safeguards"]["baseline_active_holds"]==48
-assert d["bounded_finding"]["voice"].startswith("Saʿdī") and "unresolved" in d["bounded_finding"]["implication"]
+assert d["bounded_finding"]["voice"].startswith("Saʿdī") and "not independently resolved" in d["bounded_finding"]["implication"]
 for key,val in [("source_url","https://example.invalid"),("md5","0"*32)]:
  x=copy.deepcopy(d); x["live_read_only"]["arabic"][key]=val
  try:
