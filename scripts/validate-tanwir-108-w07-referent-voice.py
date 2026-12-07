@@ -36,10 +36,15 @@ assert "work-level" in metadata["observation"]
 assert data["independent_reviewer"].endswith("pending")
 assert data["human_approval"] == "pending"
 assert len(data["unresolved_holds"]) >= 4
-assert data["live_changes"] == {
-    "tafsir_entries": 0, "tafsir_accuracy_analysis": 0,
-    "sql_executed": False, "publication": False,
-    "ui_validation": False, "deployment": False
-}
+assert data["live_changes"]["tafsir_entries"] == 0
+assert data["live_changes"]["tafsir_accuracy_analysis"] == 0
+assert data["live_changes"]["sql_executed"] is False
+assert data["live_changes"]["publication"] is False
+assert data["live_changes"]["ui_validation"] is False
+assert data["live_changes"]["production_deployment"] is False
+preview = data["live_changes"]["automated_pr_preview"]
+assert preview["status"] == "processing"
+assert preview["production"] is False and preview["ui_validation"] is False
+assert "app.netlify.com/projects/fascinating-sunburst-516df8/deploys/" in preview["log_url"]
 assert "no live change" in data["next_bounded_target"]
 print("PASS: 108-W07 source alignment, voice boundary, disputed attribution, hashes, holds, and no-write gates")
