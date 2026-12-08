@@ -30,7 +30,7 @@ assert d["source_witnesses"]["ksu_qurtubi"]["q04i_anchor"] == "وعنه : هو �
 assert "does not name that person" in d["finding"]["clause_reading"]
 assert d["source_witnesses"]["existing_voice_plan"]["originating_voice_name"] is None
 assert d["source_witnesses"]["existing_voice_plan"]["attributed_authority_name"] is None
-assert "do not resolve the pronoun" in d["finding"]["attribution_boundary"]
+assert "Do not resolve the pronoun" in d["finding"]["attribution_boundary"]
 assert "Do not create a route" in d["finding"]["route_boundary"]
 assert "does not identify Q04I's reported source" in d["finding"]["author_position_boundary"]
 assert "abridged-translation absence" in d["finding"]["english_absence"]
