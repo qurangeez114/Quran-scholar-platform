@@ -17,7 +17,7 @@ assert rows[38031]["sha256"]=="a96d7aed0bccc235c2ab86c0eed60651d677ce70d41b89b26
 assert rows[13240]["anchor_positions_1based"]=={"anis_marker":201,"prayer_order":260}
 assert rows[38031]["anchor_positions_1based"]=={"english_attribution":452,"english_order":550}
 assert rows[13240]["source_url"]==rows[38031]["source_url"]=="671"
-assert "attributes in Qurtubi's text to Anas" in d["finding"]["voice_boundary"]
+assert "Qurtubi attributes to Anas" in d["finding"]["voice_boundary"]
 assert "supplies no isnad" in d["finding"]["route_boundary"]
 assert "explicitly begins this sentence with 'Anas said'" in d["finding"]["translation_alignment"]
 assert d["status_ledger"]["claim_hold"]=="active"
