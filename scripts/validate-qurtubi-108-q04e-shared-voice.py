@@ -15,7 +15,7 @@ assert rows[13239]["source_url"]==rows[38030]["source_url"]=="671"
 assert d["source_witness"]["arabic_anchor"].endswith("قاله أبو بكر بن عياش ويمان بن رئاب")
 assert rows[38030]["contains_authority_name"] is False and rows[38030]["contains_claim_meaning"] is False
 assert "must not imply they spoke jointly" in d["finding"]["representation_boundary"]
-assert "independence ... is unknown" in d["finding"]["independence"]
+assert "independence of Abu Bakr ibn Ayyash and Yaman ibn Ri'ab as external attestations is unknown" in d["finding"]["independence"]
 assert "none is supplied or inferred" in d["finding"]["route_boundary"]
 assert "explicit absence" in d["finding"]["english_boundary"]
 assert d["review_state"]["claim_hold"]=="active"
