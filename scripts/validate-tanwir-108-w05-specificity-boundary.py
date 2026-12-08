@@ -38,7 +38,7 @@ assert statuses == {
     "live_database_changed": False,
     "ui_validated": False,
 }
-assert "not a verified error or authorized correction" in claim["live_english_observation"]["scope_note"]
+assert claim["live_english_observation"]["text"] == "pray to your Lord on the day of immolation and offer a sacrifice."\nassert "not a verified error or authorized correction" in claim["live_english_observation"]["scope_note"]
 assert "does not independently settle" in claim["lexical_context"]["limit"]
 assert data["reviewer_and_approval"]["review_status"] == "pending"
 assert len(data["unresolved_holds"]) >= 3
