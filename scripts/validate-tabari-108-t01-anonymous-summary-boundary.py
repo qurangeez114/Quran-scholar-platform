@@ -33,7 +33,7 @@ assert claim["staged_plan"]["originating_voice"] == "unresolved in the claim-lev
 assert claim["staged_plan"]["english_coverage"] == "absent"
 assert claim["primary_witness"]["url"] == "https://quran.ksu.edu.sa/tafseer/tabary/sura108-aya1.html"
 assert "فقال بعضهم" in claim["primary_witness"]["anchors"]["anonymous_summary_line_24"]
-assert "عندنا" not in claim["primary_witness"]["anchors"]["own_preference_lines_64_65"]
+assert "عندي" in claim["primary_witness"]["anchors"]["own_preference_lines_64_65"]
 assert claim["source_voice"]["summary_voice"] == "anonymous reported interpretation (قال بعضهم)"
 assert claim["source_voice"]["claim_level_route_action"] == "none"
 assert claim["status"]["independent_review"] == "pending"
