@@ -29,7 +29,7 @@ assert rows[38030]["contains_q04n_anchor"] is False
 assert rows[38030]["contains_corresponding_english_meaning"] is False
 assert d["source_anchors"]["arabic"] == "وقال ابن إسحاق : هو العظيم من الأمر"
 assert "do not upgrade that report into a verified transmission chain" in d["finding"]["attribution"]
-assert "not a hadith" in d["finding"]["poetry_boundary"]
+assert "do not represent it as a hadith" in d["finding"]["poetry_boundary"]
 assert "translation coverage absence" in d["finding"]["english_absence"]
 assert d["status_ledger"]["claim_hold"] == "active"
 assert d["status_ledger"]["independent_review"] == "pending"
