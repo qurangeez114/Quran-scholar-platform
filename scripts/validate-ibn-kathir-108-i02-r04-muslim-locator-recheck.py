@@ -28,7 +28,7 @@ require("p. 337" in loc["source_specific_locator"] and "no. 1299" in loc["source
 require("Zuhayr ibn Harb" in loc["rijal_catalog_witness"]["observation"] and "al-Humaydi" in loc["rijal_catalog_witness"]["observation"],"contested Muslim route caveat")
 require("not an uncomplicated" in loc["rijal_catalog_witness"]["limitation"],"catalog evidence limitation")
 require("vol. 8, p. 473" in s["printed_edition"]["title"] and "does not furnish" in s["printed_edition"]["observation"],"printed edition locator and limitation")
-require("secondary and not counted" in d["source_access_followup_2026_12_09"]["source_leads"][2]["status"],"secondary transcript boundary")
+require("secondary indexed transcription only" in d["source_access_followup_2026_12_09"]["source_leads"][2]["status"],"secondary transcript boundary")
 require("not independently re-read" in d["source_access_followup_2026_12_09"]["source_leads"][0]["status"],"primary page access boundary")
 require(d["statuses"]["live_database_changed"] is False and d["statuses"]["published"] is False,"no write/publication")
 require(d["holds"]["chapter_active"]==48 and d["holds"]["ibn_kathir_active"]==8 and d["holds"]["ibn_kathir_resolved"]==0,"holds preserved")
