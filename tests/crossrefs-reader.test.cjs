@@ -6,7 +6,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+// The page's main script lives in reader.js; read both so the slice works wherever the code sits.
+const html = ['index.html', 'reader.js'].map(f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8')).join('\n');
 const start = html.indexOf('// Paginate thematic links when a verse exceeds');
 const end = html.indexOf('// ─── loadRiwayatPanel', start);
 assert.ok(start >= 0 && end > start, 'reader cross-reference functions must exist');
