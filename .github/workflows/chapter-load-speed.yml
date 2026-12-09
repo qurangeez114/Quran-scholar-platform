@@ -3,7 +3,9 @@ on:
   pull_request:
     paths:
       - index.html
+      - reader.js
       - tests/chapter-load-speed.test.cjs
+      - tests/riwayat-lazy.test.cjs
       - .github/workflows/chapter-load-speed.yml
   workflow_dispatch:
 permissions:
@@ -18,6 +20,12 @@ jobs:
         run: |
           git fetch --depth=1 origin main
           git show origin/main:index.html > index-before.html
+          # Once main also loads /reader.js, serve main's copy to the before page.
+          if git show origin/main:reader.js > reader-before.js 2>/dev/null; then
+            sed -i 's#src="/reader.js"#src="/reader-before.js"#' index-before.html
+          else
+            rm -f reader-before.js
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -27,6 +35,9 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Chapter load before and after, at phone and desktop widths
         run: node --test tests/chapter-load-speed.test.cjs
+      - name: Riwayat load only when their tab opens, and match main
+        if: always()
+        run: node --test tests/riwayat-lazy.test.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
