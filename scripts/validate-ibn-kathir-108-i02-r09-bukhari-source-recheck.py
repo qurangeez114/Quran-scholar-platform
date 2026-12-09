@@ -26,6 +26,10 @@ def validate(d):
     assert d["comparison"]["proposition_count_effect"] == 0
     assert d["comparison"]["authentication"].startswith("collection placement verified")
     assert d["comparison"]["interface_numbering_variants"] == [4965, 4701, 4681]
+    crosswalk = d["comparison"]["numbering_crosswalk"]
+    assert crosswalk["witness"]["displayed_labels"]["abd_al_baqi_number"] == 4701
+    assert crosswalk["witness"]["displayed_labels"]["al_bagha_number"] == 4965
+    assert "4681" in d["unresolved"][-1]
 
     live = d["live_readback"]
     assert live["access"] == "read_only"
