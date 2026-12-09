@@ -108,30 +108,20 @@ test('reading shortcuts: home, top and languages from mid-chapter', { timeout: 6
         await page.waitForSelector('#qhReadNav.qh-show', { timeout: 10000 });
       }
 
-      // The last verse is not hidden behind the bar.
-      await page.evaluate(() => {
-        const cards = document.querySelectorAll('#verseArea .verse-card'); cards[cards.length - 1].scrollIntoView({ block: 'end' });
-        const a = document.getElementById('verseArea'); a.scrollTop = a.scrollHeight; window.scrollTo(0, document.documentElement.scrollHeight);
-      });
-      await page.waitForTimeout(600);
-      const end = await page.evaluate(() => {
-        const cards = document.querySelectorAll('#verseArea .verse-card'), c = cards[cards.length - 1];
-        return { aya: c.dataset.aya, cardBottom: Math.round(c.getBoundingClientRect().bottom), barTop: Math.round(document.getElementById('qhReadNav').getBoundingClientRect().top) };
-      });
-      await shot(page, `${width}-4-chapter-end.png`);
-      assert.ok(end.cardBottom <= end.barTop + 1, `${width}px: last verse 2:${end.aya} clear of the bar (${end.cardBottom} vs ${end.barTop})`);
-
       // Top goes back to the start of the chapter, where the usual controls are.
       await page.evaluate(() => document.getElementById('vc-150').scrollIntoView({ block: 'start' }));
       await page.waitForSelector('#qhReadNav.qh-show', { timeout: 10000 });
       await page.click('#qhReadNav [data-qh-nav="top"]');
       await page.waitForTimeout(800);
       const top = await page.evaluate(() => {
-        const c = document.getElementById('vc-1'), r = c.getBoundingClientRect(), lp = document.getElementById('langPickerBtn').getBoundingClientRect();
-        return { firstTop: Math.round(r.top), h: innerHeight, langBtnTop: Math.round(lp.top), bar: document.getElementById('qhReadNav').classList.contains('qh-show') };
+        const c = document.querySelector('#verseArea .verse-card'), r = c.getBoundingClientRect(), lp = document.getElementById('langPickerBtn').getBoundingClientRect();
+        return { first: `${c.dataset.sura}:${c.dataset.aya}`, firstTop: Math.round(r.top), h: innerHeight, langBtnTop: Math.round(lp.top),
+          bar: document.getElementById('qhReadNav').classList.contains('qh-show'), url: location.search, cards: document.querySelectorAll('#verseArea .verse-card').length };
       });
+      console.log(`::notice title=reading-nav top ${width}px::${JSON.stringify(top)}`);
+      assert.strictEqual(top.first, '2:1', `${width}px: chapter starts at 2:1 (${JSON.stringify(top)})`);
       await shot(page, `${width}-5-after-top.png`);
-      assert.ok(top.firstTop >= -5 && top.firstTop < top.h, `${width}px: verse 2:1 on screen after Top (${top.firstTop})`);
+      assert.ok(top.firstTop >= -5 && top.firstTop < top.h, `${width}px: verse 2:1 on screen after Top (${JSON.stringify(top)})`);
       assert.ok(top.langBtnTop >= 0 && top.langBtnTop < top.h, `${width}px: Languages button at the top is on screen after Top`);
       assert.strictEqual(top.bar, false, `${width}px: bar hides again at the top`);
 
@@ -147,7 +137,23 @@ test('reading shortcuts: home, top and languages from mid-chapter', { timeout: 6
       await page.goBack({ waitUntil: 'domcontentloaded' });
       const backUrl = page.url();
       assert.ok(/[?&]sura=2\b/.test(backUrl), `${width}px: Back returns to al-Baqarah (${backUrl})`);
-      report.push(`${width}px: bar ${g.l}-${g.r} x ${g.t}-${g.b}, bottom menu top ${g.navTop}, buttons ${g.btns.map(b => `${b.k} ${b.w}x${b.h}`).join(', ')}; last verse 2:${end.aya} ends ${end.cardBottom}px, bar top ${end.barTop}px; after Top 2:1 at ${top.firstTop}px; Back -> ${new URL(backUrl).search}`);
+      // The last verse is not hidden behind the bar (checked last: the end of a chapter can lead on).
+      await page.waitForSelector('#verseArea .verse-card', { timeout: 60000 });
+      await page.waitForTimeout(2000);
+      await page.evaluate(() => {
+        const cards = document.querySelectorAll('#verseArea .verse-card'); cards[cards.length - 1].scrollIntoView({ block: 'end' });
+        const a = document.getElementById('verseArea'); a.scrollTop = a.scrollHeight; window.scrollTo(0, document.documentElement.scrollHeight);
+      });
+      await page.waitForSelector('#qhReadNav.qh-show', { timeout: 10000 });
+      await page.waitForTimeout(600);
+      const end = await page.evaluate(() => {
+        const cards = document.querySelectorAll('#verseArea .verse-card'), c = cards[cards.length - 1];
+        return { aya: `${c.dataset.sura}:${c.dataset.aya}`, cardBottom: Math.round(c.getBoundingClientRect().bottom), barTop: Math.round(document.getElementById('qhReadNav').getBoundingClientRect().top) };
+      });
+      await shot(page, `${width}-4-chapter-end.png`);
+      assert.ok(end.cardBottom <= end.barTop + 1, `${width}px: last verse ${end.aya} clear of the bar (${end.cardBottom} vs ${end.barTop})`);
+
+      report.push(`${width}px: bar ${g.l}-${g.r} x ${g.t}-${g.b}, bottom menu top ${g.navTop}, buttons ${g.btns.map(b => `${b.k} ${b.w}x${b.h}`).join(', ')}; last verse ${end.aya} ends ${end.cardBottom}px, bar top ${end.barTop}px; after Top 2:1 at ${top.firstTop}px; Back -> ${new URL(backUrl).search}`);
       await ctx.close();
     }
   } finally {
