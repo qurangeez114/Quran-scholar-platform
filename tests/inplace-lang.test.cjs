@@ -1,7 +1,8 @@
 // Checks that a reader deep in a sura can change languages, and on phones jump to
 // another chapter and verse, without scrolling to the top, and that the verse they
-// were reading stays on screen. Phones (768px and below) use the left-edge tab and
-// reading drawer; wider screens use the floating Languages button.
+// were reading stays on screen. Away from the top of a chapter the reading shortcuts bar
+// (qh-reading-nav.js) offers Languages, and on phones (768px and below) Chapter, which
+// opens the reading drawer.
 // Runs the real index.html from a local static server at phone and desktop widths.
 const { test } = require('node:test');
 const assert = require('node:assert');
@@ -87,20 +88,20 @@ test('change languages mid-sura without leaving the verse', { timeout: 540000 },
 
       const phone = width <= 768;
       if (phone) {
-        // Phones: no floating button over the verses; the left-edge tab opens the reading drawer.
+        // Phones: the shortcuts strip sits on the bottom menu; its Chapter button opens the reading drawer.
         const menuOn = await page.$eval('.top-bar .menu-toggle', b => { const r = b.getBoundingClientRect(); return b.getClientRects().length > 0 && r.bottom > 4 && r.top < innerHeight - 4; });
-        if (!menuOn) await page.waitForSelector('#qhDrawerHandle.qh-show', { timeout: 10000 });
+        if (!menuOn) await page.waitForSelector('#qhReadNav.qh-show', { timeout: 10000 });
         assert.strictEqual(await page.$eval('#qhLangFab', b => getComputedStyle(b).display), 'none', `${width}px: no floating button on phones`);
-        const h = await page.$eval('#qhDrawerHandle', b => { const r = b.getBoundingClientRect(); return { w: Math.round(r.width), l: r.left }; });
-        if (!menuOn) assert.ok(h.l === 0 && h.w <= 24, `${width}px: tab is slim and on the left edge (${h.w}px)`);
+        assert.strictEqual(await page.$eval('#qhDrawerHandle', b => getComputedStyle(b).display), 'none', `${width}px: no edge tab on phones`);
+        const barOn = await page.$eval('#qhReadNav', b => b.classList.contains('qh-show'));
         const before = await page.evaluate(readingVerse);
         await shot(page, `${width}-1-reading.png`);
-        await page.click(menuOn ? '.top-bar .menu-toggle' : '#qhDrawerHandle');
+        await page.click(barOn ? '#qhReadNav [data-qh-nav="chapter"]' : '.top-bar .menu-toggle');
         await page.waitForSelector('.sidebar.open #qhDrawerLang.qh-show', { timeout: 10000 });
         await page.waitForTimeout(400);
         assert.strictEqual(await page.$eval('#gotoAya', i => i.value), before.aya, `${width}px: verse box starts at the verse being read`);
         assert.ok(/^2 - /.test(await page.$eval('#gotoSura', i => i.value)), `${width}px: chapter box starts at the chapter being read`);
-        assert.strictEqual(await page.$eval('#qhDrawerHandle', b => b.classList.contains('qh-show')), false, 'tab hides while the drawer is open');
+        assert.strictEqual(await page.$eval('#qhReadNav', b => b.classList.contains('qh-show')), false, 'shortcuts hide while the drawer is open');
         await shot(page, `${width}-2-drawer.png`);
         await page.click('#qhDrawerLang');
         await page.waitForSelector('#langPickerPanel', { state: 'visible' });
@@ -122,7 +123,7 @@ test('change languages mid-sura without leaving the verse', { timeout: 540000 },
         report.push(`${width}px (drawer): reading 2:${before.aya}; after add ${afterAdd.aya}, remove ${afterRemove.aya}, close ${after.aya}`);
 
         // Jump to another chapter and verse from the drawer, without going to the top.
-        const reopen = await page.$eval('#qhDrawerHandle', b => b.classList.contains('qh-show')) ? '#qhDrawerHandle' : '.top-bar .menu-toggle';
+        const reopen = await page.$eval('#qhReadNav', b => b.classList.contains('qh-show')) ? '#qhReadNav [data-qh-nav="chapter"]' : '.top-bar .menu-toggle';
         await page.click(reopen);
         await page.waitForSelector('.sidebar.open', { timeout: 10000 });
         await page.waitForTimeout(400);
@@ -153,22 +154,21 @@ test('change languages mid-sura without leaving the verse', { timeout: 540000 },
       // The floating button is there once the top language bar is off screen. On wide screens
       // where the top bar stays on screen, its own Languages button is the one to tap.
       const topOnScreen = await page.$eval('#langPickerBtn', b => { const r = b.getBoundingClientRect(); return b.getClientRects().length > 0 && r.bottom > 4 && r.top < innerHeight - 4; });
-      let opener = '#qhLangFab';
+      let opener = '#qhReadNav [data-qh-nav="lang"]';
       if (topOnScreen) {
         opener = '#langPickerBtn';
         await page.waitForTimeout(300);
-        assert.strictEqual(await page.$eval('#qhLangFab', b => b.classList.contains('qh-show')), false, `${width}px: no extra button while the top Languages button is on screen`);
       } else {
-        await page.waitForSelector('#qhLangFab.qh-show', { timeout: 10000 });
-        const fab = await page.$eval('#qhLangFab', b => { const r = b.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: innerWidth, h: innerHeight }; });
-        assert.ok(fab.l >= 0 && fab.r <= fab.w && fab.t >= 0 && fab.b <= fab.h, `button inside the screen at ${width}px`);
+        await page.waitForSelector('#qhReadNav.qh-show', { timeout: 10000 });
+        const fab = await page.$eval('#qhReadNav', b => { const r = b.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: innerWidth, h: innerHeight }; });
+        assert.ok(fab.l >= 0 && fab.r <= fab.w && fab.t >= 0 && fab.b <= fab.h, `shortcuts inside the screen at ${width}px`);
       }
       const before = await page.evaluate(readingVerse);
       await shot(page, `${width}-1-reading.png`);
 
       await page.click(opener);
       await page.waitForSelector('#langPickerPanel', { state: 'visible' });
-      assert.strictEqual(await page.$eval('#qhLangFab', b => b.classList.contains('qh-show')), false, 'button hides while the picker is open');
+      assert.strictEqual(await page.$eval('#qhReadNav', b => b.classList.contains('qh-show')), false, 'shortcuts hide while the picker is open');
       await shot(page, `${width}-2-picker.png`);
 
       // Add every language, then remove Arabic and add it back.
@@ -183,15 +183,15 @@ test('change languages mid-sura without leaving the verse', { timeout: 540000 },
       await page.waitForTimeout(400);
       const after = await page.evaluate(readingVerse);
       await shot(page, `${width}-3-after.png`);
-      if (!topOnScreen) assert.ok(await page.$eval('#qhLangFab', b => b.classList.contains('qh-show')), 'button returns after closing the picker');
+      if (!topOnScreen) assert.ok(await page.$eval('#qhReadNav', b => b.classList.contains('qh-show')), 'shortcuts return after closing the picker');
 
       for (const [label, v] of [['after adding', afterAdd], ['after removing', afterRemove], ['after closing', after]]) {
         assert.strictEqual(v.aya, before.aya, `${width}px: same verse ${label} (was ${before.aya}, now ${v.aya})`);
       }
-      report.push(`${width}px (${topOnScreen ? 'top bar button' : 'floating button'}): reading verse 2:${before.aya} at ${before.top}px; after add ${afterAdd.aya} at ${afterAdd.top}px; after remove ${afterRemove.aya} at ${afterRemove.top}px; after close ${after.aya} at ${after.top}px`);
+      report.push(`${width}px (${topOnScreen ? 'top bar button' : 'shortcuts bar'}): reading verse 2:${before.aya} at ${before.top}px; after add ${afterAdd.aya} at ${afterAdd.top}px; after remove ${afterRemove.aya} at ${afterRemove.top}px; after close ${after.aya} at ${after.top}px`);
       }
 
-      // Single-language mode: the same button switches the reading language in place.
+      // Single-language mode: the same Languages shortcut switches the reading language in place.
       // Same link the home page uses for single-language reading (sura + language, no verse).
       await page.evaluate(() => { try { localStorage.removeItem('qh_last_pos'); } catch (e) {} });
       await page.goto(`${base}/index.html?sura=2&single=en`, { waitUntil: 'domcontentloaded' });
@@ -200,12 +200,11 @@ test('change languages mid-sura without leaving the verse', { timeout: 540000 },
       await page.waitForTimeout(2500);
       await page.evaluate(() => document.getElementById('vc-199').scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(800);
-      const opener = width <= 768 ? '#qhDrawerHandle' : '#qhLangFab';
       try {
-        await page.waitForSelector(`${opener}.qh-show`, { timeout: 10000 });
+        await page.waitForSelector('#qhReadNav.qh-show', { timeout: 10000 });
       } catch (e) {
         const after = await page.evaluate(() => {
-          const bar = document.getElementById('langPickerBtn'), fab = document.getElementById('qhLangFab'), r = fab.getBoundingClientRect(), cs = getComputedStyle(fab);
+          const bar = document.getElementById('langPickerBtn'), fab = document.getElementById('qhReadNav'), r = fab.getBoundingClientRect(), cs = getComputedStyle(fab);
           const p = document.getElementById('langPickerPanel'), sh = document.getElementById('qhSingleLangSheet');
           return { html: document.documentElement.className, scrollY: window.scrollY, barShown: !!(bar && bar.getClientRects().length), fab: fab.className,
             display: cs.display, vis: cs.visibility, box: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)],
@@ -217,23 +216,7 @@ test('change languages mid-sura without leaving the verse', { timeout: 540000 },
         throw e;
       }
       const sBefore = await page.evaluate(readingVerse);
-      if (width <= 768) {
-        await page.click('#qhDrawerHandle');
-        await page.waitForSelector('.sidebar.open #qhDrawerLang.qh-show', { timeout: 10000 });
-        // Wait until the drawer has finished sliding in before tapping inside it.
-        await page.waitForFunction(() => { const r = document.getElementById('qhDrawerLang').getBoundingClientRect(); return r.left >= 0 && r.width > 0; }, null, { timeout: 15000 });
-        await page.waitForTimeout(400);
-        try {
-          await page.click('#qhDrawerLang', { timeout: 15000 });
-        } catch (e) {
-          const d = await page.evaluate(() => { const b = document.getElementById('qhDrawerLang'), sb = document.querySelector('.sidebar'), r = b.getBoundingClientRect(), cs = getComputedStyle(sb);
-            return { rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], sb: sb.className, transform: cs.transform, sbScroll: sb.scrollTop, y: scrollY, top: document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.id || '' }; });
-          console.log(`${width}px single drawer tap stuck`, JSON.stringify(d));
-          throw e;
-        }
-      } else {
-        await page.click('#qhLangFab');
-      }
+      await page.click('#qhReadNav [data-qh-nav="lang"]');
       await page.waitForSelector('#qhSingleLangSheet.qh-open');
       await shot(page, `${width}-4-single-sheet.png`);
       await page.click('#qhSingleLangSheet button[data-lang="de"]', { timeout: 10000 });
