@@ -20,7 +20,7 @@ require((en["id"],en["aya"],en["language"],en["source_url"],en["md5"])==(11079,1
 s=d["external_sources"]
 require(s["bukhari_exact"]["locator"]=="4964; Book 65, Hadith 486","Bukhari locator")
 require(len(s["muslim_candidates_checked"])==4,"unique Muslim candidate checks")
-require(any(x["url"]=="https://sunnah.com/muslim:2305b" and "different chain" in x["observed"] for x in s["muslim_candidates_checked"]),"reject unrelated Muslim 2305b")
+require(any(x["url"]=="https://sunnah.com/muslim:2305b" and "does not match" in x["observed"] for x in s["muslim_candidates_checked"]),"reject unrelated Muslim 2305b")
 require(any(x["locator"]=="Sahih Muslim 894a" and "rain prayer" in x["observed"] for x in s["muslim_candidates_checked"]),"reject unrelated Muslim 894a")
 require("remains unresolved" in s["conclusion"],"unresolved Muslim locator")
 require("vol. 8, p. 473" in s["printed_edition"]["title"] and "does not furnish" in s["printed_edition"]["observation"],"printed edition locator and limitation")
