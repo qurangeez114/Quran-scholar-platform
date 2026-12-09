@@ -31,7 +31,7 @@ def validate(d):
     assert crosswalk["witness"]["displayed_labels"]["al_bagha_number"] == 4965
     labels = {x["label"] for x in crosswalk["additional_displayed_labels"]}
     assert labels == {4681}
-    assert "genealogy is not established" in crosswalk["scope_note"]
+    assert "not establish a single universal numbering rule" in crosswalk["scope_note"]
 
     live = d["live_readback"]
     assert live["access"] == "read_only"
