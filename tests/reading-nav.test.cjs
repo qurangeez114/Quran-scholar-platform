@@ -89,8 +89,32 @@ test('reading shortcuts: home, top and languages from mid-chapter', { timeout: 6
       if (phone) assert.ok(g.navTop === null || Math.abs(g.b - g.navTop) <= 1, `${width}px: strip sits right on the bottom menu`);
       assert.ok(!g.hScroll, `${width}px: no sideways scrolling`);
       const kinds = g.btns.map(b => b.k).join(',');
-      assert.strictEqual(kinds, phone ? 'home,top,lang,chapter' : 'home,top,lang', `${width}px: buttons ${kinds}`);
+      assert.strictEqual(kinds, phone ? 'home,top,lang,chapter,min' : 'home,top,lang,min', `${width}px: buttons ${kinds}`);
       for (const b of g.btns) assert.ok(b.h >= 44 && b.w >= 44, `${width}px: ${b.k} button is finger-sized (${b.w}x${b.h})`);
+      assert.strictEqual(await page.$eval('#qhReadNav [data-qh-nav="min"]', b => b.getAttribute('aria-expanded')), 'true', `${width}px: bar starts open`);
+
+      // Minimize shrinks the bar to a small Shortcuts tab; tapping it opens the bar again.
+      await page.click('#qhReadNav [data-qh-nav="min"]');
+      await page.waitForTimeout(400);
+      const m = await page.evaluate(geometry);
+      const mLabel = await page.$eval('#qhReadNav [data-qh-nav="min"]', b => b.textContent.trim() + '|' + b.getAttribute('aria-expanded'));
+      await shot(page, `${width}-1b-minimized.png`);
+      console.log(`::notice title=reading-nav minimized ${width}px::${JSON.stringify({ mLabel, ...m })}`);
+      assert.strictEqual(m.btns.map(b => b.k).join(','), 'min', `${width}px: only the Shortcuts tab shows when minimized`);
+      assert.ok(mLabel.endsWith('|false') && /Shortcuts/.test(mLabel), `${width}px: minimized tab reads Shortcuts (${mLabel})`);
+      assert.ok(m.btns[0].h >= 44 && m.btns[0].w >= 44, `${width}px: Shortcuts tab is finger-sized`);
+      assert.ok(m.r - m.l <= 200, `${width}px: minimized tab is small (${m.r - m.l}px wide)`);
+      assert.ok(m.l >= 0 && m.r <= m.w && m.t >= 0 && m.b <= m.h, `${width}px: tab inside the screen`);
+      if (m.navTop !== null) assert.ok(m.b <= m.navTop + 1, `${width}px: tab does not cover the bottom menu`);
+      await page.evaluate(() => document.getElementById('vc-160').scrollIntoView({ block: 'start' }));
+      await page.waitForTimeout(500);
+      assert.ok(await page.$eval('#qhReadNav', b => b.classList.contains('qh-show') && b.classList.contains('qh-min')), `${width}px: stays minimized while reading on`);
+      await page.click('#qhReadNav [data-qh-nav="min"]');
+      await page.waitForTimeout(400);
+      const back = (await page.evaluate(geometry)).btns.map(b => b.k).join(',');
+      assert.strictEqual(back, kinds, `${width}px: opening the tab brings all buttons back`);
+      await page.evaluate(() => document.getElementById('vc-150').scrollIntoView({ block: 'start' }));
+      await page.waitForTimeout(400);
 
       // Languages opens the picker from here.
       await page.click('#qhReadNav [data-qh-nav="lang"]');
@@ -156,7 +180,7 @@ test('reading shortcuts: home, top and languages from mid-chapter', { timeout: 6
       await shot(page, `${width}-4-chapter-end.png`);
       assert.ok(end.cardBottom <= end.barTop + 1, `${width}px: last verse ${end.aya} clear of the bar (${end.cardBottom} vs ${end.barTop})`);
 
-      report.push(`${width}px: bar ${g.l}-${g.r} x ${g.t}-${g.b}, bottom menu top ${g.navTop}, buttons ${g.btns.map(b => `${b.k} ${b.w}x${b.h}`).join(', ')}; last verse ${end.aya} ends ${end.cardBottom}px, bar top ${end.barTop}px; after Top 2:1 at ${top.firstTop}px; Back -> ${new URL(backUrl).search}`);
+      report.push(`${width}px: bar ${g.l}-${g.r} x ${g.t}-${g.b}, minimized tab ${m.l}-${m.r} x ${m.t}-${m.b}, bottom menu top ${g.navTop}, buttons ${g.btns.map(b => `${b.k} ${b.w}x${b.h}`).join(', ')}; last verse ${end.aya} ends ${end.cardBottom}px, bar top ${end.barTop}px; after Top 2:1 at ${top.firstTop}px; Back -> ${new URL(backUrl).search}`);
       await ctx.close();
     }
   } finally {
