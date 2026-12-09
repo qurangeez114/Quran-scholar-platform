@@ -19,7 +19,7 @@ en=d["live_readback"]["english"]
 require((en["id"],en["aya"],en["language"],en["source_url"],en["md5"])==(11079,1,"en","774","5593d647a3c023779db6fe6b778325e5"),"English live row")
 s=d["external_sources"]
 require(s["bukhari_exact"]["locator"]=="4964; Book 65, Hadith 486","Bukhari locator")
-require(len(s["muslim_candidates_checked"])==3,"Muslim candidate checks")
+require(len(s["muslim_candidates_checked"])==4,"Muslim candidate checks")
 require("remains unresolved" in s["conclusion"],"unresolved Muslim locator")
 require("vol. 8, p. 473" in s["printed_edition"]["title"] and "does not furnish" in s["printed_edition"]["observation"],"printed edition locator and limitation")
 require(d["statuses"]["live_database_changed"] is False and d["statuses"]["published"] is False,"no write/publication")
