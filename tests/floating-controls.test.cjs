@@ -77,7 +77,7 @@ const audit = () => {
     if (r.width * r.height > vw * vh * 0.3) continue;        // open panels, overlays, canvases
     if (fixedAncestor(el)) continue;
     if (el.closest('details:not([open])')) continue;            // closed dropdown menus
-    if (el.matches('#graphCanvas ~ .legend, #typeFilters, #seeds, #qhReadNav')) continue;
+    if (el.matches('#qhReadNav') || (document.getElementById('graphCanvas') && el.matches('.legend, #typeFilters, #seeds'))) continue;
     // What page content sits under it?
     const covered = new Set();
     const pts = [[0.5, 0.5], [0.15, 0.5], [0.85, 0.5], [0.5, 0.2], [0.5, 0.8]];
@@ -134,7 +134,9 @@ test('floating controls across main pages', { timeout: 1800000 }, async () => {
           await page.waitForTimeout(4500);
           const btn = page.locator('#bottom-nav #qh-clock-btn');
           if (await btn.count()) {
-            await btn.scrollIntoViewIfNeeded();
+            // Scroll the menu to its end, as a reader would, so History sits beside Donate.
+            await page.evaluate(() => { const n = document.getElementById('bottom-nav'); n.scrollLeft = n.scrollWidth; });
+            await page.waitForTimeout(300);
             await btn.click();
             await page.waitForTimeout(800);
             const open = await page.evaluate(() => {
