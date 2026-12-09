@@ -70,9 +70,13 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://ylosytbxpzxzwfzjpaej.supabase.co" crossorigin>
+<link rel="preconnect" href="https://api.alquran.cloud" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Amiri:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap');
 
 /* ╔═══════════════════════════════════════════════════╗
    ║  FLOATING BUTTONS — LEFT SIDE, ABOVE BOTTOM NAV  ║
@@ -1248,7 +1252,6 @@ body { padding-bottom: 80px !important; }
 <script src="/arabic-vowel-colors.js?v=single-glyph-v4" defer></script>
 
 <style id="qh-home-directory-style">
-@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&display=swap');
 body.qh-home-mode .app{display:none!important}
 body.qh-home-mode{background:#FDFAF4!important;overflow-y:auto!important}
 /* Android home: restore the document's native vertical scroll instead of
@@ -3117,21 +3120,54 @@ window.suraThemeMap = {};
 var _allThemesList  = [];
 var _themesLoaded   = false;
 
+var QH_THEME_MAP_CACHE_KEY = 'qh_sura_theme_map_v1';
+var QH_THEME_MAP_TTL_MS = 12 * 3600 * 1000;
+function qhApplySuraThemeMap(tm, list) {
+  window.suraThemeMap = tm;
+  _allThemesList = list;
+  if (typeof allSuras !== 'undefined' && allSuras.length) renderSuraList(allSuras);
+}
 async function loadSuraThemeMap() {
   try {
-    // Fetch in pages of 1000 to get all 5000+ rows
-    var allRows = [];
-    var offset  = 0;
+    // Reuse the summary saved on this device for 12 hours: the theme table
+    // changes rarely, and rebuilding it means downloading ~10,000 rows.
+    try {
+      var cached = JSON.parse(localStorage.getItem(QH_THEME_MAP_CACHE_KEY) || 'null');
+      if (cached && cached.t && (Date.now() - cached.t) < QH_THEME_MAP_TTL_MS && cached.themes && cached.pairs) {
+        var ctm = {};
+        cached.pairs.forEach(function(p) { var su = p[0]; (ctm[su] = ctm[su] || []).push(cached.themes[p[1]].theme); });
+        qhApplySuraThemeMap(ctm, cached.themes);
+        return;
+      }
+    } catch (e) {}
+
+    // Fetch the first page with a total count, then the remaining pages at
+    // the same time instead of one after another.
     var pageSize = 1000;
-    while (true) {
-      var url = SUPABASE_URL + '/rest/v1/thematic_cross_references?select=theme,sura&order=theme&limit=' + pageSize + '&offset=' + offset;
-      var r = await fetch(url, { headers: HEADERS });
-      if (!r.ok) break;
-      var page = await r.json();
-      if (!Array.isArray(page) || !page.length) break;
-      allRows = allRows.concat(page);
-      if (page.length < pageSize) break;
-      offset += pageSize;
+    var base = SUPABASE_URL + '/rest/v1/thematic_cross_references?select=theme,sura&order=theme,sura,aya&limit=' + pageSize + '&offset=';
+    var r0 = await fetch(base + 0, { headers: Object.assign({}, HEADERS, { Prefer: 'count=exact' }) });
+    if (!r0.ok) { console.warn('loadSuraThemeMap: no data'); return; }
+    var allRows = await r0.json();
+    if (!Array.isArray(allRows)) allRows = [];
+    var total = Number(((r0.headers.get('content-range') || '').split('/')[1]) || 0);
+    if (allRows.length === pageSize) {
+      var rest = [];
+      if (total > pageSize) {
+        for (var off = pageSize; off < total; off += pageSize) {
+          rest.push(fetch(base + off, { headers: HEADERS }).then(function(r) { return r.ok ? r.json() : []; }).catch(function() { return []; }));
+        }
+        (await Promise.all(rest)).forEach(function(pg) { if (Array.isArray(pg)) allRows = allRows.concat(pg); });
+      } else {
+        // No total returned: fall back to reading page by page.
+        for (var off2 = pageSize; ; off2 += pageSize) {
+          var rp = await fetch(base + off2, { headers: HEADERS });
+          if (!rp.ok) break;
+          var pg2 = await rp.json();
+          if (!Array.isArray(pg2) || !pg2.length) break;
+          allRows = allRows.concat(pg2);
+          if (pg2.length < pageSize) break;
+        }
+      }
     }
     if (!allRows.length) { console.warn('loadSuraThemeMap: no data'); return; }
 
@@ -3145,13 +3181,19 @@ async function loadSuraThemeMap() {
       themeS[row.theme].add(row.sura);
     });
 
-    window.suraThemeMap = tm;
-    _allThemesList = Object.keys(themeV)
+    var list = Object.keys(themeV)
       .map(function(t) { return { theme: t, verse_count: themeV[t], sura_count: themeS[t].size }; })
       .sort(function(a,b) { return b.verse_count - a.verse_count; });
 
-    console.log('Themes loaded:', _allThemesList.length, 'themes from', allRows.length, 'rows');
-    if (typeof allSuras !== 'undefined' && allSuras.length) renderSuraList(allSuras);
+    try {
+      var idx = {}; list.forEach(function(x, i) { idx[x.theme] = i; });
+      var pairs = [];
+      Object.keys(tm).forEach(function(su) { tm[su].forEach(function(t) { pairs.push([Number(su), idx[t]]); }); });
+      localStorage.setItem(QH_THEME_MAP_CACHE_KEY, JSON.stringify({ t: Date.now(), themes: list, pairs: pairs }));
+    } catch (e) {}
+
+    console.log('Themes loaded:', list.length, 'themes from', allRows.length, 'rows');
+    qhApplySuraThemeMap(tm, list);
   } catch(e) { console.warn('loadSuraThemeMap error:', e); }
 }
 
@@ -3324,6 +3366,19 @@ const SURA_DISPLAY_NAMES = {
 let allSuras = [];
 let currentSura = null;
 let navHistory = [];
+
+// Canonical Quran text from api.alquran.cloud. The text never changes, so
+// reuse the browser's cached copy when there is one, and never let a slow
+// outside service hold up the chapter for more than 6 seconds (the stored
+// text is shown instead).
+function qhQuranApiSurah(id, edition) {
+  const opts = { cache: 'force-cache' };
+  try { if (window.AbortSignal && AbortSignal.timeout) opts.signal = AbortSignal.timeout(6000); } catch (e) {}
+  return fetch(`https://api.alquran.cloud/v1/surah/${id}/${edition}`, opts)
+    .then(r => r.json())
+    .then(d => d.data?.ayahs || [])
+    .catch(() => []);
+}
 
 async function sbFetch(table, params) {
   const url = new URL(`${SUPABASE_URL}/rest/v1/${table}`);
@@ -3600,18 +3655,9 @@ async function loadSura(id) {
         sura_id: `eq.${id}`,
         order: 'aya_number'
       }),
-      fetch(`https://api.alquran.cloud/v1/surah/${id}/en.transliteration`)
-        .then(r => r.json())
-        .then(d => d.data?.ayahs || [])
-        .catch(() => []),
-      fetch(`https://api.alquran.cloud/v1/surah/${id}/quran-uthmani`)
-        .then(r => r.json())
-        .then(d => d.data?.ayahs || [])
-        .catch(() => []),
-      fetch(`https://api.alquran.cloud/v1/surah/${id}/en.sahih`)
-        .then(r => r.json())
-        .then(d => d.data?.ayahs || [])
-        .catch(() => [])
+      qhQuranApiSurah(id, 'en.transliteration'),
+      qhQuranApiSurah(id, 'quran-uthmani'),
+      qhQuranApiSurah(id, 'en.sahih')
     ]);
 
     // Languages that live in verse_translations (verse_key + lang) rather than
@@ -3621,20 +3667,25 @@ async function loadSura(id) {
       // A long Surah can contain > 1,000 rows across the supported languages.
       // Supabase/PostgREST often caps one response at 1,000 rows: paginate
       // deterministically so Swedish and other later rows are not lost.
+      // Ask for exact verse keys (2:1, 2:2, ...) in parallel chunks of 100
+      // verses. An exact key uses the table's primary key; the old
+      // `like 2:*` filter scanned the whole index (about 1 s per page, and
+      // up to 6 pages one after another for a long sura).
       const vtRows = [];
-      const pageSize = 500;
-      for (let offset = 0; ; offset += pageSize) {
-        const page = await sbFetch('verse_translations', {
+      const vtCount = Math.max(Number(info?.number_of_ayas || 0), ...ayas.map(a => Number(a.aya_number) || 0));
+      const vtChunk = 100; // 100 verses x 9 languages stays under the 1,000-row cap
+      const vtPages = [];
+      for (let start = 1; start <= vtCount; start += vtChunk) {
+        const keys = [];
+        for (let n = start; n < start + vtChunk && n <= vtCount; n++) keys.push(`${id}:${n}`);
+        vtPages.push(sbFetch('verse_translations', {
           select: 'verse_key,lang,text',
-          verse_key: `like.${id}:*`,
+          verse_key: `in.(${keys.join(',')})`,
           lang: `in.(${Object.keys(VT_LANGS).join(',')})`,
-          order: 'verse_key.asc,lang.asc',
-          limit: pageSize,
-          offset
-        });
-        vtRows.push(...page);
-        if (page.length < pageSize) break;
+          limit: 1000
+        }));
       }
+      (await Promise.all(vtPages)).forEach(page => { if (Array.isArray(page)) vtRows.push(...page); });
       const vtMap = {}; // aya_number -> { bengali: '...', malay: '...', ... }
       vtRows.forEach(r => {
         const parts = r.verse_key.split(':');
@@ -3819,7 +3870,7 @@ async function qhPrefetchTabCounts(card) {
   await Promise.all(tests.map(async ([name,table,where])=>{
    try {
     const url=new URL(SUPABASE_URL+'/rest/v1/'+table);
-    url.searchParams.set('select','*');
+    url.searchParams.set('select','id'); // count only: never read the large text columns
     for(const [k,v] of Object.entries(where))url.searchParams.set(k,v);
     const response=await fetch(url,{method:'HEAD',headers:{...HEADERS,Prefer:'count=exact'}});
     if(!response.ok)return;
@@ -3850,7 +3901,9 @@ function qhApplyTabCounts(card,data){
 function qhObserveTabCounts(){
  if(!('IntersectionObserver' in window))return;
  if(window.qhResearchCountObserver)window.qhResearchCountObserver.disconnect();
- const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){observer.unobserve(entry.target);qhPrefetchTabCounts(entry.target);}})},{root:document.getElementById('verseArea'),rootMargin:'180px 0px'});
+ // Watch against the screen: on phones #verseArea grows to its full height, so using it as the root
+ // marked every verse as visible and sent 5 count requests for each verse in the chapter at once.
+ const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){observer.unobserve(entry.target);qhPrefetchTabCounts(entry.target);}})},{root:null,rootMargin:'180px 0px'});
  window.qhResearchCountObserver=observer;
  document.querySelectorAll('#verseArea .verse-card[data-sura][data-aya]').forEach(card=>observer.observe(card));
 }
@@ -4215,6 +4268,10 @@ function switchTab(num, tab, btn) {
   card.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   btn.classList.add('active');
   panel.classList.add('active');
+  if (tab === 'riwayat' && panel.dataset.rwaPending === '1') {
+    delete panel.dataset.rwaPending;
+    applyRiwayatClassifications(Number(card.dataset.sura) || currentSura, Number(num));
+  }
   const expand = card.querySelector('.expand-btn');
   if (expand) expand.textContent = '▲ Close';
 }
@@ -5175,6 +5232,11 @@ function buildRiwayatPanel(aya) {
   setTimeout(() => {
     const target = document.getElementById(`tp-${aya.aya_number}-riwayat`);
     if (target) target._aya = aya;
+    // Every verse card builds this panel while the chapter renders, so only
+    // look up the saved word colours once the Riwayat tab is actually open.
+    // (Looking them up for every verse sent ~286 requests at once for
+    // al-Baqarah and slowed the whole site's database for everyone.)
+    if (target && !target.classList.contains('active')) { target.dataset.rwaPending = '1'; return; }
     applyRiwayatClassifications(aya.sura_id, aya.aya_number);
   }, 50);
 
