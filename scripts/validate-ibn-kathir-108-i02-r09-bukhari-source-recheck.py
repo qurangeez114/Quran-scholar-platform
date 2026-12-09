@@ -32,6 +32,11 @@ def validate(d):
     assert live["arabic_entry_id"] == 48457
     assert live["arabic_md5"] == "56aa011d81a20c7c3a557d76a6305007"
     assert live["normalized_route_start_position_1based"] > 0
+    raw = live["raw_content_query"]
+    assert raw["arabic_bukhari_heading_position_1based"] == 6033
+    assert raw["arabic_chain_start_position_1based"] == 6056
+    assert raw["arabic_chain_end_position_1based"] == 6150
+    assert raw["english_name_position_1based"] == 0
     assert live["normalized_mid_chain_position_1based"] > 0
     assert live["english_entry_id"] == 11079
     assert live["english_md5"] == "5593d647a3c023779db6fe6b778325e5"
