@@ -36,23 +36,29 @@ async function openChapter(browser, base, file, sura, width) {
   const ctx = await browser.newContext({ viewport: { width, height: width < 600 ? 780 : 900 } });
   const page = await ctx.newPage();
   const reqs = [];
-  page.on('requestfinished', async r => {
+  let started = 0;
+  page.on('request', r => { if (/supabase\.co/.test(r.url()) && r.method() !== 'OPTIONS') started++; });
+  page.on('requestfinished', r => {
     const u = r.url();
-    if (!/supabase\.co|alquran\.cloud/.test(u)) return;
-    const t = r.timing();
-    reqs.push({ u, ms: Math.max(0, t.responseEnd) });
+    if (!/supabase\.co|alquran\.cloud/.test(u) || r.method() === 'OPTIONS') return;
+    reqs.push({ u, ms: Math.max(0, r.timing().responseEnd) });
   });
   const t0 = Date.now();
   await page.goto(`${base}/${file}?sura=${sura}`, { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => document.querySelectorAll('#verseArea .verse-card').length > 0, null, { timeout: 90000 });
-  const ms = Date.now() - t0;
-  const ayas = await page.evaluate(() => (typeof CURRENT_AYAS !== 'undefined' ? CURRENT_AYAS : []).map(a => ({ n: a.aya_number, ...Object.fromEntries(['bengali','malay','spanish','chinese','swahili','hausa','tigrinya2','swedish','norwegian'].map(k => [k, a[k] || ''])) })));
+  let ms = null;
+  try {
+    await page.waitForFunction(() => document.querySelectorAll('#verseArea .verse-card').length > 0, null, { timeout: 120000 });
+    ms = Date.now() - t0;
+  } catch (e) { /* recorded as a timeout */ }
+  const atFirstVerse = started;
+  await page.waitForTimeout(4000); // let requests fired by the render start
+  const ayas = ms === null ? [] : await page.evaluate(() => (typeof CURRENT_AYAS !== 'undefined' ? CURRENT_AYAS : []).map(a => ({ n: a.aya_number, ...Object.fromEntries(['bengali','malay','spanish','chinese','swahili','hausa','tigrinya2','swedish','norwegian'].map(k => [k, a[k] || ''])) })));
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  return { ctx, page, ms, reqs, ayas, overflow };
+  return { ctx, page, ms, reqs, ayas, overflow, atFirstVerse, after4s: started };
 }
 
 const results = [];
-test('chapter load speed, before and after', { timeout: 15 * 60 * 1000 }, async () => {
+test('chapter load speed, before and after', { timeout: 28 * 60 * 1000 }, async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const srv = await serve();
   const base = `http://127.0.0.1:${srv.address().port}`;
@@ -67,21 +73,28 @@ test('chapter load speed, before and after', { timeout: 15 * 60 * 1000 }, async 
           for (let i = 0; i < 3; i++) {
             const r = await openChapter(browser, base, file, sura, width);
             const vt = r.reqs.filter(q => q.u.includes('/verse_translations'));
-            runs.push({ ms: r.ms, vtRequests: vt.length, vtMs: vt.reduce((s, q) => s + q.ms, 0), overflow: r.overflow, ayas: r.ayas });
-            if (i === 0 && file === 'index.html') await r.page.screenshot({ path: path.join(OUT, `sura${sura}-${width}.png`) });
+            const rwa = r.reqs.filter(q => q.u.includes('/riwayat_word_analysis')).length;
+            const run = { ms: r.ms, vtRequests: vt.length, vtMs: Math.round(vt.reduce((s, q) => s + q.ms, 0)), rwa, dbRequests4s: r.after4s, overflow: r.overflow, ayas: r.ayas };
+            console.log(`::notice title=chapter-load-speed run::sura ${sura} @${width}px ${file === 'index.html' ? 'AFTER ' : 'BEFORE'} run ${i + 1}: ${r.ms === null ? 'TIMEOUT >120 s' : r.ms + ' ms'} to first verse; database requests in first 4 s after: ${r.after4s} (riwayat ${rwa}); verse_translations ${vt.length} req`);
+            runs.push(run);
+            if (i === 0 && file === 'index.html' && r.ms !== null) await r.page.screenshot({ path: path.join(OUT, `sura${sura}-${width}.png`) });
             await r.ctx.close();
           }
-          runs.sort((a, b) => a.ms - b.ms);
+          runs.sort((a, b) => (a.ms ?? 1e9) - (b.ms ?? 1e9));
           const med = runs[1];
-          seen[file] = med.ayas;
-          results.push({ width, sura, file, medianMs: med.ms, vtRequests: med.vtRequests, vtMs: Math.round(med.vtMs), overflow: med.overflow });
-          if (file === 'index.html') assert.ok(med.overflow <= 1, `sura ${sura} overflows by ${med.overflow}px at ${width}px`);
+          seen[file] = (runs.find(x => x.ms !== null) || {}).ayas || [];
+          results.push({ width, sura, file, medianMs: med.ms, timeouts: runs.filter(x => x.ms === null).length, vtRequests: med.vtRequests, vtMs: med.vtMs, rwa: med.rwa, dbRequests4s: med.dbRequests4s, overflow: med.overflow });
+          if (file === 'index.html') {
+            assert.ok(runs.every(x => x.ms !== null), `sura ${sura} at ${width}px timed out`);
+            assert.ok(med.overflow <= 1, `sura ${sura} overflows by ${med.overflow}px at ${width}px`);
+            assert.strictEqual(med.rwa, 0, 'no riwayat word lookups until the Riwayat tab opens');
+          }
         }
         const after = seen['index.html'];
         assert.ok(after.length > 0, 'verses rendered');
         const filled = after.filter(a => VT_FIELDS.some(k => a[k])).length;
         assert.ok(filled > after.length * 0.9, `translations merged for ${filled}/${after.length} verses`);
-        if (seen['index-before.html']) assert.deepStrictEqual(after, seen['index-before.html'], `sura ${sura}: translations differ from main`);
+        if (seen['index-before.html'] && seen['index-before.html'].length) assert.deepStrictEqual(after, seen['index-before.html'], `sura ${sura}: translations differ from main`);
       }
     }
 
@@ -106,7 +119,7 @@ test('chapter load speed, before and after', { timeout: 15 * 60 * 1000 }, async 
     srv.close();
     fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(results, null, 2));
     for (const r of results) {
-      const line = r.file ? `sura ${r.sura} @${r.width}px ${r.file === 'index.html' ? 'AFTER ' : 'BEFORE'}: ${r.medianMs} ms to first verse, verse_translations ${r.vtRequests} req / ${r.vtMs} ms` : `theme summary requests: first visit ${r.themeMapRequestsFirstVisit}, second visit ${r.themeMapRequestsSecondVisit}`;
+      const line = r.file ? `MEDIAN sura ${r.sura} @${r.width}px ${r.file === 'index.html' ? 'AFTER ' : 'BEFORE'}: ${r.medianMs === null ? 'TIMEOUT' : r.medianMs + ' ms'} to first verse (${r.timeouts} timeouts of 3); database requests in 4 s: ${r.dbRequests4s} (riwayat ${r.rwa}); verse_translations ${r.vtRequests} req / ${r.vtMs} ms` : `theme summary requests: first visit ${r.themeMapRequestsFirstVisit}, second visit ${r.themeMapRequestsSecondVisit}`;
       console.log(`::notice title=chapter-load-speed::${line}`);
     }
   }

@@ -4266,6 +4266,10 @@ function switchTab(num, tab, btn) {
   card.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   btn.classList.add('active');
   panel.classList.add('active');
+  if (tab === 'riwayat' && panel.dataset.rwaPending === '1') {
+    delete panel.dataset.rwaPending;
+    applyRiwayatClassifications(Number(card.dataset.sura) || currentSura, Number(num));
+  }
   const expand = card.querySelector('.expand-btn');
   if (expand) expand.textContent = '▲ Close';
 }
@@ -5226,6 +5230,11 @@ function buildRiwayatPanel(aya) {
   setTimeout(() => {
     const target = document.getElementById(`tp-${aya.aya_number}-riwayat`);
     if (target) target._aya = aya;
+    // Every verse card builds this panel while the chapter renders, so only
+    // look up the saved word colours once the Riwayat tab is actually open.
+    // (Looking them up for every verse sent ~286 requests at once for
+    // al-Baqarah and slowed the whole site's database for everyone.)
+    if (target && !target.classList.contains('active')) { target.dataset.rwaPending = '1'; return; }
     applyRiwayatClassifications(aya.sura_id, aya.aya_number);
   }, 50);
 
