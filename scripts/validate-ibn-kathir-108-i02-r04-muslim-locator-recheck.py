@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Validate the Ibn Kathir R04 Muslim-locator recheck checkpoint."""
+import json
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+FILE = ROOT / "data/tafsir/staging/ibn-kathir-108-i02-r04-muslim-locator-recheck-2026-12-08.json"
+
+def require(ok, label):
+    if not ok: raise ValueError(label)
+
+d=json.loads(FILE.read_text(encoding="utf-8"))
+require(d["checkpoint_id"]=="2026-12-08-s108-ibn-kathir-108-I02-R04-muslim-locator-recheck","checkpoint")
+require(d["preflight"]["chapter_baseline"]=={"claims":74,"active_holds":48},"chapter baseline")
+require(d["preflight"]["ibn_kathir_holds"]=={"active":8,"resolved":0,"waived":0,"publication_ready":False},"scholar hold baseline")
+ar=d["live_readback"]["arabic"]
+require((ar["id"],ar["aya"],ar["language"],ar["source_url"],ar["md5"])==(48457,1,"ar",None,"56aa011d81a20c7c3a557d76a6305007"),"Arabic live row")
+require("شَيْبَان بْنِ الرَّحْمَنِ" in ar["excerpt"] and "وَهَذَا لَفْظُ الْبُخَارِيِّ" in ar["excerpt"],"Arabic attribution excerpt")
+en=d["live_readback"]["english"]
+require((en["id"],en["aya"],en["language"],en["source_url"],en["md5"])==(11079,1,"en","774","5593d647a3c023779db6fe6b778325e5"),"English live row")
+s=d["external_sources"]
+require(s["bukhari_exact"]["locator"]=="4964; Book 65, Hadith 486","Bukhari locator")
+require(len(s["muslim_candidates_checked"])==2,"Muslim candidate checks")
+require("remains unresolved" in s["conclusion"],"unresolved Muslim locator")
+require(d["statuses"]["live_database_changed"] is False and d["statuses"]["published"] is False,"no write/publication")
+require(d["holds"]["chapter_active"]==48 and d["holds"]["ibn_kathir_active"]==8 and d["holds"]["ibn_kathir_resolved"]==0,"holds preserved")
+require(d["approvals"]["independent_reviewer"] is None and d["approvals"]["scholarly_approval"]=="pending","approval pending")
+print("PASS: R04 source scope, live hashes, Bukhari locator, Muslim-candidate limits, active holds, and no-publication gate")
