@@ -21,6 +21,7 @@ s=d["external_sources"]
 require(s["bukhari_exact"]["locator"]=="4964; Book 65, Hadith 486","Bukhari locator")
 require(len(s["muslim_candidates_checked"])==2,"Muslim candidate checks")
 require("remains unresolved" in s["conclusion"],"unresolved Muslim locator")
+require("vol. 8, p. 473" in s["printed_edition"]["title"] and "does not furnish" in s["printed_edition"]["observation"],"printed edition locator and limitation")
 require(d["statuses"]["live_database_changed"] is False and d["statuses"]["published"] is False,"no write/publication")
 require(d["holds"]["chapter_active"]==48 and d["holds"]["ibn_kathir_active"]==8 and d["holds"]["ibn_kathir_resolved"]==0,"holds preserved")
 require(d["approvals"]["independent_reviewer"] is None and d["approvals"]["scholarly_approval"]=="pending","approval pending")
