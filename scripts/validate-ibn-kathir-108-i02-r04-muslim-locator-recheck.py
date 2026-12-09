@@ -41,5 +41,5 @@ require(d["statuses"]["live_database_changed"] is False and d["statuses"]["publi
 require(d["holds"]["chapter_active"]==48 and d["holds"]["ibn_kathir_active"]==8 and d["holds"]["ibn_kathir_resolved"]==0,"holds preserved")
 require(d["approvals"]["independent_reviewer"] is None and d["approvals"]["scholarly_approval"]=="pending","approval pending")
 w=d["external_sources"]["related_editorial_witnesses"]
-require(any(x["locator"]=="Al-Muntakhab min Musnad Abd ibn Humayd, pp. 225–226, note on hadith 1187" and "secondary editorial note" in x["evidence_type"] and "not found" in x["observation"] for x in w),"secondary editorial dispute witness")
+require(any(x["locator"]=="Pages 225–226, commentary following hadith 1187" and "secondary editorial note" in x["evidence_type"] and "not found" in x["observation"] for x in w),"secondary editorial dispute witness")
 print("PASS: R04 scope, live hashes, Bukhari locator, contested Muslim catalog locator and limitation, active holds, and no-publication gate")
