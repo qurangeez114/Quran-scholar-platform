@@ -19,8 +19,9 @@ en=d["live_readback"]["english"]
 require((en["id"],en["aya"],en["language"],en["source_url"],en["md5"])==(11079,1,"en","774","5593d647a3c023779db6fe6b778325e5"),"English live row")
 s=d["external_sources"]
 require(s["bukhari_exact"]["locator"]=="4964; Book 65, Hadith 486","Bukhari locator")
-require(len(s["muslim_candidates_checked"])==4,"unique Muslim candidate checks")
+require(len(s["muslim_candidates_checked"])==5,"unique Muslim candidate checks")
 require(any(x["url"]=="https://sunnah.com/muslim:2305b" and "does not match" in x["observed"] for x in s["muslim_candidates_checked"]),"reject unrelated Muslim 2305b")
+require(any(x["locator"].startswith("Sahih Muslim 2802") and "same Shayban" in x["boundary"] and "moon" in x["observed"] for x in s["muslim_candidates_checked"]),"Muslim 2802 chain-match content mismatch")
 require(any(x["locator"]=="Sahih Muslim 894a" and "rain prayer" in x["observed"] for x in s["muslim_candidates_checked"]),"reject unrelated Muslim 894a")
 require("remains disputed" in s["conclusion"],"unresolved Muslim locator")
 loc=s["muslim_locator_evidence"]
