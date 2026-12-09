@@ -29,7 +29,9 @@ def validate(d):
     crosswalk = d["comparison"]["numbering_crosswalk"]
     assert crosswalk["witness"]["displayed_labels"]["abd_al_baqi_number"] == 4701
     assert crosswalk["witness"]["displayed_labels"]["al_bagha_number"] == 4965
-    assert "4681" in d["unresolved"][-1]
+    labels = {x["label"] for x in crosswalk["additional_displayed_labels"]}
+    assert labels == {4681}
+    assert "genealogy is not established" in crosswalk["scope_note"]
 
     live = d["live_readback"]
     assert live["access"] == "read_only"
