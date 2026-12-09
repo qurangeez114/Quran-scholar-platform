@@ -63,8 +63,11 @@ test('reading shortcuts: home, top and languages from mid-chapter', { timeout: 6
       const ctx = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, isMobile: width < 700, hasTouch: width < 700 });
       const page = await ctx.newPage();
       page.on('pageerror', e => console.log(`${width}px page error: ${String(e.message).slice(0, 200)}`));
-      await page.goto(`${base}/index.html?sura=2&aya=150`, { waitUntil: 'domcontentloaded' });
+      // Whole chapter, opened at verse 150 the way a returning reader lands there
+      // (a plain ?aya= link shows only a few verses around the one asked for).
+      await page.goto(`${base}/index.html?sura=2&aya=150&pos=1`, { waitUntil: 'domcontentloaded' });
       await waitVerse(page, '#vc-150');
+      await page.waitForSelector('#vc-286', { state: 'attached', timeout: 60000 });
       await page.waitForTimeout(2500);
 
       // At the very top of the chapter the bar stays out of the way.
