@@ -34,7 +34,7 @@ require("1403/1983" in d["source_access_followup_2026_12_09"]["al_mizzi_primary_
 require("not successfully opened" in d["source_access_followup_2026_12_09"]["al_mizzi_primary_edition"]["exact_entry_status"],"exact entry remains unchecked")
 rel=d["external_sources"]["related_muslim_reports"][0]
 require(rel["locator"].startswith("Sahih Muslim 400a") and "not Ibn Kathir R04" in rel["boundary"],"related Muslim report boundary")
-require("not the R04 route" in d["external_sources"]["conclusion"],"exact versus related conclusion")
+require("by another route and in another setting" in d["external_sources"]["conclusion"],"exact versus related conclusion")
 require(d["statuses"]["live_database_changed"] is False and d["statuses"]["published"] is False,"no write/publication")
 require(d["holds"]["chapter_active"]==48 and d["holds"]["ibn_kathir_active"]==8 and d["holds"]["ibn_kathir_resolved"]==0,"holds preserved")
 require(d["approvals"]["independent_reviewer"] is None and d["approvals"]["scholarly_approval"]=="pending","approval pending")
