@@ -3651,7 +3651,7 @@ async function loadSura(id) {
   try {
     const [ayas, translitData, arabicData, fallbackEnglishData] = await Promise.all([
       sbFetch('ayas', {
-        select: 'sura_id,aya_number,arabic,aya_text,arabic_transliteration,arabic_warsh,arabic_qalun,arabic_duri,arabic_shubah,arabic_soosi,arabic_bazzi,arabic_qumbul,english,tigrinya,tigrinya2,amharic,oromo,somali,german,urdu',
+        select: 'sura_id,aya_number,arabic,aya_text,arabic_transliteration,english,tigrinya,tigrinya2,amharic,oromo,somali,german,urdu',
         sura_id: `eq.${id}`,
         order: 'aya_number'
       }),
@@ -4054,8 +4054,8 @@ function renderVerses(ayas, suraId) {
         <div class="tab-panel" id="tp-${aya.aya_number}-hadith">
           <div class="loading" style="padding:20px;font-size:13px"><span class="spinner"></span>Loading hadith connections...</div>
         </div>
-        <div class="tab-panel" id="tp-${aya.aya_number}-riwayat">
-          ${buildRiwayatPanel(aya)}
+        <div class="tab-panel" id="tp-${aya.aya_number}-riwayat" data-rwa-lazy="1">
+          <div class="loading" style="padding:20px;font-size:13px"><span class="spinner"></span>Loading riwayat...</div>
         </div>
         <div class="tab-panel" id="tp-${aya.aya_number}-fiqh">
           <div id="fiqh-panel-${aya.aya_number}" style="padding:14px 16px;">
@@ -4268,7 +4268,10 @@ function switchTab(num, tab, btn) {
   card.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   btn.classList.add('active');
   panel.classList.add('active');
-  if (tab === 'riwayat' && panel.dataset.rwaPending === '1') {
+  if (tab === 'riwayat' && panel.dataset.rwaLazy === '1') {
+    delete panel.dataset.rwaLazy;
+    qhOpenRiwayatPanel(panel, Number(card.dataset.sura) || currentSura, Number(num));
+  } else if (tab === 'riwayat' && panel.dataset.rwaPending === '1') {
     delete panel.dataset.rwaPending;
     applyRiwayatClassifications(Number(card.dataset.sura) || currentSura, Number(num));
   }
@@ -5208,6 +5211,37 @@ function playRiwayatAudio(suraId, ayaNum, key, btn) {
   a.onended = () => { btn.classList.remove('playing'); btn.textContent = '🔊'; };
   a.onerror = () => { btn.classList.remove('playing'); btn.textContent = '🔇'; setTimeout(() => { btn.textContent = '🔊'; }, 2500); btn.title = 'Audio for this reading is not available yet'; };
   a.play().catch(() => {});
+}
+
+// The seven other readings are about 40% of a chapter's text (780 KB for
+// al-Baqarah), and only the Riwayat tab shows them. Load them for one verse
+// when its Riwayat tab opens, then build the panel.
+const QH_RIWAYA_COLS = ['arabic_warsh','arabic_qalun','arabic_duri','arabic_shubah','arabic_soosi','arabic_bazzi','arabic_qumbul'];
+const qhRiwayaCache = new Map();
+function qhLoadRiwaya(suraId, ayaNum) {
+  const key = suraId + ':' + ayaNum;
+  if (!qhRiwayaCache.has(key)) {
+    const p = sbFetch('ayas', { select: QH_RIWAYA_COLS.join(','), sura_id: 'eq.' + suraId, aya_number: 'eq.' + ayaNum, limit: 1 })
+      .then(rows => (Array.isArray(rows) && rows[0]) || {})
+      .catch(err => { qhRiwayaCache.delete(key); throw err; });
+    qhRiwayaCache.set(key, p);
+  }
+  return qhRiwayaCache.get(key);
+}
+async function qhOpenRiwayatPanel(panel, suraId, ayaNum) {
+  const list = (typeof CURRENT_AYAS !== 'undefined' && Array.isArray(CURRENT_AYAS)) ? CURRENT_AYAS : [];
+  const aya = list.find(a => Number(a.aya_number) === ayaNum && (!a.sura_id || Number(a.sura_id) === suraId)) || { sura_id: suraId, aya_number: ayaNum };
+  try {
+    if (!QH_RIWAYA_COLS.some(c => c in aya)) Object.assign(aya, await qhLoadRiwaya(suraId, ayaNum));
+    if (!aya.arabic) aya.arabic = getSafeArabicText(aya);
+    const qiraat = panel.querySelector('.qiraat-injected'); // may arrive first
+    panel.innerHTML = buildRiwayatPanel(aya);
+    if (qiraat) panel.prepend(qiraat);
+  } catch (err) {
+    console.error('Riwayat load failed', err);
+    panel.dataset.rwaLazy = '1';
+    panel.innerHTML = '<div style="color:#999;font-size:13px;padding:20px;text-align:center">Unable to load riwayat. Tap the tab again to retry.</div>';
+  }
 }
 
 function buildRiwayatPanel(aya) {
@@ -6628,7 +6662,7 @@ async function loadVerseContext(suraId, targetAya, before, after) {
 
   try {
     const ayaRows = await sbFetch('ayas', {
-      select: 'sura_id,aya_number,arabic,aya_text,arabic_transliteration,arabic_warsh,arabic_qalun,arabic_duri,arabic_shubah,arabic_soosi,arabic_bazzi,arabic_qumbul,english,tigrinya,tigrinya2,amharic,oromo,somali,german,urdu',
+      select: 'sura_id,aya_number,arabic,aya_text,arabic_transliteration,english,tigrinya,tigrinya2,amharic,oromo,somali,german,urdu',
       sura_id: `eq.${suraId}`,
       aya_number: `gte.${rangeStart}`,
       and: `(aya_number.lte.${rangeEnd})`,
