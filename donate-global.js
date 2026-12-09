@@ -8,27 +8,28 @@
     if (document.getElementById('quranhikma-global-donate')) return;
     if (NO_FLOAT_PATHS.test(location.pathname)) return;
 
-    // Shown on every page (except Support and Thank-you, which are the
-    // destination), whatever else the page has, so Donate is always one tap away.
+    // Donate lives in the bottom menu (site-chrome.js) at every width, so it never
+    // floats over the page. Pages without that menu get a plain link at the end of
+    // the page instead of a floating pill.
+    if (document.querySelector('#bottom-nav .bnav-donate')) return;
 
     const a = document.createElement('a');
     a.id = 'quranhikma-global-donate';
     a.href = SUPPORT_URL;
-    a.textContent = '💛 Donate';
+    a.textContent = '💛 Support Quran Hikma';
     a.setAttribute('aria-label', 'Support Quran Hikma with a donation');
     a.style.cssText = [
-      'position:fixed',
-      'right:14px',
-      'bottom:116px',
-      'z-index:8999',
+      'display:block',
+      'width:max-content',
+      'max-width:calc(100% - 32px)',
+      'margin:24px auto 32px',
       'background:#7d5f14',
       'color:#fff',
       'text-decoration:none',
-      'font:700 12px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif',
-      'padding:8px 12px',
-      'border-radius:18px',
-      'box-shadow:0 2px 8px rgba(0,0,0,.18)',
-      'white-space:nowrap'
+      'font:700 14px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif',
+      'padding:10px 18px',
+      'border-radius:8px',
+      'text-align:center'
     ].join(';');
     document.body.appendChild(a);
   }
@@ -45,7 +46,8 @@
   }
 
   function init(){
-    addDonateButton();
+    // Wait for site-chrome.js to build the bottom menu first.
+    setTimeout(addDonateButton, 700);
     removeDuplicateResearchButtons();
 
     // Verse cards can be rendered/re-rendered dynamically after page load.

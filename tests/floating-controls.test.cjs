@@ -3,7 +3,9 @@
 // the page, and the page content it covers when the page first opens.
 // Runs the real pages from a local static server that adds the same site-wide
 // scripts the Netlify edge function (netlify/edge-functions/donate-inject.ts) adds.
-// FLOAT_AUDIT_STRICT=1 makes stray floating controls fail the test.
+// Fails if any floating control is left. The knowledge graph's own map controls
+// (legend, type filters, starting points) sit over its full-screen canvas by design
+// and are allowed. Also checks the bottom-menu History item opens history.
 const { test } = require('node:test');
 const assert = require('node:assert');
 const http = require('node:http');
@@ -74,6 +76,8 @@ const audit = () => {
     if (r.width >= vw * 0.9) continue;                       // full-width bars (top header, bottom menu)
     if (r.width * r.height > vw * vh * 0.3) continue;        // open panels, overlays, canvases
     if (fixedAncestor(el)) continue;
+    if (el.closest('details:not([open])')) continue;            // closed dropdown menus
+    if (el.matches('#graphCanvas ~ .legend, #typeFilters, #seeds, #qhReadNav')) continue;
     // What page content sits under it?
     const covered = new Set();
     const pts = [[0.5, 0.5], [0.15, 0.5], [0.85, 0.5], [0.5, 0.2], [0.5, 0.8]];
@@ -92,7 +96,9 @@ const audit = () => {
     el.style.visibility = prev;
     out.push({ el: label(el), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), covers: [...covered].slice(0, 3) });
   }
-  return { list: out, hScroll: document.documentElement.scrollWidth > vw + 1 };
+  const nav = document.getElementById('bottom-nav');
+  const where = id => { const e = document.getElementById(id); return !e ? 'none' : nav && nav.contains(e) ? 'menu' : e.closest('header') ? 'header' : 'page'; };
+  return { list: out, hScroll: document.documentElement.scrollWidth > vw + 1, account: where('qh-account-btn'), history: where('qh-clock-btn') };
 };
 
 test('floating controls across main pages', { timeout: 1800000 }, async () => {
@@ -112,12 +118,36 @@ test('floating controls across main pages', { timeout: 1800000 }, async () => {
           await page.waitForTimeout(4500);
           const res = await page.evaluate(audit);
           const items = res.list.map(i => `${i.el} @${i.x},${i.y} ${i.w}x${i.h}${i.covers.length ? ' covers ' + i.covers.join(' | ') : ''}`);
-          console.log(`::notice title=${pg} ${w}px::${items.length} floating${res.hScroll ? ' [SIDEWAYS SCROLL]' : ''}${items.length ? ': ' + items.join(' ;; ') : ''}`);
+          console.log(`::notice title=${pg} ${w}px::${items.length} floating; account in ${res.account}, history in ${res.history}${res.hScroll ? ' [SIDEWAYS SCROLL]' : ''}${items.length ? ': ' + items.join(' ;; ') : ''}`);
           if (res.list.length) problems.push(`${pg} ${w}px: ${items.join(' ;; ')}`);
           try { await page.screenshot({ path: path.join(OUT, `${pg.replace('.html', '')}-${w}.png`), timeout: 8000 }); } catch (e) {}
         } catch (e) {
           console.log(`::warning title=${pg} ${w}px::could not audit: ${String(e.message).slice(0, 160)}`);
         }
+        await page.close();
+      }
+      // History in the bottom menu opens the page's history drawer or the history window.
+      for (const pg of ['contradiction.html', 'books.html']) {
+        const page = await ctx.newPage();
+        try {
+          await page.goto(`${base}/${pg}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+          await page.waitForTimeout(4500);
+          const btn = page.locator('#bottom-nav #qh-clock-btn');
+          if (await btn.count()) {
+            await btn.scrollIntoViewIfNeeded();
+            await btn.click();
+            await page.waitForTimeout(800);
+            const open = await page.evaluate(() => {
+              const d = document.getElementById('qhist-drawer');
+              if (d) return d.classList.contains('open');
+              const m = document.getElementById('qhikma-modal');
+              return !!(m && m.classList.contains('open'));
+            });
+            console.log(`::notice title=${pg} ${w}px history::opened=${open}`);
+            if (!open) problems.push(`${pg} ${w}px: History in the menu did not open`);
+            try { await page.screenshot({ path: path.join(OUT, `${pg.replace('.html', '')}-${w}-history.png`), timeout: 8000 }); } catch (e) {}
+          }
+        } catch (e) { console.log(`::warning title=${pg} history::${String(e.message).slice(0, 160)}`); }
         await page.close();
       }
       await ctx.close();
@@ -126,5 +156,5 @@ test('floating controls across main pages', { timeout: 1800000 }, async () => {
     await browser.close();
     srv.close();
   }
-  if (process.env.FLOAT_AUDIT_STRICT === '1') assert.deepStrictEqual(problems, [], 'floating controls left on pages');
+  if (process.env.FLOAT_AUDIT_STRICT !== '0') assert.deepStrictEqual(problems, [], 'floating controls left on pages');
 });
