@@ -14,7 +14,7 @@ require(d["preflight"]["chapter_baseline"]=={"claims":74,"active_holds":48},"cha
 require(d["preflight"]["ibn_kathir_holds"]=={"active":8,"resolved":0,"waived":0,"publication_ready":False},"scholar hold baseline")
 ar=d["live_readback"]["arabic"]
 require((ar["id"],ar["aya"],ar["language"],ar["source_url"],ar["md5"])==(48457,1,"ar",None,"56aa011d81a20c7c3a557d76a6305007"),"Arabic live row")
-require("شَيْبَان بْنِ الرَّحْمَنِ" in ar["excerpt"] and "وَهَذَا لَفْظُ الْبُخَارِيِّ" in ar["excerpt"],"Arabic attribution excerpt")
+require("شَيْبَانَ بْنِ عَبْدِ الرَّحْمَنِ" in ar["excerpt"] and "وَهَذَا لَفْظُ الْبُخَارِيِّ" in ar["excerpt"],"Arabic attribution excerpt")
 en=d["live_readback"]["english"]
 require((en["id"],en["aya"],en["language"],en["source_url"],en["md5"])==(11079,1,"en","774","5593d647a3c023779db6fe6b778325e5"),"English live row")
 s=d["external_sources"]
