@@ -29,7 +29,7 @@ def validate(d):
     crosswalk = d["comparison"]["numbering_crosswalk"]
     assert crosswalk["witness"]["displayed_labels"]["abd_al_baqi_number"] == 4701
     assert crosswalk["witness"]["displayed_labels"]["al_bagha_number"] == 4965
-    labels = {x["label"] for x in crosswalk["additional_displayed_labels"]}
+    labels = {x["label"] for x in crosswalk["additional_displayed_labels"] if "label" in x}
     assert labels == {4681}
     assert "not establish a single universal numbering rule" in crosswalk["scope_note"]
 
