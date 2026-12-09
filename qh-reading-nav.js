@@ -4,13 +4,14 @@
    drawer). On phones it sits just above the bottom menu; on wider screens it is a
    compact group in the lower right corner. It replaces the slim left-edge tab and the
    lone floating Languages button, and reuses their actions, so a language change still
-   keeps the verse being read in place. */
+   keeps the verse being read in place. A last button shrinks the bar to a small
+   "Shortcuts" tab and opens it again; the bar always starts out open. */
 (function () {
   if (window.__qhReadNav) return;
   window.__qhReadNav = true;
 
   var phoneMq = window.matchMedia('(max-width:768px)');
-  var bar, langCount, queued = false;
+  var bar, langCount, toggle, minimized = false, queued = false;
 
   var CSS = [
     '#qhDrawerHandle,#qhLangFab{display:none!important}',
@@ -23,6 +24,8 @@
     '#qhReadNav .qh-rn-btn:focus-visible{outline:3px solid #9c742a;outline-offset:-3px;border-radius:8px}',
     '#qhReadNav .qh-rn-btn:hover{background:rgba(212,168,48,.16)}',
     '#qhReadNav [data-qh-nav="chapter"]{display:none}',
+    /* Minimized: only the small Shortcuts tab stays. */
+    '#qhReadNav.qh-min .qh-rn-btn:not(.qh-rn-toggle){display:none!important}',
     /* Wide screens: one compact group in the lower right corner. */
     '@media (min-width:769px){',
     '  #qhReadNav{right:22px;border:2px solid #D4A830;border-radius:24px;background:#FDF5DE;box-shadow:0 3px 14px rgba(0,0,0,.22);overflow:hidden}',
@@ -35,6 +38,9 @@
     '  #qhReadNav .qh-rn-btn+.qh-rn-btn{border-left:1px solid #E8C97B}',
     '  #qhReadNav [data-qh-nav="chapter"]{display:flex}',
     '  #qhReadNav .qh-rn-count{display:none}',
+    '  #qhReadNav .qh-rn-toggle{flex:0 0 52px}',
+    '  #qhReadNav.qh-min{left:auto;right:8px;border:1px solid #D4A830;border-bottom:0;border-radius:14px 14px 0 0}',
+    '  #qhReadNav.qh-min .qh-rn-toggle{flex:0 0 auto;flex-direction:row;gap:6px;padding:0 16px;font-size:12px}',
     '}',
     /* Keep the last verse of a chapter clear of the bar and the bottom menu. */
     'html.qh-readnav-on body #verseArea.verse-area{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))!important}',
@@ -141,6 +147,17 @@
     queue();
   }
 
+  // Shrink the bar to its small tab, or open it again. It starts open on every page load.
+  function setMinimized(v) {
+    minimized = !!v;
+    bar.classList.toggle('qh-min', minimized);
+    toggle.setAttribute('aria-expanded', minimized ? 'false' : 'true');
+    toggle.setAttribute('aria-label', minimized ? 'Show the reading shortcuts: Home, Top and Languages' : 'Minimize the reading shortcuts');
+    toggle.querySelector('.qh-rn-ico').textContent = minimized ? '▴' : '▾';
+    toggle.querySelector('.qh-rn-label').textContent = minimized ? 'Shortcuts' : 'Hide';
+    queue();
+  }
+
   function build() {
     if (document.getElementById('qhReadNav')) return;
     var st = document.createElement('style');
@@ -155,12 +172,15 @@
       '<a class="qh-rn-btn" data-qh-nav="home" href="index.html" aria-label="Home: all chapters"><span class="qh-rn-ico" aria-hidden="true">⌂</span><span>Home</span></a>' +
       '<button type="button" class="qh-rn-btn" data-qh-nav="top" aria-label="Back to the top of this chapter"><span class="qh-rn-ico" aria-hidden="true">↑</span><span>Top</span></button>' +
       '<button type="button" class="qh-rn-btn" data-qh-nav="lang" aria-label="Change or add languages for the verses you are reading"><span class="qh-rn-ico" aria-hidden="true">🌐</span><span>Languages</span><span class="qh-rn-count"></span></button>' +
-      '<button type="button" class="qh-rn-btn" data-qh-nav="chapter" aria-label="Go to another chapter or verse"><span class="qh-rn-ico" aria-hidden="true">☰</span><span>Chapter</span></button>';
+      '<button type="button" class="qh-rn-btn" data-qh-nav="chapter" aria-label="Go to another chapter or verse"><span class="qh-rn-ico" aria-hidden="true">☰</span><span>Chapter</span></button>' +
+      '<button type="button" class="qh-rn-btn qh-rn-toggle" data-qh-nav="min" aria-expanded="true" aria-label="Minimize the reading shortcuts"><span class="qh-rn-ico" aria-hidden="true">▾</span><span class="qh-rn-label">Hide</span></button>';
     document.body.appendChild(bar);
     langCount = bar.querySelector('.qh-rn-count');
     bar.querySelector('[data-qh-nav="top"]').addEventListener('click', goTop);
     bar.querySelector('[data-qh-nav="lang"]').addEventListener('click', openLanguages);
     bar.querySelector('[data-qh-nav="chapter"]').addEventListener('click', openChapter);
+    toggle = bar.querySelector('[data-qh-nav="min"]');
+    toggle.addEventListener('click', function () { setMinimized(!minimized); });
 
     window.addEventListener('scroll', queue, { passive: true, capture: true });
     window.addEventListener('resize', queue, { passive: true });
