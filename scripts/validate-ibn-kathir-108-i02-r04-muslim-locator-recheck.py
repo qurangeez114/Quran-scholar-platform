@@ -31,7 +31,7 @@ require("vol. 8, p. 473" in s["printed_edition"]["title"] and "does not furnish"
 require("secondary indexed transcription only" in d["source_access_followup_2026_12_09"]["source_leads"][2]["status"],"secondary transcript boundary")
 require("not independently re-read" in d["source_access_followup_2026_12_09"]["source_leads"][0]["status"],"primary page access boundary")
 require("1403/1983" in d["source_access_followup_2026_12_09"]["al_mizzi_primary_edition"]["edition"],"edition metadata")
-require("not accessible" in d["source_access_followup_2026_12_09"]["al_mizzi_primary_edition"]["exact_entry_status"],"exact entry remains unchecked")
+require("not successfully opened" in d["source_access_followup_2026_12_09"]["al_mizzi_primary_edition"]["exact_entry_status"],"exact entry remains unchecked")
 require(d["statuses"]["live_database_changed"] is False and d["statuses"]["published"] is False,"no write/publication")
 require(d["holds"]["chapter_active"]==48 and d["holds"]["ibn_kathir_active"]==8 and d["holds"]["ibn_kathir_resolved"]==0,"holds preserved")
 require(d["approvals"]["independent_reviewer"] is None and d["approvals"]["scholarly_approval"]=="pending","approval pending")
