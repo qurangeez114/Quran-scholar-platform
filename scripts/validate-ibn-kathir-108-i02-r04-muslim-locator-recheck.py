@@ -22,7 +22,7 @@ require(s["bukhari_exact"]["locator"]=="4964; Book 65, Hadith 486","Bukhari loca
 require(len(s["muslim_candidates_checked"])==4,"unique Muslim candidate checks")
 require(any(x["url"]=="https://sunnah.com/muslim:2305b" and "does not match" in x["observed"] for x in s["muslim_candidates_checked"]),"reject unrelated Muslim 2305b")
 require(any(x["locator"]=="Sahih Muslim 894a" and "rain prayer" in x["observed"] for x in s["muslim_candidates_checked"]),"reject unrelated Muslim 894a")
-require("remains unresolved" in s["conclusion"],"unresolved Muslim locator")
+require("remains disputed" in s["conclusion"],"unresolved Muslim locator")
 loc=s["muslim_locator_evidence"]
 require("p. 337" in loc["source_specific_locator"] and "no. 1299" in loc["source_specific_locator"],"Muslim catalog locator")
 require("Zuhayr ibn Harb" in loc["rijal_catalog_witness"]["observation"] and "al-Humaydi" in loc["rijal_catalog_witness"]["observation"],"contested Muslim route caveat")
