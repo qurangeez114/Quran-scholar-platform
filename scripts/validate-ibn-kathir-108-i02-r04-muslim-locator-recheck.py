@@ -31,6 +31,7 @@ require("vol. 8, p. 473" in s["printed_edition"]["title"] and "does not furnish"
 require("secondary indexed transcription only" in d["source_access_followup_2026_12_09"]["source_leads"][2]["status"],"secondary transcript boundary")
 require("not independently re-read" in d["source_access_followup_2026_12_09"]["source_leads"][0]["status"],"primary page access boundary")
 require("1403/1983" in d["source_access_followup_2026_12_09"]["al_mizzi_primary_edition"]["edition"],"edition metadata")
+require("page-337/no.1299 entry was not independently read" in d["source_access_followup_2026_12_09_al_mizzi_pdf_attempt"]["observation"],"scan access limit")
 require("not successfully opened" in d["source_access_followup_2026_12_09"]["al_mizzi_primary_edition"]["exact_entry_status"],"exact entry remains unchecked")
 rel=d["external_sources"]["related_muslim_reports"][0]
 require(rel["locator"].startswith("Sahih Muslim 400a") and "not Ibn Kathir R04" in rel["boundary"],"related Muslim report boundary")
