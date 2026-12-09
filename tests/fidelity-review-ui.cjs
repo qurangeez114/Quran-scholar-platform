@@ -1,6 +1,6 @@
 process.chdir(require('path').resolve(__dirname, '..'));
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
-const html=fs.readFileSync('index.html','utf8');
+const html=fs.readFileSync('index.html','utf8')+'\n'+fs.readFileSync('reader.js','utf8'); // main script lives in reader.js
 const renderer=html.slice(html.indexOf('function renderTafsirAnalysis(container'),html.indexOf('async function analyzeTafsirAccuracy'));
 const ctx={escapeHtml:s=>String(s).replaceAll('<','&lt;').replaceAll('>','&gt;')};vm.createContext(ctx);vm.runInContext(renderer,ctx);
 let out={};ctx.renderTafsirAnalysis(out,{accuracy_score:null,accurate_portions:'preserved words',omitted_content:'omitted words',mistranslated_sections:'changed words <script>',verdict:'reviewed'},113,1,true);
