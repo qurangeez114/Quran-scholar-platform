@@ -27,4 +27,4 @@ require("vol. 8, p. 473" in s["printed_edition"]["title"] and "does not furnish"
 require(d["statuses"]["live_database_changed"] is False and d["statuses"]["published"] is False,"no write/publication")
 require(d["holds"]["chapter_active"]==48 and d["holds"]["ibn_kathir_active"]==8 and d["holds"]["ibn_kathir_resolved"]==0,"holds preserved")
 require(d["approvals"]["independent_reviewer"] is None and d["approvals"]["scholarly_approval"]=="pending","approval pending")
-print("PASS: R04 scope, live hashes, Bukhari locator, five checked Muslim candidate records with four unique locators, active holds, and no-publication gate")
+print("PASS: R04 scope, live hashes, Bukhari locator, four checked Muslim candidate records with four unique locators, active holds, and no-publication gate")
