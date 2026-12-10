@@ -183,6 +183,28 @@ def validate(d):
     note = "Darussalam UK describes its Arabic single-volume abridgment as retaining sahih/hasan reports and reducing weak material, but its product page calls the English 10-volume set a separate translated and expanded edition. The English page does not give a route-specific R09 omission reason, and source key 774 is not linked to either print edition."
     assert note in d["unresolved"]
 
+    print_witness = d["additional_source_recheck"]["english_print_witness_recheck"]
+    printed = print_witness["printed_witness"]
+    guidance = print_witness["guideline_scope"]
+    identifiers = print_witness["identifier_crosscheck"]
+    assert print_witness["source_url"] == "https://adviceforparadise.com/media/books/Tafsir_Ibn_Kathir_Vol._10.pdf#page=1"
+    assert printed["title"] == "Tafsir Ibn Kathir (Abridged), Volume 10"
+    assert printed["edition"] == "Second edition, July 2003"
+    assert printed["publisher"] == "Darussalam"
+    assert printed["volume_10_isbn"] == "9960-892-92-1 / 9789960892924"
+    assert printed["set_isbn"] == "9960-892-71-9"
+    assert printed["relevant_section"].startswith("Printed pp. 15-16")
+    assert "do not directly assess this specific chain" in guidance["r09_chain_overlap"]
+    assert guidance["no_r09_grade_inferred"] is True
+    assert guidance["no_route_selection_reason_inferred"] is True
+    assert identifiers["darussalam_uk_english_product_page_isbn"] == "9789960892726"
+    assert identifiers["identifiers_match"] is False
+    assert identifiers["discrepancy_interpretation"].startswith("unresolved")
+    assert print_witness["live_source_key"] == "774"
+    assert print_witness["live_english_row_id"] == 11079
+    assert print_witness["source_key_to_scanned_print_edition_link"] == "not established"
+    assert print_witness["status"] == "staged_edition_identified_guideline_scope_limited_review_pending"
+
     base = d["closure_baseline"]
     assert base["claims"] == 74 and base["active_holds"] == 48
     assert base["resolved_holds"] == 0
