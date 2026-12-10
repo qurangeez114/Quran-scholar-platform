@@ -23,7 +23,14 @@ def validate(d):
     assert "حدثنا خالد بن يزيد الكاهلي" in witness["literal_chain"]
     locator = d["ibn_kathir_witness"]
     assert "vol. 8, p. 500" in locator["printed_locator"]
-    assert "no physical scan was inspected" in locator["printed_locator"]
+    assert "visually verified" in locator["printed_locator"]
+    scan = d["additional_source_recheck"]["scan_inspection"]
+    assert scan["pdf_viewer_page_1based"] == 500
+    assert scan["printed_page_number"] == "٥٠٠"
+    assert scan["printed_page_visually_confirmed"] is True
+    assert scan["route_match_to_staged_R09"] is True
+    assert scan["authentication"] == "not assessed"
+    assert locator["locator_history"]["current_verification"]["status"] == "visually_verified_against_facsimile_scan"
     history = locator["locator_history"]
     assert history["previous_recorded_locator"].endswith("p. 499; no physical scan inspected")
     assert history["status"] == "superseded_for_the_exact_R09_route_by_direct_digital_page_check"
@@ -33,7 +40,7 @@ def validate(d):
     assert edition["metadata"]["edition"] == "2nd edition, 1420 AH / 1999 CE"
     assert edition["metadata"]["source_text"] == "OpenITI"
     assert edition["exact_route_and_report_match"] is True
-    assert edition["physical_scan_inspected"] is False
+    assert edition["physical_scan_inspected"] is True
     assert "عن أبي عبيدة عن عائشة" in ik
     assert d["comparison"]["exact_chain_match"] is True
     assert d["comparison"]["proposition_count_effect"] == 0
@@ -85,4 +92,4 @@ if __name__ == "__main__":
         "data/tafsir/staging/ibn-kathir-108-i02-r09-bukhari-source-recheck-2026-12-09.json"
     )
     validate(json.loads(path.read_text(encoding="utf-8")))
-    print("PASS: R09 route aligns to Khizanat digital J8 p.500; no print scan, hold clearance, or live write claimed.")
+    print("PASS: R09 route visually matches Dar Taybah scan J8 p.500; no hold clearance or live write claimed.")
