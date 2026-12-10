@@ -191,7 +191,7 @@ def validate(d):
     assert "Does not establish English row 11079" in by_path["seed_ibn_kathir_arabic.py"]["relevance"]
     assert len(by_path["import_last_five_fidelity_review.py"]["history"]) == 2
     assert "110–114" in by_path["import_last_five_fidelity_review.py"]["content_scope"]
-    assert "does not account for live English key 774" in hist["finding"]
+    assert "do not account for live English key 774" in hist["finding"].lower()
     assert hist["mapping_established"] is False
     assert "not an exhaustive" in hist["limitation"]
     assert d["next_bounded_step"].startswith("Search retained repository history")
