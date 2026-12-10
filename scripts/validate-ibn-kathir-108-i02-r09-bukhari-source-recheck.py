@@ -155,7 +155,7 @@ def validate(d):
     assert policy["r09_omission_reason"] == "not established"
     assert policy["grading_of_r09"] == "not assessed"
     assert policy["selection_policy_link_to_this_report"] == "not established"
-    assert "Do not infer that R09 is absent" in policy["inference_guard"]
+    assert "Do not transfer the Arabic single-volume" in policy["inference_guard"]
     assert policy["proposition_count_effect"] == 0
     assert policy["source_text_changed"] is False
     assert policy["status"] == "staged_general_publisher_description_only_specific_route_rationale_unestablished"
