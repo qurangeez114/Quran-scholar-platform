@@ -146,6 +146,23 @@ def validate(d):
     assert edition["proposition_count_effect"] == 0
     assert edition["status"] == "staged_print_section_and_registry_probe_selection_review_pending"
 
+    policy = d["additional_source_recheck"]["publisher_methodology_scope_recheck"]
+    assert policy["source_url"] == "https://darussalam.in/products/tafsir-ibn-kathir-abridged-10-volumes-set"
+    assert policy["source_anchor"] == "Detailed Description, lines 122-123"
+    assert "translated and condensed" in policy["publisher_general_description"]
+    assert "free of weak hadith" in policy["publisher_general_description"]
+    assert "does not link live numeric source key 774 or English row 11079" in policy["scope_limit"]
+    assert policy["r09_omission_reason"] == "not established"
+    assert policy["grading_of_r09"] == "not assessed"
+    assert policy["selection_policy_link_to_this_report"] == "not established"
+    assert "Do not infer that R09 is absent" in policy["inference_guard"]
+    assert policy["proposition_count_effect"] == 0
+    assert policy["source_text_changed"] is False
+    assert policy["status"] == "staged_general_publisher_description_only_specific_route_rationale_unestablished"
+    assert d["publisher_methodology_scope_status"] == "staged_review_pending"
+    unresolved = "Darussalam's general 'free of weak hadith' product description does not identify why the Aisha/R09 route is absent from live English row 11079; no R09 grading or omission rationale is established."
+    assert unresolved in d["unresolved"]
+
     base = d["closure_baseline"]
     assert base["claims"] == 74 and base["active_holds"] == 48
     assert base["resolved_holds"] == 0
@@ -160,4 +177,4 @@ if __name__ == "__main__":
         "data/tafsir/staging/ibn-kathir-108-i02-r09-bukhari-source-recheck-2026-12-09.json"
     )
     validate(json.loads(path.read_text(encoding="utf-8")))
-    print("PASS: R09 source, abridged print pp.606–611, and limited source-key catalog probe staged; no hold cleared or live write.")
+    print("PASS: R09 source/print/registry checks and publisher-methodology scope limit staged; no omission rationale inferred, no hold cleared, no live write.")
