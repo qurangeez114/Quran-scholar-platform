@@ -18,10 +18,17 @@ live = d["live_read_only"]
 assert live["arabic_entry"]["content_md5"] == "56aa011d81a20c7c3a557d76a6305007"
 assert live["english_entry"]["content_md5"] == "5593d647a3c023779db6fe6b778325e5"
 assert live["surah108_analysis_rows"] == 0
+route_check = live["arabic_entry"]["route_presence_check"]
+assert route_check["content_md5"] == "56aa011d81a20c7c3a557d76a6305007"
+assert route_check["positions"] == {"وكيع": 0, "إسرائيل": 0, "أبي عبيدة": 0, "عائشة": 7420}
+assert "does not rule out orthographic or paraphrastic equivalents" in route_check["interpretation"]
 obs = d["source_scope"]["scan_observations"]
 assert [(x["pdf_page"], x["printed_page"]) for x in obs] == [(188, 185), (189, 186), (190, 187)]
 assert "closes Tafsir Surat al-Kawthar" in obs[2]["visible_observation"]
 assert all(x["route_text_identified"] is False for x in obs)
+scan_attempt = d["source_scope"]["direct_scan_attempt"]
+assert (scan_attempt["pdf_page"], scan_attempt["printed_page"]) == (189, 186)
+assert scan_attempt["route_text_verified_from_scan"] is False and scan_attempt["page_locator_confirmed"] is False
 recheck = d["source_scope"]["search_recheck"]
 assert recheck["route_text_verified_from_bulaq_scan"] is False and recheck["page_locator_confirmed"] is False
 assert recheck["holds_cleared"] == 0
@@ -33,6 +40,8 @@ assert d["bounded_action"]["propositions_added"] == 0
 assert d["bounded_action"]["translation_changed"] is False
 assert d["bounded_action"]["authentication_assessed"] is False
 assert d["published"] is False and d["ui_validated"] is False and d["database_written"] is False
-assert "candidate only" in d["unresolved"][0]
-assert d["next_bounded_step"].startswith("Read the exact R10 branch text")
-print("PASS: Bulaq folio window and separate 1321 scan recorded; R10 locator remains unverified; 74/48 holds preserved.")
+assert any("candidate only" in x for x in d["unresolved"])
+assert "Reconcile the R10 source-branch wording" in d["next_bounded_step"]
+assert d["bounded_action"]["exact_live_route_strings_found"] == 0
+assert any("current live Arabic row 48457" in x for x in d["unresolved"])
+print("PASS: Bulaq p.186 candidate remains unverified; exact live route strings absent; 74/48 holds and staging-only status preserved.")
