@@ -183,6 +183,14 @@ def validate(d):
     note = "Darussalam UK describes its Arabic single-volume abridgment as retaining sahih/hasan reports and reducing weak material, but its product page calls the English 10-volume set a separate translated and expanded edition. The English page does not give a route-specific R09 omission reason, and source key 774 is not linked to either print edition."
     assert note in d["unresolved"]
 
+    repo_search = d["additional_source_recheck"]["repository_source_key_search"]
+    assert repo_search["default_branch_commit"] == d["repository_preflight"]["main_commit"]
+    assert repo_search["search_scope"].startswith("GitHub code search on the default branch")
+    assert [q["results_returned"] for q in repo_search["queries"]] == [20, 6, 20]
+    assert repo_search["no_mapping_inferred"] is True
+    assert "not exhaustive" in repo_search["limitation"]
+    assert d["next_bounded_step"].startswith("Seek a specific source-key/import manifest")
+
     print_witness = d["additional_source_recheck"]["english_print_witness_recheck"]
     printed = print_witness["printed_witness"]
     guidance = print_witness["guideline_scope"]
