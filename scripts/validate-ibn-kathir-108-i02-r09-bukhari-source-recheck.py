@@ -43,7 +43,17 @@ def validate(d):
     assert raw["arabic_chain_start_position_1based"] == 6056
     assert raw["arabic_chain_end_position_1based"] == 6150
     assert raw["english_name_position_1based"] == 0
-    assert live["normalized_mid_chain_position_1based"] > 0
+    assert live["normalized_mid_chain_position_1based"] == 3811
+    fresh = live["raw_content_query"]["current_run_normalized_recheck"]
+    assert fresh["heading_position_1based"] == 3769 and fresh["chain_start_position_1based"] == 3783
+    assert fresh["mid_chain_position_1based"] == 3811
+    assert fresh["content_md5"] == live["arabic_md5"]
+    assert "not isnad authentication" in fresh["interpretation"]
+    source_recheck = d["additional_source_recheck"]
+    assert source_recheck["bukhari_lna"]["displayed_hadith_number"] == 4681
+    assert source_recheck["bukhari_lna"]["chapter_number"] == 461
+    assert source_recheck["al_durar"]["displayed_bukhari_label"] == 4965
+    assert source_recheck["isnad_authentication"] == "not assessed"
     assert live["english_entry_id"] == 11079
     assert live["english_md5"] == "5593d647a3c023779db6fe6b778325e5"
     assert live["english_chain_name_anchor_positions"] == [0, 0, 0, 0]
