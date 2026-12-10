@@ -11,7 +11,7 @@ def validate(d):
     assert (d["surah"], d["verse"], d["claim_id"], d["route_id"]) == (
         108, 1, "108-I02", "108-I02-R09"
     )
-    assert d["status"] == "staged_sahih_bukhari_digital_witness_recheck_not_complete"
+    assert d["status"] == "staged_abridged_print_section_checked_review_pending"
     assert d["independent_scholarly_review"] == "pending"
     assert d["human_approval"] == "pending"
     assert d["published"] is False and d["ui_validated"] is False
@@ -117,10 +117,21 @@ def validate(d):
     assert vol["imprint"].startswith("Darussalam; second edition")
     assert vol["table_of_contents_locator"].startswith("The Tafsir of Surat Al-Kawthar, printed p. 606")
     assert "No matches" in vol["route_search"]["result"]
-    assert "not visually inspected" in vol["route_search"]["limitation"]
+    assert "source-key 774 lineage" in vol["route_search"]["limitation"]
+    scan = vol["scan_inspection"]
+    assert scan["printed_pages_visually_inspected"] == ["606", "607", "608", "609", "610", "611"]
+    assert scan["pdf_viewer_pages_1based_for_printed_pages"] == {
+        "606": 608, "607": 609, "608": 610, "609": 611, "610": 612, "611": 613
+    }
+    assert "Printed p.606" in scan["section_start"]
+    assert "Printed p.611" in scan["section_end"]
+    assert "not visible anywhere" in scan["route_check"]
+    assert scan["independently_reviewed"] is False
+    assert scan["authentication"] == "not assessed"
+    assert "coverage/selection boundary only" in scan["finding_scope"]
     assert edition["source_identity_assessment"]["certainty"] == "edition-family match supported; direct ingestion lineage of source key 774 not established"
     assert edition["proposition_count_effect"] == 0
-    assert edition["status"] == "staged_abridged_edition_family_identified_page_image_check_pending"
+    assert edition["status"] == "staged_print_section_scan_checked_selection_review_pending"
 
     base = d["closure_baseline"]
     assert base["claims"] == 74 and base["active_holds"] == 48
@@ -136,4 +147,4 @@ if __name__ == "__main__":
         "data/tafsir/staging/ibn-kathir-108-i02-r09-bukhari-source-recheck-2026-12-09.json"
     )
     validate(json.loads(path.read_text(encoding="utf-8")))
-    print("PASS: R09 scan, Darussalam abridged edition family, and coverage boundary staged; no hold cleared or live write.")
+    print("PASS: R09 source and Darussalam abridged Sūrah 108 print pages 606–611 staged; review pending, no hold cleared or live write.")
