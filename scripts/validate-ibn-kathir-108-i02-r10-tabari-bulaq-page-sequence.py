@@ -22,6 +22,12 @@ obs = d["source_scope"]["scan_observations"]
 assert [(x["pdf_page"], x["printed_page"]) for x in obs] == [(188, 185), (189, 186), (190, 187)]
 assert "closes Tafsir Surat al-Kawthar" in obs[2]["visible_observation"]
 assert all(x["route_text_identified"] is False for x in obs)
+recheck = d["source_scope"]["search_recheck"]
+assert recheck["route_text_verified_from_bulaq_scan"] is False and recheck["page_locator_confirmed"] is False
+assert recheck["holds_cleared"] == 0
+assert "239 PDF pages" in recheck["source_results"][0]["extent"]
+assert "298 PDF pages" in recheck["source_results"][1]["extent"]
+assert recheck["source_results"][0]["edition"] != recheck["source_results"][1]["edition"]
 assert d["bounded_action"]["holds_cleared"] == 0
 assert d["bounded_action"]["propositions_added"] == 0
 assert d["bounded_action"]["translation_changed"] is False
@@ -29,4 +35,4 @@ assert d["bounded_action"]["authentication_assessed"] is False
 assert d["published"] is False and d["ui_validated"] is False and d["database_written"] is False
 assert "candidate only" in d["unresolved"][0]
 assert d["next_bounded_step"].startswith("Read the exact R10 branch text")
-print("PASS: Bulaq folio mapping recorded; p.187 closes Kawthar; R10 exact text remains unverified; 74/48 holds and live rows preserved.")
+print("PASS: Bulaq folio window and separate 1321 scan recorded; R10 locator remains unverified; 74/48 holds preserved.")
