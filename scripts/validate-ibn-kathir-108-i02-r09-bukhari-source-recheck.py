@@ -207,7 +207,7 @@ def validate(d):
     assert "no row keyed 774" in catalog["finding"]
     assert "does not cover deleted data" in catalog["limitation"]
     assert "not a navigable URL" in catalog["source_key_semantics"]
-    assert d["next_bounded_step"].startswith("Trace the retained Git commit/file history")
+    assert d["next_bounded_step"].startswith("Search retained repository history")
 
     usage = d["additional_source_recheck"]["live_source_key_usage_recheck"]
     assert usage["access"] == "SELECT-only"
