@@ -257,6 +257,18 @@ def validate(d):
     assert print_witness["source_key_to_scanned_print_edition_link"] == "not established"
     assert print_witness["status"] == "staged_historical_print_identity_crosschecked_source_key_mapping_pending"
 
+    tree_probe = d["additional_source_recheck"]["repository_tree_importer_probe"]
+    assert tree_probe["main_commit"] == "b10046e7de34b9dc07362a9658e005834d680771"
+    assert tree_probe["current_tree_matches"] == 48
+    assert tree_probe["mapping_established"] is False
+    assert tree_probe["omission_rationale_established"] is False
+    assert tree_probe["holds_cleared"] == 0
+    assert len(tree_probe["reviewed_candidates"]) == 5
+    assert any("not an all-surah English ingestion workflow" in row["finding"]
+               for row in tree_probe["reviewed_candidates"])
+    assert "not exhaustive" in tree_probe["limitation"]
+    assert "source key 774" in tree_probe["next_step"]
+
     base = d["closure_baseline"]
     assert base["claims"] == 74 and base["active_holds"] == 48
     assert base["resolved_holds"] == 0
