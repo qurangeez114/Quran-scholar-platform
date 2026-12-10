@@ -11,7 +11,7 @@ def validate(d):
     assert (d["surah"], d["verse"], d["claim_id"], d["route_id"]) == (
         108, 1, "108-I02", "108-I02-R09"
     )
-    assert d["status"] == "staged_abridged_print_section_checked_review_pending"
+    assert d["status"] == "staged_print_section_and_registry_probe_review_pending"
     assert d["independent_scholarly_review"] == "pending"
     assert d["human_approval"] == "pending"
     assert d["published"] is False and d["ui_validated"] is False
@@ -129,9 +129,22 @@ def validate(d):
     assert scan["independently_reviewed"] is False
     assert scan["authentication"] == "not assessed"
     assert "coverage/selection boundary only" in scan["finding_scope"]
-    assert edition["source_identity_assessment"]["certainty"].startswith("Darussalam abridged edition family supported by publisher record and scanned volume imprint; direct source-key 774 ingestion lineage not established")
+    assert edition["source_identity_assessment"]["certainty"].startswith("Darussalam abridged edition family supported by publisher record and scanned volume imprint; no direct link from source key 774 to that edition was found in the checked catalogs; ingestion lineage remains unestablished.")
+    probe = d["additional_source_recheck"]["source_key_provenance_probe"]
+    assert probe["project_id"] == "ylosytbxpzxzwfzjpaej"
+    assert probe["access"] == "SELECT-only" and probe["no_write"] is True
+    assert probe["live_english_row"]["source_url"] == "774"
+    assert probe["live_english_row"]["content_md5"] == "5593d647a3c023779db6fe6b778325e5"
+    assert [(x["table"], x["result_rows"]) for x in probe["catalogs_checked"]] == [
+        ("sources", 0), ("source_references", 0), ("research_sources", 0)
+    ]
+    assert "do not link live key 774 or row 11079" in probe["finding"]
+    assert "not exhaustive" in probe["repo_search"]["limitation"]
+    assert d["live_readback"]["accuracy_analysis_query"]["row_count"] == 0
+    assert d["live_readback"]["row_verification"]["rows"][0]["id"] == 11079
+    assert d["live_readback"]["row_verification"]["rows"][1]["id"] == 48457
     assert edition["proposition_count_effect"] == 0
-    assert edition["status"] == "staged_print_section_scan_checked_selection_review_pending"
+    assert edition["status"] == "staged_print_section_and_registry_probe_selection_review_pending"
 
     base = d["closure_baseline"]
     assert base["claims"] == 74 and base["active_holds"] == 48
@@ -147,4 +160,4 @@ if __name__ == "__main__":
         "data/tafsir/staging/ibn-kathir-108-i02-r09-bukhari-source-recheck-2026-12-09.json"
     )
     validate(json.loads(path.read_text(encoding="utf-8")))
-    print("PASS: R09 source and Darussalam abridged Sūrah 108 print pages 606–611 staged; review pending, no hold cleared or live write.")
+    print("PASS: R09 source, abridged print pp.606–611, and limited source-key catalog probe staged; no hold cleared or live write.")
