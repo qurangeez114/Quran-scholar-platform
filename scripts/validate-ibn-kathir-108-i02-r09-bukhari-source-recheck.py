@@ -188,7 +188,7 @@ def validate(d):
     by_path = {x["path"]: x for x in hist["files_reviewed"]}
     assert len(by_path["seed_ibn_kathir_arabic.py"]["history"]) == 1
     assert "Arabic-only seeder" in by_path["seed_ibn_kathir_arabic.py"]["content_scope"]
-    assert "does not establish English row 11079" in by_path["seed_ibn_kathir_arabic.py"]["relevance"]
+    assert "Does not establish English row 11079" in by_path["seed_ibn_kathir_arabic.py"]["relevance"]
     assert len(by_path["import_last_five_fidelity_review.py"]["history"]) == 2
     assert "110–114" in by_path["import_last_five_fidelity_review.py"]["content_scope"]
     assert "does not account for live English key 774" in hist["finding"]
