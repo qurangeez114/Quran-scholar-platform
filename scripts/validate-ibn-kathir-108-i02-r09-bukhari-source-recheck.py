@@ -109,6 +109,19 @@ def validate(d):
     assert meta["proposition_count_effect"] == 0
     assert meta["status"] == "staged_source_metadata_and_digital_witness_identified_review_pending"
 
+    edition = d["additional_source_recheck"]["print_edition_recheck"]
+    pub = edition["publisher_record"]
+    assert pub["publisher"] == "Darussalam"
+    assert pub["book_editor"] == "Shaykh Safi-ur-Rahman Mubarakpuri"
+    vol = edition["volume10_witness"]
+    assert vol["imprint"].startswith("Darussalam; second edition")
+    assert vol["table_of_contents_locator"].startswith("The Tafsir of Surat Al-Kawthar, printed p. 606")
+    assert "No matches" in vol["route_search"]["result"]
+    assert "not visually inspected" in vol["route_search"]["limitation"]
+    assert edition["source_identity_assessment"]["certainty"] == "edition-family match supported; direct ingestion lineage of source key 774 not established"
+    assert edition["proposition_count_effect"] == 0
+    assert edition["status"] == "staged_abridged_edition_family_identified_page_image_check_pending"
+
     base = d["closure_baseline"]
     assert base["claims"] == 74 and base["active_holds"] == 48
     assert base["resolved_holds"] == 0
@@ -123,4 +136,4 @@ if __name__ == "__main__":
         "data/tafsir/staging/ibn-kathir-108-i02-r09-bukhari-source-recheck-2026-12-09.json"
     )
     validate(json.loads(path.read_text(encoding="utf-8")))
-    print("PASS: R09 scan, abridged English witness mapping, and coverage boundary recorded; no hold cleared or live write.")
+    print("PASS: R09 scan, Darussalam abridged edition family, and coverage boundary staged; no hold cleared or live write.")
