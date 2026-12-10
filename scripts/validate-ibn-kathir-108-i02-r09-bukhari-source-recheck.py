@@ -183,6 +183,19 @@ def validate(d):
     note = "Darussalam UK describes its Arabic single-volume abridgment as retaining sahih/hasan reports and reducing weak material, but its product page calls the English 10-volume set a separate translated and expanded edition. The English page does not give a route-specific R09 omission reason, and source key 774 is not linked to either print edition."
     assert note in d["unresolved"]
 
+    catalog = d["additional_source_recheck"]["database_catalog_lineage_probe"]
+    assert catalog["access"] == "SELECT-only"
+    assert catalog["schema_check"]["catalogs"] == "public.sources, public.source_references, public.research_sources"
+    assert catalog["results"] == {
+        "sources_table_row_count": 56, "sources_id_774_rows": 0,
+        "source_references_id_774_rows": 0,
+        "research_sources_rows_where_record_id_11079_or_source_id_774": 0
+    }
+    assert "no row keyed 774" in catalog["finding"]
+    assert "does not cover deleted data" in catalog["limitation"]
+    assert "not a navigable URL" in catalog["source_key_semantics"]
+    assert d["next_bounded_step"].startswith("Trace the retained Git commit/file history")
+
     usage = d["additional_source_recheck"]["live_source_key_usage_recheck"]
     assert usage["access"] == "SELECT-only"
     assert usage["rows"] == [{
