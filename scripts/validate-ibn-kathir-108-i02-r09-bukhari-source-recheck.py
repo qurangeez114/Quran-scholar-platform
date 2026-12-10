@@ -87,6 +87,28 @@ def validate(d):
     assert en["proposition_count_effect"] == 0
     assert en["status"] == "staged_difference_requires_independent_review"
 
+    meta = d["additional_source_recheck"]["source_metadata_recheck"]
+    assert meta["live_entry_id"] == 11079
+    assert meta["source_url_field_value"] == "774"
+    assert meta["source_url_field_semantics"].startswith("numeric source key")
+    assert meta["source_name"] == "Tafsir Ibn Kathir (abridged)"
+    assert meta["content_md5"] == live["english_md5"]
+    cross = meta["source_id_crosscheck"]
+    assert cross["rows_for_source_id"] == 6235 and cross["surahs_covered"] == 114
+    assert cross["surah108_rows"] == 3 and cross["english_rows"] == 6235
+    assert cross["distinct_source_names"] == 1
+    assert "does not identify a print edition" in cross["inference_limit"]
+    q = meta["quran_com_digital_witness"]
+    assert q["url"] == "https://quran.com/al-kawthar/1/tafsirs/en-tafisr-ibn-kathir"
+    assert q["displayed_title"] == "Ibn Kathir (Abridged) Tafsir: Al-Kawthar Ayah 1"
+    assert q["tafsir_scope_label"].endswith("108:1 to 108:3")
+    assert q["direct_page_anchors"]["anas_bukhari_report"] == "lines 68-73"
+    assert q["page_identifies_abridged_digital_witness"] is True
+    assert q["page_identifies_print_edition_or_translator"] is False
+    assert "selection policy" in meta["finding"]
+    assert meta["proposition_count_effect"] == 0
+    assert meta["status"] == "staged_source_metadata_and_digital_witness_identified_review_pending"
+
     base = d["closure_baseline"]
     assert base["claims"] == 74 and base["active_holds"] == 48
     assert base["resolved_holds"] == 0
@@ -101,4 +123,4 @@ if __name__ == "__main__":
         "data/tafsir/staging/ibn-kathir-108-i02-r09-bukhari-source-recheck-2026-12-09.json"
     )
     validate(json.loads(path.read_text(encoding="utf-8")))
-    print("PASS: R09 scan locator and Arabic-English coverage boundary recorded; no hold cleared or live write.")
+    print("PASS: R09 scan, abridged English witness mapping, and coverage boundary recorded; no hold cleared or live write.")
