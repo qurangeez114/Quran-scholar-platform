@@ -269,6 +269,15 @@ def validate(d):
     assert "not exhaustive" in tree_probe["limitation"]
     assert "source key 774" in tree_probe["next_step"]
 
+    generic = tree_probe["generic_loader_audit"]
+    assert len(generic["current_tree_reviewed"]) == 6
+    assert any(x["path"] == "batch_tafsir_accuracy.py" and "does not ingest" in x["scope"]
+               for x in generic["current_tree_reviewed"])
+    assert generic["mapping_established"] is False
+    assert generic["omission_rationale_established"] is False
+    assert generic["holds_cleared"] == 0
+    assert d["next_bounded_step"].startswith("Search Git history for deleted/renamed")
+
     base = d["closure_baseline"]
     assert base["claims"] == 74 and base["active_holds"] == 48
     assert base["resolved_holds"] == 0
