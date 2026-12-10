@@ -278,6 +278,21 @@ def validate(d):
     assert generic["holds_cleared"] == 0
     assert d["next_bounded_step"].startswith("Search Git history for deleted/renamed")
 
+    git_history = d["additional_source_recheck"]["git_history_probe"]
+    assert git_history["source_key_mapping_established"] is False
+    assert git_history["omission_rationale_established"] is False
+    assert git_history["holds_cleared"] == 0
+    git_paths = {x["path"]: x for x in git_history["paths_reviewed"]}
+    assert git_paths["extract_last5_tafsir.py"]["commits_returned"] == 11
+    assert "final-five" in git_paths["extract_last5_tafsir.py"]["scope"]
+    assert git_paths["seed_ibn_kathir_arabic.py"]["commits_returned"] == 1
+    assert "Arabic-only" in git_paths["seed_ibn_kathir_arabic.py"]["scope"]
+    assert git_paths["batch_tafsir_accuracy.py"]["commits_returned"] == 15
+    assert "not source-text ingestion" in git_paths["batch_tafsir_accuracy.py"]["scope"]
+    assert git_paths[".github/workflows/tafsir-fidelity-batch.yml"]["earliest_relevant_commit"] == "5171391e23c671f51572f968987bfabf1b8e015a"
+    assert "selected currently tracked" in git_history["scope_limit"]
+    assert d["next_bounded_step"].startswith("Search Git history for deleted/renamed")
+
     base = d["closure_baseline"]
     assert base["claims"] == 74 and base["active_holds"] == 48
     assert base["resolved_holds"] == 0
