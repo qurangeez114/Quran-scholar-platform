@@ -200,7 +200,7 @@ def validate(d):
     assert [q["results_returned"] for q in repo_search["queries"]] == [20, 6, 20]
     assert repo_search["no_mapping_inferred"] is True
     assert "not an exhaustive audit" in repo_search["limitation"]
-    assert d["next_bounded_step"].startswith("Seek a specific source-key/import manifest")
+    assert d["next_bounded_step"].startswith("Locate the import manifest or source registry row")
 
     print_witness = d["additional_source_recheck"]["english_print_witness_recheck"]
     printed = print_witness["printed_witness"]
