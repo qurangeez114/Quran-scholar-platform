@@ -77,6 +77,15 @@ def validate(d):
     assert live["english_entry_id"] == 11079
     assert live["english_md5"] == "5593d647a3c023779db6fe6b778325e5"
     assert live["english_chain_name_anchor_positions"] == [0, 0, 0, 0]
+    en = d["additional_source_recheck"]["english_alignment_recheck"]
+    assert en["live_entry_id"] == 11079 and en["source_url"] == "774"
+    assert en["content_md5"] == live["english_md5"]
+    assert en["english_anchor_checks"] == {
+        "Aish": 0, "A'ish": 0, "A’ish": 0, "Khalid bin Yazid": 0,
+        "Abu Ubayda": 0, "Abu Ishaq": 0, "Aisha said": 0
+    }
+    assert en["proposition_count_effect"] == 0
+    assert en["status"] == "staged_difference_requires_independent_review"
 
     base = d["closure_baseline"]
     assert base["claims"] == 74 and base["active_holds"] == 48
@@ -92,4 +101,4 @@ if __name__ == "__main__":
         "data/tafsir/staging/ibn-kathir-108-i02-r09-bukhari-source-recheck-2026-12-09.json"
     )
     validate(json.loads(path.read_text(encoding="utf-8")))
-    print("PASS: R09 route visually matches Dar Taybah scan J8 p.500; no hold clearance or live write claimed.")
+    print("PASS: R09 scan locator and Arabic-English coverage boundary recorded; no hold cleared or live write.")
