@@ -226,7 +226,7 @@ def validate(d):
     assert [q["results_returned"] for q in repo_search["queries"]] == [20, 6, 20]
     assert repo_search["no_mapping_inferred"] is True
     assert "not an exhaustive audit" in repo_search["limitation"]
-    assert d["next_bounded_step"].startswith("Trace the retained Git commit/file history")
+    assert d["next_bounded_step"].startswith("Search retained repository history")
 
     print_witness = d["additional_source_recheck"]["english_print_witness_recheck"]
     printed = print_witness["printed_witness"]
