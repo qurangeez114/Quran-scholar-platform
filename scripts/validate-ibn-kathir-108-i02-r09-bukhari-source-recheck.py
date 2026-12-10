@@ -40,7 +40,7 @@ def validate(d):
     assert edition["metadata"]["edition"] == "2nd edition, 1420 AH / 1999 CE"
     assert edition["metadata"]["source_text"] == "OpenITI"
     assert edition["exact_route_and_report_match"] is True
-    assert edition["physical_scan_inspected"] is True
+    assert edition["physical_scan_inspected"] is False
     assert "عن أبي عبيدة عن عائشة" in ik
     assert d["comparison"]["exact_chain_match"] is True
     assert d["comparison"]["proposition_count_effect"] == 0
