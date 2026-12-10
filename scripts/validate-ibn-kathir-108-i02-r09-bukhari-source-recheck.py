@@ -129,7 +129,7 @@ def validate(d):
     assert scan["independently_reviewed"] is False
     assert scan["authentication"] == "not assessed"
     assert "coverage/selection boundary only" in scan["finding_scope"]
-    assert edition["source_identity_assessment"]["certainty"].startswith("Darussalam abridged edition family supported; direct source-key 774 ingestion lineage not established")
+    assert edition["source_identity_assessment"]["certainty"].startswith("Darussalam abridged edition family supported by publisher record and scanned volume imprint; direct source-key 774 ingestion lineage not established")
     assert edition["proposition_count_effect"] == 0
     assert edition["status"] == "staged_print_section_scan_checked_selection_review_pending"
 
