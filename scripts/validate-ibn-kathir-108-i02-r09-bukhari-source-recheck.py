@@ -194,7 +194,7 @@ def validate(d):
     assert "do not account for live English key 774/row 11079" in hist["finding"]
     assert hist["mapping_established"] is False
     assert "not an exhaustive" in hist["limitation"]
-    assert d["next_bounded_step"].startswith("Search retained repository history")
+    assert d["next_bounded_step"].startswith("Search Git history for deleted/renamed")
 
     catalog = d["additional_source_recheck"]["database_catalog_lineage_probe"]
     assert catalog["access"] == "SELECT-only"
@@ -207,7 +207,7 @@ def validate(d):
     assert "no row keyed 774" in catalog["finding"]
     assert "does not cover deleted data" in catalog["limitation"]
     assert "not a navigable URL" in catalog["source_key_semantics"]
-    assert d["next_bounded_step"].startswith("Search retained repository history")
+    assert d["next_bounded_step"].startswith("Search Git history for deleted/renamed")
 
     usage = d["additional_source_recheck"]["live_source_key_usage_recheck"]
     assert usage["access"] == "SELECT-only"
@@ -226,7 +226,7 @@ def validate(d):
     assert [q["results_returned"] for q in repo_search["queries"]] == [20, 6, 20]
     assert repo_search["no_mapping_inferred"] is True
     assert "not an exhaustive audit" in repo_search["limitation"]
-    assert d["next_bounded_step"].startswith("Search retained repository history")
+    assert d["next_bounded_step"].startswith("Search Git history for deleted/renamed")
 
     print_witness = d["additional_source_recheck"]["english_print_witness_recheck"]
     printed = print_witness["printed_witness"]
