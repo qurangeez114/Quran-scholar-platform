@@ -163,6 +163,26 @@ def validate(d):
     unresolved = "Darussalam's general 'free of weak hadith' product description does not identify why the Aisha/R09 route is absent from live English row 11079; no R09 grading or omission rationale is established."
     assert unresolved in d["unresolved"]
 
+    version_scope = policy["edition_specific_crosscheck"]
+    en_version = version_scope["english_ten_volume"]
+    ar_version = version_scope["arabic_single_volume"]
+    implication = version_scope["implication_for_live_english_row"]
+    assert en_version["source_url"] == "https://darussalam.uk/products/tafsir-ibn-kathir-english-10-volume-set"
+    assert "English 10-volume" in en_version["page_identity"]
+    assert "no route-specific selection note" in en_version["methodology_scope"]
+    assert ar_version["source_url"] == "https://darussalam.uk/products/al-misbah-al-munir-tafsir-ibn-e-kathir"
+    assert "single-volume Arabic" in ar_version["page_identity"]
+    assert "keeps sahih/hasan reports and reduces weak material" in ar_version["general_method"]
+    assert "separate from the English 10-volume edition" in ar_version["cross_version_boundary"]
+    assert implication["source_key"] == "774" and implication["live_entry_id"] == 11079
+    assert implication["source_to_print_edition_link"] == "not established"
+    assert implication["whether_arabic_single_volume_selection_method_applies_to_english_set"].startswith("not established")
+    assert implication["r09_omission_reason"] == "not established"
+    assert implication["r09_grading"] == "not assessed"
+    assert version_scope["status"] == "staged_cross_version_methodology_boundary_route_rationale_unestablished"
+    note = "Darussalam UK describes its Arabic single-volume abridgment as retaining sahih/hasan reports and reducing weak material, but its product page calls the English 10-volume set a separate translated and expanded edition. The English page does not give a route-specific R09 omission reason, and source key 774 is not linked to either print edition."
+    assert note in d["unresolved"]
+
     base = d["closure_baseline"]
     assert base["claims"] == 74 and base["active_holds"] == 48
     assert base["resolved_holds"] == 0
