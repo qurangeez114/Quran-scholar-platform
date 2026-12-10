@@ -194,7 +194,16 @@ def validate(d):
     assert "do not account for live English key 774/row 11079" in hist["finding"]
     assert hist["mapping_established"] is False
     assert "not an exhaustive" in hist["limitation"]
-    assert d["next_bounded_step"].startswith("Search Git history for deleted/renamed")
+    relevant = git_history["relevant_manifest_commits"]
+    assert relevant[0]["sha"] == "a2f658afdc2005e0402a38878f8bf97548887fec"
+    assert "duplicated across verse rows" in relevant[0]["finding"]
+    assert "database_written=false" in relevant[0]["finding"]
+    assert "does not identify source-key 774" in relevant[0]["effect_on_R09"]
+    assert relevant[1]["sha"] == "398570ee2f684caa0ea3f0b9ce5f7a7f3fddcc0f"
+    assert "Jalalayn" in relevant[1]["finding"]
+    assert "not an Ibn Kathir English ingestion workflow" in relevant[1]["finding"]
+    assert "not a complete all-history audit" in git_history["search_scope_note"]
+    assert d["next_bounded_step"].startswith("Continue bounded Git history search")
 
     catalog = d["additional_source_recheck"]["database_catalog_lineage_probe"]
     assert catalog["access"] == "SELECT-only"
