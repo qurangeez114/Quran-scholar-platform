@@ -199,7 +199,14 @@ def validate(d):
     assert guidance["no_route_selection_reason_inferred"] is True
     assert identifiers["darussalam_uk_english_product_page_isbn"] == "9789960892726"
     assert identifiers["identifiers_match"] is False
-    assert identifiers["discrepancy_interpretation"].startswith("unresolved")
+    assert "Ministry of Religious Affairs" in identifiers["official_catalog_crosscheck"]["record"]
+    gov = identifiers["official_catalog_crosscheck"]
+    assert gov["relation_to_scanned_title_page"].startswith("matches the scan's set and volume 10 ISBNs")
+    assert gov["relation_to_live_source_key_774"] == "not established"
+    assert "corroborates the scan's 2003 bibliographic identity" in identifiers["discrepancy_interpretation"]
+    assert "does not map live source key 774" in identifiers["discrepancy_interpretation"]
+    assert "corroborates the scan's set/volume ISBNs" in print_witness["staged_finding"]
+    assert print_witness["status"] == "staged_historical_print_identity_crosschecked_source_key_mapping_pending"
     assert print_witness["live_source_key"] == "774"
     assert print_witness["live_english_row_id"] == 11079
     assert print_witness["source_key_to_scanned_print_edition_link"] == "not established"
