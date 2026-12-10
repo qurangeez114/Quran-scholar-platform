@@ -183,6 +183,17 @@ def validate(d):
     note = "Darussalam UK describes its Arabic single-volume abridgment as retaining sahih/hasan reports and reducing weak material, but its product page calls the English 10-volume set a separate translated and expanded edition. The English page does not give a route-specific R09 omission reason, and source key 774 is not linked to either print edition."
     assert note in d["unresolved"]
 
+    usage = d["additional_source_recheck"]["live_source_key_usage_recheck"]
+    assert usage["access"] == "SELECT-only"
+    assert usage["rows"] == [{
+        "source_url": "774", "source_name": "Tafsir Ibn Kathir (abridged)",
+        "scholar_key": "ibn_kathir", "language": "en", "row_count": 6235,
+        "first_surah": 1, "last_surah": 114, "surah108_row_count": 3
+    }]
+    assert usage["edition_mapping"] == "not established"
+    assert usage["ingestion_lineage"] == "not established"
+    assert "generic source_name do not identify" in usage["interpretation_limit"]
+
     repo_search = d["additional_source_recheck"]["repository_source_key_search"]
     assert repo_search["default_branch_commit"] == d["repository_preflight"]["main_commit"]
     assert repo_search["search_scope"].startswith("GitHub code search on the default branch")
