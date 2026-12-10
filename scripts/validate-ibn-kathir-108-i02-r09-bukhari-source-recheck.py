@@ -138,7 +138,7 @@ def validate(d):
     assert [(x["table"], x["result_rows"]) for x in probe["catalogs_checked"]] == [
         ("sources", 0), ("source_references", 0), ("research_sources", 0)
     ]
-    assert "do not link live key 774 or row 11079" in probe["finding"]
+    assert "inspected public source catalogs do not link" in probe["finding"]
     assert "not exhaustive" in probe["repo_search"]["limitation"]
     assert d["live_readback"]["accuracy_analysis_query"]["row_count"] == 0
     assert d["live_readback"]["row_verification"]["rows"][0]["id"] == 11079
