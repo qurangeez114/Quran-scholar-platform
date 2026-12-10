@@ -183,6 +183,19 @@ def validate(d):
     note = "Darussalam UK describes its Arabic single-volume abridgment as retaining sahih/hasan reports and reducing weak material, but its product page calls the English 10-volume set a separate translated and expanded edition. The English page does not give a route-specific R09 omission reason, and source key 774 is not linked to either print edition."
     assert note in d["unresolved"]
 
+    hist = d["additional_source_recheck"]["retained_importer_history_probe"]
+    assert hist["main_commit"] == d["repository_preflight"]["main_commit"]
+    by_path = {x["path"]: x for x in hist["files_reviewed"]}
+    assert len(by_path["seed_ibn_kathir_arabic.py"]["history"]) == 1
+    assert "Arabic-only seeder" in by_path["seed_ibn_kathir_arabic.py"]["content_scope"]
+    assert "does not establish English row 11079" in by_path["seed_ibn_kathir_arabic.py"]["relevance"]
+    assert len(by_path["import_last_five_fidelity_review.py"]["history"]) == 2
+    assert "110–114" in by_path["import_last_five_fidelity_review.py"]["content_scope"]
+    assert "does not account for live English key 774" in hist["finding"]
+    assert hist["mapping_established"] is False
+    assert "not an exhaustive" in hist["limitation"]
+    assert d["next_bounded_step"].startswith("Search retained repository history")
+
     catalog = d["additional_source_recheck"]["database_catalog_lineage_probe"]
     assert catalog["access"] == "SELECT-only"
     assert catalog["schema_check"]["catalogs"] == "public.sources, public.source_references, public.research_sources"
