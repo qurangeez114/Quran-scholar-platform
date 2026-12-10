@@ -210,7 +210,7 @@ def validate(d):
     assert print_witness["live_source_key"] == "774"
     assert print_witness["live_english_row_id"] == 11079
     assert print_witness["source_key_to_scanned_print_edition_link"] == "not established"
-    assert print_witness["status"] == "staged_edition_identified_guideline_scope_limited_review_pending"
+    assert print_witness["status"] == "staged_historical_print_identity_crosschecked_source_key_mapping_pending"
 
     base = d["closure_baseline"]
     assert base["claims"] == 74 and base["active_holds"] == 48
