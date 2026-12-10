@@ -22,7 +22,7 @@ def validate(d):
     assert witness["digital_number"] == 4965
     assert "حدثنا خالد بن يزيد الكاهلي" in witness["literal_chain"]
     locator = d["ibn_kathir_witness"]
-    assert "vol. 8, p. 500" in locator["printed_locator"]
+    assert "vol. 8, printed p. 500" in locator["printed_locator"]
     assert "visually verified" in locator["printed_locator"]
     scan = d["additional_source_recheck"]["scan_inspection"]
     assert scan["pdf_viewer_page_1based"] == 500
