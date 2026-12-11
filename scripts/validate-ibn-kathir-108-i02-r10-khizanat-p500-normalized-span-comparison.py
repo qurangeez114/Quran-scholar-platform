@@ -16,6 +16,9 @@ c = d["comparison"]
 assert c["raw_text_equal"] is False and c["normalized_text_equal"] is True
 assert c["normalized_character_count_each"] == 152
 assert c["live_route_span_md5"] == "86ae777f902193e10e5a422e68c99957"
+assert c["source_normalized_sha256"] == c["live_normalized_sha256"]
+assert c["source_normalized_sha256"] == "e9a35395bbd3d43657c545e635247370525ee1e9c8340a32629f518a5775be67"
+assert c["source_excerpt_retained_in_checkpoint"] is False
 assert "not byte identity" in c["interpretation"]
 assert d["live_readback"]["writes"] == 0
 assert d["live_readback"]["tafsir_entries_rows"][0]["id"] == 48457
