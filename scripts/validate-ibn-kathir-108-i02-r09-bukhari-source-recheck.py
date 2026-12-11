@@ -302,6 +302,16 @@ def validate(d):
     assert "selected currently tracked" in git_history["scope_limit"]
     assert d["next_bounded_step"].startswith("Search Git history for deleted/renamed")
 
+    hist_search = d["additional_source_recheck"]["historical_loader_search"]
+    assert hist_search["main_commit"] == "b10046e7de34b9dc07362a9658e005834d680771"
+    assert hist_search["recursive_tree"]["paths_scanned"] == 9248
+    assert hist_search["recursive_tree"]["truncated"] is False
+    assert hist_search["recursive_tree"]["filtered_ingestion_candidates_outside_108_109"] == 9
+    assert [x["results"] for x in hist_search["commit_searches"]] == [0, 0, 0]
+    assert "remains unlocated" in hist_search["conclusion"]
+    assert hist_search["holds_cleared"] == 0
+    assert "Request the original English tafsir ingestion manifest" in d["next_bounded_step"]
+
     base = d["closure_baseline"]
     assert base["claims"] == 74 and base["active_holds"] == 48
     assert base["resolved_holds"] == 0
