@@ -19,7 +19,7 @@ assert alternate["publisher"] == "Mu'assasat Qurtuba / Maktabat Awlad al-Sheikh"
 assert alternate["edition"] == "1st, 1421/2000"
 assert "Not the Dar Taybah" in alternate["bibliographic_difference"]
 assert "not a substitute witness" in alternate["use"]
-assert "No text from the alternate edition is imported" in data["finding"]["supported"]
+assert any("No text from the alternate edition is imported" in item for item in data["finding"]["supported"])
 assert data["source_anchors"]["live_row"]["id"] == 48457
 assert data["source_anchors"]["live_row"]["source_url"] is None
 assert data["source_anchors"]["live_row"]["md5"] == "56aa011d81a20c7c3a557d76a6305007"
