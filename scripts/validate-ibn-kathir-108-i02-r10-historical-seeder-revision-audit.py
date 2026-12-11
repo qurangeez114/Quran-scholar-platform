@@ -39,4 +39,8 @@ assert len(data["unresolved_holds"]) == 4
 assert any("48 Chapter 108 active holds remain" in x for x in data["unresolved_holds"])
 assert any("8 active / 0 resolved" in x for x in data["unresolved_holds"])
 assert "SELECT-only" in " ".join(data["actions"])
+assert data["repository_path_screen"]["main_sha"] == data["preflight"]["main_sha"]
+assert "No second tracked repository file" in data["repository_path_screen"]["finding"]
+assert "manual, external, untracked, or deleted" in data["repository_path_screen"]["limit"]
+assert not any("import path" in item.get("role", "") and item["path"] != "seed_ibn_kathir_arabic.py" for item in data["repository_path_screen"]["candidate_paths"])
 print("PASS: historical seeder mismatch is evidenced; provenance remains unresolved and all review/publication holds are preserved.")
