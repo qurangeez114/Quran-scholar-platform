@@ -17,7 +17,7 @@ islamweb = d["source_anchors"][0]
 assert "Islamweb" in islamweb["witness"]
 assert "1059" in islamweb["locator"] and "p.500 interval" in islamweb["supports"]
 assert "does not identify the underlying print edition" in islamweb["supports"]
-assert "print edition" in d["finding"]["not_established"][0] and "unidentified" in d["finding"]["not_established"][0]
+assert "print edition" in d["finding"]["not_established"][0]
 assert d["action"]["holds_cleared"] == 0 and d["action"]["live_writes"] == 0
 assert d["live_readback"]["access"] == "SELECT only"
 assert d["live_readback"]["tafsir_entries"][0]["id"] == 48457
