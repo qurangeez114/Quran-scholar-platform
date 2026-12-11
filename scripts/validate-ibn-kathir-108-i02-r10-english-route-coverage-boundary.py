@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Validate the bounded Arabic/English route-coverage observation for Ibn Kathir 108:1."""
+import json
+from pathlib import Path
+
+data = json.loads(Path("data/tafsir/staging/ibn-kathir-108-i02-r10-english-route-coverage-boundary-2026-12-11.json").read_text(encoding="utf-8"))
+assert data["checkpoint_id"] == "ibn-kathir-108-i02-r10-english-route-coverage-boundary-2026-12-11"
+assert data["preflight"]["baseline"] == {
+    "claims": 74, "active_holds": 48, "ibn_kathir_claims": 15,
+    "ibn_kathir_active_holds": 8, "ibn_kathir_resolved": 0
+}
+rows = data["source_anchors"]["live_rows"]
+assert rows["arabic"]["id"] == 48457 and rows["english"]["id"] == 11079
+assert rows["arabic"]["source_url"] is None and rows["english"]["source_url"] == "774"
+assert rows["arabic"]["md5"] == "56aa011d81a20c7c3a557d76a6305007"
+assert rows["english"]["md5"] == "5593d647a3c023779db6fe6b778325e5"
+route = data["source_anchors"]["arabic_route"]
+for name in ("أبو كريب", "وكيع", "سفيان", "إسرائيل", "أبو إسحاق", "أبو عبيدة", "عائشة"):
+    assert name in route["wording_anchor"]
+eng = data["source_anchors"]["english_search"]
+assert eng["found_in_row"] is False
+assert eng["ibn_jarir_occurrences"] == 1
+assert "preceding hadith" in eng["occurrence_context"]
+assert data["finding"]["classification"].endswith("not adjudicated as mistranslation")
+assert "not a translation error verdict" in data["finding"]["limit"]
+assert data["statuses"] == {
+    "staged": True, "independent_reviewed": False, "human_approved": False,
+    "published": False, "ui_validated": False, "live_write_performed": False,
+    "holds_cleared": 0, "deployed": False
+}
+assert len(data["unresolved_holds"]) == 4
+print("PASS: route coverage gap is bounded; no translation verdict or hold clearance is asserted.")
