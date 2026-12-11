@@ -39,5 +39,5 @@ assert data["status"] == {
     "deployed": False,
 }
 assert len(data["unresolved_holds"]) == 4
-assert "SELECT only" in " ".join(data["actions"])
+assert "SELECT-only" in " ".join(data["actions"])
 print("PASS: edition metadata recorded; no page-level match or provenance is claimed; all holds remain.")
