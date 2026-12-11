@@ -21,7 +21,7 @@ assert data["source_anchors"]["historical_comparison"]["first_difference_utf16_i
 assert data["source_anchors"]["historical_comparison"]["upstream_only_marker_at_difference"] == "[[المسند (٣/١٠٢)]]"
 assert data["source_anchors"]["historical_comparison"]["live_has_that_marker_at_difference"] is False
 assert data["source_anchors"]["historical_comparison"]["upstream_revision_content_length_after_outer_trim"] > data["source_anchors"]["live_row_readback"]["content_length"]
-assert "only outer whitespace" in data["source_anchors"]["tracked_seeder"]["fetch_transform"]
+assert ".strip()" in data["source_anchors"]["tracked_seeder"]["fetch_transform"]
 assert "without internal normalization" in data["source_anchors"]["tracked_seeder"]["fetch_transform"]
 assert "assigns content=text" in data["source_anchors"]["tracked_seeder"]["fetch_transform"]
 assert data["finding"]["classification"] == "historical direct-source candidate disconfirmed; actual ingestion lineage unresolved"
