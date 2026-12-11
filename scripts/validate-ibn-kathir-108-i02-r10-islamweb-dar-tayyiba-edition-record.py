@@ -10,7 +10,7 @@ assert d["preflight"]["ibn_kathir_active_holds"]==8 and d["preflight"]["ibn_kath
 assert d["preflight"]["pr470"]["merged_externally"] is True
 assert d["preflight"]["pr470"]["live_qurtubi_correction_applied"] is False
 meta=d["source_anchors"][0]
-assert "Dār Ṭayyiba" in meta["locator"] and "does not identify a numbered printing" in meta["supports"]
+assert "Dar Tayyiba" in meta["locator"] and "does not identify a numbered printing" in meta["supports"]
 assert "1422 AH / 2002 CE" in meta["locator"] and "eight parts" in meta["locator"]
 assert "source_url null" in d["source_anchors"][2]["locator"]
 assert "do not assign it to the live row" in d["finding"]["scope_guard"]
