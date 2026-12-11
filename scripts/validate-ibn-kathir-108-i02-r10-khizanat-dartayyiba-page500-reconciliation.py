@@ -9,7 +9,7 @@ assert d["preflight"]["baseline_source_claims"] == 74 and d["preflight"]["active
 assert d["preflight"]["ibn_kathir_active_holds"] == 8 and d["preflight"]["ibn_kathir_resolved_holds"] == 0
 assert d["preflight"]["main_sha"] == "09fe27a535fa38fa407bfaf46a72fdaaa9ade39e"
 assert "2nd ed. 1420/1999" in d["source_anchors"][0]["locator"]
-assert "page 500" in d["source_anchors"][1]["locator"] and "OpenITI" in d["source_anchors"][1]["supports"]
+assert "Page 500" in d["source_anchors"][1]["locator"] and "OpenITI" in d["source_anchors"][1]["locator"]
 assert "Islamweb book 49 says 1422/2002" in d["finding"]["not_established"][2]
 assert d["live_readback"]["route_markers"] == {
     "ibn_jarir_route_marker_present": True,
