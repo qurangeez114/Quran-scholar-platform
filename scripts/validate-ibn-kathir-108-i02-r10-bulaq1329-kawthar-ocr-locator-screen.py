@@ -15,7 +15,7 @@ assert d["preflight"]["ibn_kathir_active_holds"] == 8 and d["preflight"]["ibn_ka
 finding = d["finding"]
 assert "folio marker (178)" in finding["confirmed"]
 assert "candidate only" in finding["reconciliation"]
-assert "R10 chain wording or typography" in finding["not_confirmed"][0]
+assert "R10 chain wording or typography" in finding["not_confirmed"][1]
 assert d["live_readback"]["accuracy_analysis_rows_sura108"] == 0
 assert d["live_readback"]["writes"] == 0
 assert d["live_readback"]["entries"][0]["id"] == 48457
