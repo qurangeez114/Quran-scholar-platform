@@ -13,7 +13,7 @@ rows = data["source_anchors"]["live_rows"]
 assert rows["arabic"]["id"] == 48457 and rows["english"]["id"] == 11079
 assert rows["arabic"]["source_url"] is None and rows["english"]["source_url"] == "774"
 assert rows["arabic"]["md5"] == "56aa011d81a20c7c3a557d76a6305007"
-assert rows["english"]["md5"] == "5593d647a3c023779db6fe6b778325e5"
+assert rows["english"]["md5"] == "5593d647a3c023779db6fe6b778325e5"\nassert rows["english"]["source_name"] == "Tafsir Ibn Kathir (abridged)"\nassert "explicitly labelled abridged" in data["finding"]["classification"]\nassert "not a translation error verdict" in data["finding"]["limit"]
 route = data["source_anchors"]["arabic_route"]
 for name in ("أبو كريب", "وكيع", "سفيان", "إسرائيل", "أبي إسحاق", "أبي عبيدة", "عائشة"):
     assert name in route["wording_anchor"]
@@ -29,4 +29,4 @@ assert data["statuses"] == {
     "holds_cleared": 0, "deployed": False
 }
 assert len(data["unresolved_holds"]) == 4
-print("PASS: route coverage gap is bounded; no translation verdict or hold clearance is asserted.")
+print("PASS: abridged-witness route coverage boundary is explicit; no translation verdict or hold clearance is asserted.")
