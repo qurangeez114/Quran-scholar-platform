@@ -15,7 +15,7 @@ assert rows["arabic"]["source_url"] is None and rows["english"]["source_url"] ==
 assert rows["arabic"]["md5"] == "56aa011d81a20c7c3a557d76a6305007"
 assert rows["english"]["md5"] == "5593d647a3c023779db6fe6b778325e5"
 route = data["source_anchors"]["arabic_route"]
-for name in ("أبو كريب", "وكيع", "سفيان", "إسرائيل", "أبو إسحاق", "أبو عبيدة", "عائشة"):
+for name in ("أبو كريب", "وكيع", "سفيان", "إسرائيل", "أبي إسحاق", "أبي عبيدة", "عائشة"):
     assert name in route["wording_anchor"]
 eng = data["source_anchors"]["english_search"]
 assert eng["found_in_row"] is False
