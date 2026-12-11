@@ -12,7 +12,7 @@ assert d["preflight"]["pr470"]["merged_externally"] is True and d["preflight"]["
 assert "1420/1999" in d["source_anchors"][1]["locator"] and "copy no.2" in d["source_anchors"][1]["locator"]
 assert "1422 AH / 2002 CE" in d["source_anchors"][0]["locator"] and "edition number shown as ---" in d["source_anchors"][0]["locator"]
 assert "exact identity is not established" in d["source_anchors"][1]["supports"]
-assert "inaccessible-resource error" in d["source_anchors"][2]["supports"]
+assert "inaccessible-resource error" in d["source_anchors"][2]["locator"]
 assert "not established" in d["finding"]["not_established"][0].lower()
 assert d["live_readback"]["access"]=="SELECT only" and d["live_readback"]["writes"]==0
 assert d["live_readback"]["rows"][0]["id"]==48457 and d["live_readback"]["rows"][0]["source_url"] is None
