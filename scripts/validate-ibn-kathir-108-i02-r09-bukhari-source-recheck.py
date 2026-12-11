@@ -302,7 +302,13 @@ def validate(d):
     assert "selected currently tracked" in git_history["scope_limit"]
     assert "Request the original English tafsir ingestion manifest" in d["next_bounded_step"]
 
-    hist_search = d["additional_source_recheck"]["historical_loader_search"]
+    paired = d["additional_source_recheck"]["paired_english_rows_recheck"]
+    assert paired["access"] == "SELECT-only" and paired["live_write"] is False
+    assert [x["id"] for x in paired["rows"]] == [11079, 11080, 11081]
+    assert {x["content_md5"] for x in paired["rows"]} == {"5593d647a3c023779db6fe6b778325e5"}
+    assert {x["content_length"] for x in paired["rows"]} == {8683}
+    assert "does not identify the English print edition" in paired["finding"]
+        hist_search = d["additional_source_recheck"]["historical_loader_search"]
     assert hist_search["main_commit"] == "b10046e7de34b9dc07362a9658e005834d680771"
     assert hist_search["recursive_tree"]["paths_scanned"] == 9248
     assert hist_search["recursive_tree"]["truncated"] is False
