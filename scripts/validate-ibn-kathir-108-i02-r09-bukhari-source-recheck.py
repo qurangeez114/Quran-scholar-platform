@@ -207,7 +207,7 @@ def validate(d):
     assert "no row keyed 774" in catalog["finding"]
     assert "does not cover deleted data" in catalog["limitation"]
     assert "not a navigable URL" in catalog["source_key_semantics"]
-    assert d["next_bounded_step"].startswith("Search Git history for deleted/renamed")
+    assert "Request the original English tafsir ingestion manifest" in d["next_bounded_step"]
 
     usage = d["additional_source_recheck"]["live_source_key_usage_recheck"]
     assert usage["access"] == "SELECT-only"
@@ -226,7 +226,7 @@ def validate(d):
     assert [q["results_returned"] for q in repo_search["queries"]] == [20, 6, 20]
     assert repo_search["no_mapping_inferred"] is True
     assert "not an exhaustive audit" in repo_search["limitation"]
-    assert d["next_bounded_step"].startswith("Search Git history for deleted/renamed")
+    assert "Request the original English tafsir ingestion manifest" in d["next_bounded_step"]
 
     print_witness = d["additional_source_recheck"]["english_print_witness_recheck"]
     printed = print_witness["printed_witness"]
@@ -276,7 +276,7 @@ def validate(d):
     assert generic["mapping_established"] is False
     assert generic["omission_rationale_established"] is False
     assert generic["holds_cleared"] == 0
-    assert d["next_bounded_step"].startswith("Search Git history for deleted/renamed")
+    assert "Request the original English tafsir ingestion manifest" in d["next_bounded_step"]
 
     git_history = d["additional_source_recheck"]["git_history_probe"]
     relevant = git_history["relevant_manifest_commits"]
@@ -300,7 +300,7 @@ def validate(d):
     assert "not source-text ingestion" in git_paths["batch_tafsir_accuracy.py"]["scope"]
     assert git_paths[".github/workflows/tafsir-fidelity-batch.yml"]["earliest_relevant_commit"] == "5171391e23c671f51572f968987bfabf1b8e015a"
     assert "selected currently tracked" in git_history["scope_limit"]
-    assert d["next_bounded_step"].startswith("Search Git history for deleted/renamed")
+    assert "Request the original English tafsir ingestion manifest" in d["next_bounded_step"]
 
     hist_search = d["additional_source_recheck"]["historical_loader_search"]
     assert hist_search["main_commit"] == "b10046e7de34b9dc07362a9658e005834d680771"
