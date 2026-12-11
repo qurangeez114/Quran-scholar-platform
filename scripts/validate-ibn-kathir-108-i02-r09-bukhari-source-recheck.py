@@ -302,7 +302,13 @@ def validate(d):
     assert "selected currently tracked" in git_history["scope_limit"]
     assert "Request the original English tafsir ingestion manifest" in d["next_bounded_step"]
 
-    paired = d["additional_source_recheck"]["paired_english_rows_recheck"]
+    public_ids = d["additional_source_recheck"]["public_tafsir_resource_id_crosscheck"]
+    assert public_ids["live_source_key"] == "774"
+    assert [x["resource_id"] for x in public_ids["public_resource_witnesses"]] == [169, 35]
+    assert all(x["resource_id"] != int(public_ids["live_source_key"]) for x in public_ids["public_resource_witnesses"])
+    assert public_ids["proposition_count_effect"] == 0 and public_ids["holds_cleared"] == 0
+    assert "do not establish the platform's local key registry" in public_ids["limit"]
+        paired = d["additional_source_recheck"]["paired_english_rows_recheck"]
     assert paired["access"] == "SELECT-only" and paired["live_write"] is False
     assert [x["id"] for x in paired["rows"]] == [11079, 11080, 11081]
     assert {x["content_md5"] for x in paired["rows"]} == {"5593d647a3c023779db6fe6b778325e5"}
