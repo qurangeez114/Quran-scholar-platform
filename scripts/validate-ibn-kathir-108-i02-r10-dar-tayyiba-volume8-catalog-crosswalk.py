@@ -11,7 +11,7 @@ assert d["preflight"]["main_sha"]=="09fe27a535fa38fa407bfaf46a72fdaaa9ade39e"
 assert d["preflight"]["pr470"]["merged_externally"] is True and d["preflight"]["pr470"]["live_qurtubi_english_correction_applied"] is False
 assert "1420/1999" in d["source_anchors"][1]["locator"] and "copy no.2" in d["source_anchors"][1]["locator"]
 assert "1422 AH / 2002 CE" in d["source_anchors"][0]["locator"] and "edition number shown as ---" in d["source_anchors"][0]["locator"]
-assert "cannot be treated as the same printing" in d["source_anchors"][1]["supports"]
+assert "not be treated as the same printing" in d["source_anchors"][1]["supports"]
 assert "could not be opened" in d["source_anchors"][2]["supports"]
 assert "not established" in d["finding"]["not_established"][0].lower()
 assert d["live_readback"]["access"]=="SELECT only" and d["live_readback"]["writes"]==0
