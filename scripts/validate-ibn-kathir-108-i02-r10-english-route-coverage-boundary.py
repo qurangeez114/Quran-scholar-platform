@@ -49,7 +49,7 @@ assert qul["arabic_resource"]["version"] == "1742144730"
 assert qul["english_resource"]["version"] == "1763643754"
 assert "does not name edition" in qul["arabic_resource"]["access"]
 assert "redirected to QUL sign-in" in qul["download_attempt"]["result"]
-assert "no row comparison" in qul["implication"]
+assert "no row-to-resource identity comparison was made" in qul["implication"]
 assert len(data["unresolved_holds"]) == 8
 edition = data["source_anchors"]["edition_scan_candidate"]
 assert edition["catalog_witness"]["status"].startswith("edition candidate cataloged")
