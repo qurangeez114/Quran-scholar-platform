@@ -44,7 +44,7 @@ assert data["statuses"] == {
     "published": False, "ui_validated": False, "live_write_performed": False,
     "holds_cleared": 0, "deployed": False
 }
-assert len(data["unresolved_holds"]) == 6
+assert len(data["unresolved_holds"]) == 7
 edition = data["source_anchors"]["edition_scan_candidate"]
 assert edition["catalog_witness"]["status"].startswith("edition candidate cataloged")
 assert "1420/1999" in edition["catalog_witness"]["displayed_metadata"]
@@ -53,6 +53,10 @@ scan = edition["volume_8_scan"]
 assert scan["url"] == "https://archive.org/download/FP43005/tqa8.pdf"
 assert "not accessible/internal error" in scan["attempted"]
 assert "no page-level" in scan["result"]
+item_page = scan["item_page_attempt"]
+assert item_page["url"] == "https://archive.org/details/FP43005"
+assert "not accessible/internal error" in item_page["result"]
+assert "no scan contents inspected" in item_page["interpretation"]
 assert any("could not be inspected" in h for h in data["unresolved_holds"])
 assert len(data["unresolved_holds"]) == 6
 print("PASS: abridged-witness route coverage boundary is explicit; no translation verdict, edition identification, or hold clearance is asserted.")
