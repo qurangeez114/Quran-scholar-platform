@@ -50,6 +50,14 @@ assert qul["english_resource"]["version"] == "1763643754"
 assert "does not name edition" in qul["arabic_resource"]["access"]
 assert "redirected to QUL sign-in" in qul["download_attempt"]["result"]
 assert "no row-to-resource identity comparison was made" in qul["implication"]
+live_route = data["source_anchors"]["normalization_aware_live_route_recheck"]
+assert live_route["row_id"] == 48457
+assert "translate Arabic vowel marks" in live_route["normalization"]
+assert "وقال ابن جرير: حدثنا أبو كريب" in live_route["observed_span"]
+assert "إسرائيل" in live_route["observed_span"] and "أبي عبيدة" in live_route["observed_span"]
+assert "distinct Ibn Humayd/Yaqub al-Qummi report" in live_route["following_boundary"]
+assert "no authentication judgment" in live_route["significance"]
+assert "no print scan inspected" in live_route["limit"]
 api = data["source_anchors"]["qul_api_status"]
 assert api["url"] == "https://qul.tarteel.ai/docs/api"
 assert "coming soon/not available" in api["observed"]
