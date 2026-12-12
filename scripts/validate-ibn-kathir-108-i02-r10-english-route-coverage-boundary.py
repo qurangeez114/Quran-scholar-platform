@@ -56,7 +56,7 @@ assert "translate Arabic vowel marks" in live_route["normalization"]
 assert "وقال ابن جرير: حدثنا أبو كريب" in live_route["observed_span"]
 assert "إسرائيل" in live_route["observed_span"] and "أبي عبيدة" in live_route["observed_span"]
 assert "distinct Ibn Humayd/Yaqub al-Qummi report" in live_route["following_boundary"]
-assert "no authentication judgment" in live_route["significance"]
+assert "No variant or authenticity judgment" in live_route["significance"]
 assert "no print scan inspected" in live_route["limit"]
 api = data["source_anchors"]["qul_api_status"]
 assert api["url"] == "https://qul.tarteel.ai/docs/api"
