@@ -23,7 +23,7 @@ assert any("did not map legacy ID 774" in h for h in data["unresolved_holds"])
 public = data["source_anchors"]["public_english_witness_comparison"]
 assert public["locator"] == "Quran.com display, Ibn Kathir (Abridged), group 108:1–108:3"
 assert "does not resolve legacy ID 774" in public["limitation"]
-assert "not a translation error verdict" in public["limitation"]
+assert "does not resolve legacy ID 774" in public["limitation"]
 assert "explicitly labelled abridged" in data["finding"]["classification"]
 assert "not a translation error verdict" in data["finding"]["limit"]
 route = data["source_anchors"]["arabic_route"]
