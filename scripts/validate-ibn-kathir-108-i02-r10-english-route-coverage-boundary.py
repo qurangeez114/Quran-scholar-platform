@@ -44,7 +44,13 @@ assert data["statuses"] == {
     "published": False, "ui_validated": False, "live_write_performed": False,
     "holds_cleared": 0, "deployed": False
 }
-assert len(data["unresolved_holds"]) == 7
+qul = data["source_anchors"]["qul_resource_access"]
+assert qul["arabic_resource"]["version"] == "1742144730"
+assert qul["english_resource"]["version"] == "1763643754"
+assert "does not name edition" in qul["arabic_resource"]["access"]
+assert "redirected to QUL sign-in" in qul["download_attempt"]["result"]
+assert "no row comparison" in qul["implication"]
+assert len(data["unresolved_holds"]) == 8
 edition = data["source_anchors"]["edition_scan_candidate"]
 assert edition["catalog_witness"]["status"].startswith("edition candidate cataloged")
 assert "1420/1999" in edition["catalog_witness"]["displayed_metadata"]
