@@ -58,5 +58,5 @@ assert item_page["url"] == "https://archive.org/details/FP43005"
 assert "not accessible/internal error" in item_page["result"]
 assert "no scan contents inspected" in item_page["interpretation"]
 assert any("could not be inspected" in h for h in data["unresolved_holds"])
-assert len(data["unresolved_holds"]) == 6
+assert len(data["unresolved_holds"]) == 7
 print("PASS: abridged-witness route coverage boundary is explicit; no translation verdict, edition identification, or hold clearance is asserted.")
