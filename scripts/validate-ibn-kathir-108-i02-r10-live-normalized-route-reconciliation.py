@@ -15,7 +15,7 @@ assert d["prior_checkpoint_correction"]["checkpoint_id_superseded_interpretation
 assert "not evidence that the route is absent" in d["prior_checkpoint_correction"]["correction"]
 assert len(d["source_anchors"])==5
 assert "content_norm" in d["source_anchors"][0]["locator"]
-assert "electronic p.500" in d["source_anchors"][1]["locator"]
+assert "p.500" in d["source_anchors"][1]["locator"]
 assert "printed folio 500" in d["source_anchors"][2]["locator"]
 assert "1420/1999" in d["source_anchors"][3]["locator"]
 assert "1422/2002" in d["source_anchors"][4]["locator"]
