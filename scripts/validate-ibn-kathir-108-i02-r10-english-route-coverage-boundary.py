@@ -19,7 +19,7 @@ lookup = data["source_anchors"]["legacy_source_id_lookup"]
 assert lookup["access"] == "SELECT only"
 assert "No matching rows" in lookup["result"]
 assert "does not resolve numeric source_url 774" in lookup["interpretation"]
-assert any("did not map legacy ID 774" in h for h in data["unresolved_holds"])
+assert any("did not map legacy ID 774" in h for h in data["unresolved_holds"])\npublic = data["source_anchors"]["public_english_witness_comparison"]\nassert public["locator"] == "Quran.com display, Ibn Kathir (Abridged), group 108:1–108:3"\nassert "does not resolve legacy ID 774" in public["limitation"]\nassert "not a translation error verdict" in public["limitation"]
 assert "explicitly labelled abridged" in data["finding"]["classification"]
 assert "not a translation error verdict" in data["finding"]["limit"]
 route = data["source_anchors"]["arabic_route"]
