@@ -50,7 +50,11 @@ assert qul["english_resource"]["version"] == "1763643754"
 assert "does not name edition" in qul["arabic_resource"]["access"]
 assert "redirected to QUL sign-in" in qul["download_attempt"]["result"]
 assert "no row-to-resource identity comparison was made" in qul["implication"]
-assert len(data["unresolved_holds"]) == 8
+api = data["source_anchors"]["qul_api_status"]
+assert api["url"] == "https://qul.tarteel.ai/docs/api"
+assert "coming soon/not available" in api["observed"]
+assert "no API-based row/source mapping" in api["implication"]
+assert len(data["unresolved_holds"]) == 9
 edition = data["source_anchors"]["edition_scan_candidate"]
 assert edition["catalog_witness"]["status"].startswith("edition candidate cataloged")
 assert "1420/1999" in edition["catalog_witness"]["displayed_metadata"]
