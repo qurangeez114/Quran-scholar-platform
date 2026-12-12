@@ -10,7 +10,7 @@ assert d["target"]["claim_id"] == "108-I02"
 assert d["target"]["route_id"] == "108-I02-R10"
 assert d["preflight_baseline"]["blocker_matrix"] == {"as_of": "2026-11-11", "claims": 74, "active_holds": 48}
 ready = d["preflight_baseline"]["six_scholar_closure_readiness"]
-assert ready["ibn_kathir_active_holds"] == 8 and ready["ibn_kathir_resolved_holds"] == 0
+assert ready["active_holds"] == 8 and ready["resolved_holds"] == 0
 assert d["preflight_baseline"]["pr470"]["state"] == "merged"
 assert d["preflight_baseline"]["pr470"]["qurtubi_correction_applied_to_live"] is False
 actions = d["actions"]
