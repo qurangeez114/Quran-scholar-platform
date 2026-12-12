@@ -44,7 +44,7 @@ assert data["statuses"] == {
     "published": False, "ui_validated": False, "live_write_performed": False,
     "holds_cleared": 0, "deployed": False
 }
-assert len(data["unresolved_holds"]) == 5
+assert len(data["unresolved_holds"]) == 6
 edition = data["source_anchors"]["edition_scan_candidate"]
 assert edition["catalog_witness"]["status"].startswith("edition candidate cataloged")
 assert "1420/1999" in edition["catalog_witness"]["displayed_metadata"]
