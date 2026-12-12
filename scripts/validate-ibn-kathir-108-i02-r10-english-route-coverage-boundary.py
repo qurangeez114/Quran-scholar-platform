@@ -36,5 +36,5 @@ assert data["statuses"] == {
     "published": False, "ui_validated": False, "live_write_performed": False,
     "holds_cleared": 0, "deployed": False
 }
-assert len(data["unresolved_holds"]) == 4
+assert len(data["unresolved_holds"]) == 5
 print("PASS: abridged-witness route coverage boundary is explicit; no translation verdict or hold clearance is asserted.")
