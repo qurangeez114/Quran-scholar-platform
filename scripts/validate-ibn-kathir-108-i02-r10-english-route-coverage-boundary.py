@@ -15,6 +15,11 @@ assert rows["arabic"]["source_url"] is None and rows["english"]["source_url"] ==
 assert rows["arabic"]["md5"] == "56aa011d81a20c7c3a557d76a6305007"
 assert rows["english"]["md5"] == "5593d647a3c023779db6fe6b778325e5"
 assert rows["english"]["source_name"] == "Tafsir Ibn Kathir (abridged)"
+lookup = data["source_anchors"]["legacy_source_id_lookup"]
+assert lookup["access"] == "SELECT only"
+assert "No matching rows" in lookup["result"]
+assert "does not resolve numeric source_url 774" in lookup["interpretation"]
+assert any("did not map legacy ID 774" in h for h in data["unresolved_holds"])
 assert "explicitly labelled abridged" in data["finding"]["classification"]
 assert "not a translation error verdict" in data["finding"]["limit"]
 route = data["source_anchors"]["arabic_route"]
