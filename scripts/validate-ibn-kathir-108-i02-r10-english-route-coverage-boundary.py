@@ -53,7 +53,7 @@ assert "no row-to-resource identity comparison was made" in qul["implication"]
 api = data["source_anchors"]["qul_api_status"]
 assert api["url"] == "https://qul.tarteel.ai/docs/api"
 assert "coming soon/not available" in api["observed"]
-assert "no API-based row/source mapping" in api["implication"]
+assert "No public API route can be used" in api["implication"]
 assert len(data["unresolved_holds"]) == 9
 edition = data["source_anchors"]["edition_scan_candidate"]
 assert edition["catalog_witness"]["status"].startswith("edition candidate cataloged")
