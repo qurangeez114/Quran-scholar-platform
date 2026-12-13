@@ -66,7 +66,7 @@ assert history["result"].startswith("No inspected indexed commit")
 assert len(history["inspected_commits"]) == 4
 assert history["decision"].startswith("Keep the live English edition/key lineage")
 assert history["limits"].startswith("Commit-search indexing")
-assert d["last_action"]["kind"] == "tracked_seed_search_and_fresh_live_readback"
+assert d["last_action"]["kind"] == "external_arabic_digital_witness_recheck"
 assert d["last_action"]["production_rows_changed"] is False
 assert d["last_action"]["hold_cleared"] is False
 history_anchor = next(x for x in d["source_anchors"] if x["source"] == "GitHub commit-history search and inspected diffs")
@@ -82,4 +82,15 @@ assert all(row["source_url"] == "774" and row["content_length"] == 8683 for row 
 assert live["surah108_accuracy_rows"] == 0
 assert d["last_action"]["kind"] == "tracked_seed_search_and_fresh_live_readback"
 assert d["last_action"]["production_rows_changed"] is False
+external = d["research_questions"]["external_arabic_digital_witness"]
+assert external["url"] == "https://quranpedia.net/tafsir/al-kawthar/1/ibn-kathir"
+assert external["locator"] == "page lines 26-32"
+assert "does not identify" in external["relation_to_live_arabic"]
+assert "remains unresolved" in external["relation_to_english"]
+assert external["effect"].startswith("Source-location corroboration only")
+external_anchor = next(x for x in d["source_anchors"] if x["source"] == "Quranpedia Ibn Kathir al-Kawthar Arabic digital witness")
+assert "does not identify English source key 774" in external_anchor["limit"]
+assert d["last_action"]["production_sql_executed"] is False
+assert d["last_action"]["production_rows_changed"] is False
+assert d["last_action"]["hold_cleared"] is False
 print("PASS: R09 source-key lineage unresolved; p606 passage omission bounded; baseline holds/no-live-write gates intact.")
