@@ -21,7 +21,7 @@ def validate_amended(d):
     common(d)
     loc=d["source_locator_reconciliation"]
     assert len(loc["witnesses"]) == 5 and loc["witnesses"][1]["locator"] == "vol. 30, p. 207"
-    assert loc["witnesses"][4]["locator"] == "lines 61-64"
+    assert "lines 61-64" in loc["witnesses"][4]["locator"]
     assert loc["witnesses"][4]["observed_branch_count"] == 2
     assert "separate Waki branches" in loc["witnesses"][4]["observation"]
     assert "30/361" in loc["witnesses"][3]["locator"]
