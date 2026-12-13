@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Guard the bounded Ibn Kathir R09 source-key provenance checkpoint."""
+import json
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(
+    "data/tafsir/staging/ibn-kathir-108-i02-r09-source-key-lineage-scope-2026-12-13.json"
+)
+d = json.loads(path.read_text(encoding="utf-8"))
+assert d["schema_version"] == "quranhikma-tafsir-source-fidelity-checkpoint-v1"
+assert d["target"]["claim_id"] == "108-I02"
+assert d["target"]["route_id"] == "I02-R09"
+assert d["target"]["subclaim_id"] == "english-source-key-774-edition-lineage"
+assert d["preflight"]["latest_main_sha"] == "09fe27a535fa38fa407bfaf46a72fdaaa9ade39e"
+baseline = d["preflight"]["closure_baseline"]
+assert (baseline["source_level_claims"], baseline["active_holds"], baseline["resolved_holds"]) == (74, 48, 0)
+assert baseline["ibn_kathir_active_holds"] == 8
+assert baseline["ibn_kathir_resolved_holds"] == 0
+rows = {tuple(x["entry_ids"]): x for x in d["source_anchors"] if x["source"].startswith("Supabase tafsir_entries")}
+en = rows[(11079, 11080, 11081)]
+ar = rows[(48457, 48458, 48459)]
+assert en["source_url"] == "774" and en["content_md5"] == "5593d647a3c023779db6fe6b778325e5"
+assert ar["source_url"] is None and ar["content_md5"] == "56aa011d81a20c7c3a557d76a6305007"
+assert d["research_questions"]["answer"] == "unresolved"
+assert d["action"]["production_sql_executed"] is False
+assert d["action"]["production_rows_changed"] is False
+assert d["action"]["hold_cleared"] is False
+assert d["status"]["staged"] is True
+assert d["status"]["independently_reviewed"] is False
+assert d["status"]["human_approved"] is False
+assert d["status"]["published"] is False
+assert d["status"]["ui_validated"] is False
+assert d["interpretation"]["authentication"] == "not assessed"
+assert "external or archived ingestion log" in d["research_questions"]["bounded_negative_result"]
+print("PASS: R09 key-lineage boundary preserved; baseline holds and no-live-write gates intact.")
