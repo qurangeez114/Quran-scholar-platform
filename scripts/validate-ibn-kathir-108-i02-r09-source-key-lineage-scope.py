@@ -80,7 +80,7 @@ live = d["research_questions"]["live_readback_2026_12_13"]
 assert len(live["english_rows"]) == 3
 assert all(row["source_url"] == "774" and row["content_length"] == 8683 for row in live["english_rows"])
 assert live["surah108_accuracy_rows"] == 0
-assert d["last_action"]["kind"] == "tracked_seed_search_and_fresh_live_readback"
+assert d["last_action"]["kind"] == "external_arabic_digital_witness_recheck"
 assert d["last_action"]["production_rows_changed"] is False
 external = d["research_questions"]["external_arabic_digital_witness"]
 assert external["url"] == "https://quranpedia.net/tafsir/al-kawthar/1/ibn-kathir"
