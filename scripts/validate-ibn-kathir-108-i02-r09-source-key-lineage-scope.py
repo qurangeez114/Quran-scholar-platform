@@ -66,7 +66,7 @@ assert history["result"].startswith("No inspected indexed commit")
 assert len(history["inspected_commits"]) == 4
 assert history["decision"].startswith("Keep the live English edition/key lineage")
 assert history["limits"].startswith("Commit-search indexing")
-assert d["last_action"]["kind"] == "bounded_git_history_and_identifier_namespace_probe"
+assert d["last_action"]["kind"] == "tracked_seed_search_and_fresh_live_readback"
 assert d["last_action"]["production_rows_changed"] is False
 assert d["last_action"]["hold_cleared"] is False
 history_anchor = next(x for x in d["source_anchors"] if x["source"] == "GitHub commit-history search and inspected diffs")
