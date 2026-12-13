@@ -23,6 +23,11 @@ ar = rows[(48457, 48458, 48459)]
 assert en["source_url"] == "774" and en["content_md5"] == "5593d647a3c023779db6fe6b778325e5"
 assert ar["source_url"] is None and ar["content_md5"] == "56aa011d81a20c7c3a557d76a6305007"
 assert d["research_questions"]["answer"] == "unresolved"
+archive_check = d["research_questions"]["additional_archive_route_check"]
+assert "zero artifacts" in archive_check["finding"]
+workflow_anchor = next(x for x in d["source_anchors"] if x["source"].startswith("GitHub Actions audit"))
+assert len(workflow_anchor["observations"]) == 2
+assert all(x["artifact_count"] == 0 for x in workflow_anchor["observations"])
 assert d["action"]["production_sql_executed"] is False
 assert d["action"]["production_rows_changed"] is False
 assert d["action"]["hold_cleared"] is False
