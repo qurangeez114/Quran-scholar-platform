@@ -61,4 +61,15 @@ assert any(x["source"].startswith("Digital Ibn Kathir Surah-108 chapter extract"
 assert d["last_action"]["production_sql_executed"] is False
 assert d["last_action"]["production_rows_changed"] is False
 assert d["last_action"]["hold_cleared"] is False
+history = d["research_questions"]["git_history_extension"]
+assert history["result"].startswith("No inspected indexed commit")
+assert len(history["inspected_commits"]) == 4
+assert history["decision"].startswith("Keep the live English edition/key lineage")
+assert history["limits"].startswith("Commit-search indexing")
+assert d["last_action"]["kind"] == "bounded_git_history_and_identifier_namespace_probe"
+assert d["last_action"]["production_rows_changed"] is False
+assert d["last_action"]["hold_cleared"] is False
+history_anchor = next(x for x in d["source_anchors"] if x["source"] == "GitHub commit-history search and inspected diffs")
+assert "not an exhaustive history" in history_anchor["scope_limit"]
+assert "hadith_corpus" in history_anchor["finding"]
 print("PASS: R09 source-key lineage unresolved; p606 passage omission bounded; baseline holds/no-live-write gates intact.")
