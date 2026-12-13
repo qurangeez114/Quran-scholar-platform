@@ -23,6 +23,10 @@ ar = rows[(48457, 48458, 48459)]
 assert en["source_url"] == "774" and en["content_md5"] == "5593d647a3c023779db6fe6b778325e5"
 assert ar["source_url"] is None and ar["content_md5"] == "56aa011d81a20c7c3a557d76a6305007"
 assert d["research_questions"]["answer"] == "unresolved"
+public = d["research_questions"]["public_witness_comparison"]
+assert public["source_key_mapping"] == "unresolved"
+assert public["independence"].startswith("Quran.com and IslamBasics may share")
+assert len([x for x in d["source_anchors"] if x["source"].startswith("Quran.com") or x["source"].startswith("IslamBasics")]) == 2
 catalog = d["research_questions"]["supabase_catalog_recheck"]
 assert catalog["select_only"] is True
 assert catalog["tables_examined"] == ["public.sources", "public.source_references", "public.research_sources"]
