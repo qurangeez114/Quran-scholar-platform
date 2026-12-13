@@ -23,6 +23,11 @@ ar = rows[(48457, 48458, 48459)]
 assert en["source_url"] == "774" and en["content_md5"] == "5593d647a3c023779db6fe6b778325e5"
 assert ar["source_url"] is None and ar["content_md5"] == "56aa011d81a20c7c3a557d76a6305007"
 assert d["research_questions"]["answer"] == "unresolved"
+catalog = d["research_questions"]["supabase_catalog_recheck"]
+assert catalog["select_only"] is True
+assert catalog["tables_examined"] == ["public.sources", "public.source_references", "public.research_sources"]
+assert "generic Ibn Kathir work record" in catalog["result"]
+assert "does not identify" in catalog["conclusion"]
 archive_check = d["research_questions"]["additional_archive_route_check"]
 assert "zero artifacts" in archive_check["finding"]
 workflow_anchor = next(x for x in d["source_anchors"] if x["source"].startswith("GitHub Actions audit"))
