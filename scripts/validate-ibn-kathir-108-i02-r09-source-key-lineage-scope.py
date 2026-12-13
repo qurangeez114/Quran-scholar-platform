@@ -85,7 +85,7 @@ assert d["last_action"]["production_rows_changed"] is False
 external = d["research_questions"]["external_arabic_digital_witness"]
 assert external["url"] == "https://quranpedia.net/tafsir/al-kawthar/1/ibn-kathir"
 assert external["locator"] == "page lines 26-32"
-assert "does not identify" in external["relation_to_live_arabic"]
+assert external["relation_to_live_arabic"].startswith("Confirms that the route")
 assert "remains unresolved" in external["relation_to_english"]
 assert external["effect"].startswith("Source-location corroboration only")
 external_anchor = next(x for x in d["source_anchors"] if x["source"] == "Quranpedia Ibn Kathir al-Kawthar Arabic digital witness")
