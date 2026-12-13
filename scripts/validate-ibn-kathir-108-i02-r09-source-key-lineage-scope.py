@@ -72,4 +72,14 @@ assert d["last_action"]["hold_cleared"] is False
 history_anchor = next(x for x in d["source_anchors"] if x["source"] == "GitHub commit-history search and inspected diffs")
 assert "not an exhaustive history" in history_anchor["scope_limit"]
 assert "hadith_corpus" in history_anchor["finding"]
+tracked = d["research_questions"]["tracked_seed_and_label_search"]
+assert tracked["current_main"] == d["preflight"]["latest_main_sha"]
+assert "No import manifest/source-key mapping" in tracked["finding"]
+assert "bounded" in tracked["limitation"]
+live = d["research_questions"]["live_readback_2026_12_13"]
+assert len(live["english_rows"]) == 3
+assert all(row["source_url"] == "774" and row["content_md5"] == "5593d647a3c023779db6fe6b778325e5" for row in live["english_rows"])
+assert live["surah108_accuracy_rows"] == 0
+assert d["last_action"]["kind"] == "tracked_seed_search_and_fresh_live_readback"
+assert d["last_action"]["production_rows_changed"] is False
 print("PASS: R09 source-key lineage unresolved; p606 passage omission bounded; baseline holds/no-live-write gates intact.")
