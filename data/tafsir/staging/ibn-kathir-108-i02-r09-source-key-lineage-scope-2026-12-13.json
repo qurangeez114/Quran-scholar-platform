@@ -67,6 +67,16 @@
       "finding": "Runs completed successfully; artifact collection returned zero artifacts for both.",
       "provenance_effect": "No original ingestion manifest or edition mapping recovered.",
       "limitations": "No provider-side, Supabase import history, or external archive was accessible through these run-artifact endpoints."
+    },
+    "supabase_catalog_recheck": {
+      "tables_examined": [
+        "public.sources",
+        "public.source_references",
+        "public.research_sources"
+      ],
+      "result": "The live catalog has a generic Ibn Kathir work record (sources.id=2) but no edition/publication/URL fields; no row mapping was returned for target entry IDs and neither sources.id nor source_references.id equals 774.",
+      "conclusion": "This narrows the live catalog route but does not identify the English ingestion source or edition.",
+      "select_only": true
     }
   },
   "source_anchors": [
@@ -163,6 +173,39 @@
         }
       ],
       "interpretation": "Both are source-coverage audit runs, not identified as source-ingestion jobs; neither exposes an artifact containing key-774 mapping. This narrows the tracked GitHub workflow route but does not establish that provider-side or archived import logs do not exist."
+    },
+    {
+      "source": "Supabase public.sources catalog, SELECT-only",
+      "query": "id=774",
+      "result_count": 0,
+      "interpretation": "The legacy field value 774 is not a matching public.sources primary key."
+    },
+    {
+      "source": "Supabase public.sources catalog, SELECT-only",
+      "query": "title/author match Ibn Kathir / تفسير القرآن العظيم",
+      "result": [
+        {
+          "id": 2,
+          "title": "Tafsir Ibn Kathir",
+          "author": "Ismail ibn Kathir",
+          "publication": null,
+          "source_type": "classical_tafsir",
+          "url": null
+        }
+      ],
+      "interpretation": "This is a generic author/work catalog record without publication or URL metadata; it does not identify the edition behind English key 774."
+    },
+    {
+      "source": "Supabase public.source_references catalog, SELECT-only",
+      "query": "id=774 or Ibn Kathir title/author",
+      "result_count": 0,
+      "interpretation": "No print-edition record was returned for the tested key or work-name query."
+    },
+    {
+      "source": "Supabase public.research_sources catalog, SELECT-only",
+      "query": "record_id in 11079–11081/48457–48459 or source_id=774; then source_id=2",
+      "result_count": 0,
+      "interpretation": "No scoped row-to-source mapping for the target tafsir entries or either candidate catalog key was returned."
     }
   ],
   "interpretation": {
