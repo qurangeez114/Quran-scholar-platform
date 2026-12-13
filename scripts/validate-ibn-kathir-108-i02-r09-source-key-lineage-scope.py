@@ -26,7 +26,7 @@ assert d["research_questions"]["answer"] == "unresolved"
 darussalam = d["research_questions"]["darussalam_volume10_candidate"]
 assert darussalam["mapping_to_774"] == "unresolved"
 assert "p. 606" in darussalam["toc_locator"]
-assert "not inspected" in darussalam["inspection_limit"]
+assert "any mapping to source key 774 remain unverified" in darussalam["inspection_limit"]
 public = d["research_questions"]["public_witness_comparison"]
 assert public["source_key_mapping"] == "unresolved"
 assert public["independence"].startswith("Quran.com and IslamBasics may share")
