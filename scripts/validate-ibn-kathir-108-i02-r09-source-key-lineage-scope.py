@@ -51,4 +51,14 @@ assert d["status"]["published"] is False
 assert d["status"]["ui_validated"] is False
 assert d["interpretation"]["authentication"] == "not assessed"
 assert "external or archived ingestion log" in d["research_questions"]["bounded_negative_result"]
-print("PASS: R09 key-lineage boundary preserved; baseline holds and no-live-write gates intact.")
+passage = d["research_questions"]["darussalam_volume10_passage_check"]
+assert passage["checked_at_pt"] == "2026-12-13"
+assert passage["relation_to_live_key_774"].startswith("A closer textual/page-locator candidate only")
+assert "maps numeric key 774" in passage["relation_to_live_key_774"]
+assert "p. 606" in passage["candidate_volume10_print_locator"]
+assert "identity is not established" in passage["passage_witness"]["observations"][2]
+assert any(x["source"].startswith("Digital Ibn Kathir Surah-108 chapter extract") for x in d["source_anchors"])
+assert d["last_action"]["production_sql_executed"] is False
+assert d["last_action"]["production_rows_changed"] is False
+assert d["last_action"]["hold_cleared"] is False
+print("PASS: R09 source-key lineage unresolved; p606 passage omission bounded; baseline holds/no-live-write gates intact.")
