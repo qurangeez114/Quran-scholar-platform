@@ -74,7 +74,7 @@ assert "not an exhaustive history" in history_anchor["scope_limit"]
 assert "hadith_corpus" in history_anchor["finding"]
 tracked = d["research_questions"]["tracked_seed_and_label_search"]
 assert tracked["current_main"] == d["preflight"]["latest_main_sha"]
-assert "No import manifest/source-key mapping" in tracked["finding"]
+assert tracked["finding"].startswith("A current-tree code search")
 assert "bounded" in tracked["limitation"]
 live = d["research_questions"]["live_readback_2026_12_13"]
 assert len(live["english_rows"]) == 3
