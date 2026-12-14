@@ -62,3 +62,9 @@ fn=d3["source_review"]["footnote_bibliography_check"]
 assert fn["locator"].startswith("displayed lines 4 and 8")
 assert "does not identify the referenced Tabari edition" in fn["boundary"]
 assert "12/717" in fn["observation"]
+
+d4=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+ed=d4["source_review"]["tabari_edition_candidate_check"]
+assert "cannot support" in ed["finding"]
+assert "al-Tawbah 9:111" in ed["finding"]
+assert "underlying Tabari edition remains unidentified" in ed["boundary"]
