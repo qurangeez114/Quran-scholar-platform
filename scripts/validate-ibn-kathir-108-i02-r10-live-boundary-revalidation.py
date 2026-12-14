@@ -68,3 +68,9 @@ ed=d4["source_review"]["tabari_edition_candidate_check"]
 assert "cannot support" in ed["finding"]
 assert "al-Tawbah 9:111" in ed["finding"]
 assert "underlying Tabari edition remains unidentified" in ed["boundary"]
+# 24-volume concordance exclusion
+d5=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+other=d5["source_review"]["tabari_edition_candidate_check"]["other_cataloged_sequence"]
+assert other["locator"].endswith("24 p.546.")
+assert "not 12/717" in other["finding"]
+assert "does not identify which edition" in other["boundary"]
