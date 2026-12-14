@@ -29,7 +29,12 @@ assert "no hadith authentication" in a["authentication_boundary"]
 live_check=d["source_review"]["live_row_route_presence_check"]
 assert live_check["row_id"] == 48457
 assert live_check["content_md5"] == "56aa011d81a20c7c3a557d76a6305007"
-assert all(v == 0 for v in live_check["observed_positions"].values())
+assert live_check["diacritic_normalized_positions"]["ibn_jarir"] > 0
+assert live_check["diacritic_normalized_positions"]["waqia"] > 0
+assert live_check["diacritic_normalized_positions"]["sufyan"] > 0
+assert live_check["diacritic_normalized_positions"]["israel"] > 0
+assert live_check["diacritic_normalized_positions"]["abu_ubayda"] > 0
+assert "false negative" in live_check["correction"]
 assert "superseded" in live_check["contrast"]
 assert d["bounded_action"]["holds_cleared"] == 0
 assert d["bounded_action"]["read_only_select_queries_executed"] is True
