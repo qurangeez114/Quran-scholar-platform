@@ -20,5 +20,10 @@ assert d["bounded_action"]["production_rows_changed"] is False
 assert d["approval_and_publication"]["published"] is False
 assert d["approval_and_publication"]["ui_validation"] == "not performed"
 assert "do not establish route authenticity" in d["source_review"]["voice_boundary"]
+w=d["source_review"]["first_edition_digital_witness"]
+assert w["locator"].startswith("page lines 49-50")
+assert "based on the Bulaq 1323 printing" in w["bibliographic_label"]
+assert "Separate digital witness" in w["relation_to_bulaq_1329_scan"]
+assert "does not locate or authenticate" in w["relation_to_bulaq_1329_scan"]
 assert "print behind live Arabic row" in d["source_review"]["edition_limit"]
 print("PASS: R10 source/live boundary retained; 74 claims, 48 holds, no live writes.")
