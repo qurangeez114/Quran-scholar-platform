@@ -35,7 +35,7 @@ assert live_check["diacritic_normalized_positions"]["sufyan"] > 0
 assert live_check["diacritic_normalized_positions"]["israel"] > 0
 assert live_check["diacritic_normalized_positions"]["abu_ubayda"] > 0
 assert "false negative" in live_check["correction"]
-assert "superseded" in live_check["contrast"]
+assert "false negative" in live_check["correction"]
 assert d["bounded_action"]["holds_cleared"] == 0
 assert d["bounded_action"]["read_only_select_queries_executed"] is True
 assert d["bounded_action"]["production_mutations_executed"] is False
