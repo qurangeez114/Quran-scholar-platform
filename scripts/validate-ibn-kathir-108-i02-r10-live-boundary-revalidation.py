@@ -19,6 +19,6 @@ assert d["bounded_action"]["holds_cleared"] == 0
 assert d["bounded_action"]["production_rows_changed"] is False
 assert d["approval_and_publication"]["published"] is False
 assert d["approval_and_publication"]["ui_validation"] == "not performed"
-assert "does not establish route authenticity" in d["source_review"]["voice_boundary"]
+assert "do not establish route authenticity" in d["source_review"]["voice_boundary"]
 assert "print behind live Arabic row" in d["source_review"]["edition_limit"]
 print("PASS: R10 source/live boundary retained; 74 claims, 48 holds, no live writes.")
