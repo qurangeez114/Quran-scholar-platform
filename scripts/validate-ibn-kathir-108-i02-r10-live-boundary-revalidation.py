@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the 2026-12-13 PT R10 scan/live boundary checkpoint."""
+"""Validate the R10 scan/live boundary checkpoint after Columbia ACO inspection."""
 import json, sys
 from pathlib import Path
 
@@ -10,6 +10,7 @@ assert p["latest_main"] == "09fe27a535fa38fa407bfaf46a72fdaaa9ade39e"
 assert (p["total_source_claims"],p["chapter_active_holds"],p["chapter_resolved_holds"]) == (74,48,0)
 assert (p["ibn_kathir_active_holds"],p["ibn_kathir_resolved_holds"]) == (8,0)
 assert p["pr540_state"] == "open" and p["pr540_draft"] is True and p["pr540_merged"] is False
+assert p["pr540_head_sha"] and p["pr540_base_sha"]
 assert p["pr470"]["state"] == "closed" and p["pr470"]["merged"] is True and p["pr470"]["correction_applied"] is False
 assert p["blocker_matrix_sha"] == "c867554bad096b2c3c66cd4d55266ef58929f42d"
 assert p["closure_readiness_final_sha"] == "a11c785d921c8f34b96fc8d4403a05d316800165"
@@ -21,6 +22,7 @@ assert d["live_read_only"]["tafsir_accuracy_analysis_sura108_rows"] == 0
 a=d["source_review"]["columbia_aco_scan"]
 assert a["catalog_item_id"] == "columbia_aco003629"
 assert (a["scan_image_sequence"],a["printed_page"]) == (855,207)
+assert a["visual_page_heading"] == "تفسير سورة الكوثر"
 assert "1323-1329" in a["cataloged_publication_range"]
 assert "specific printing year" in a["edition_boundary"]
 assert "no hadith authentication" in a["authentication_boundary"]
