@@ -25,5 +25,9 @@ assert w["locator"].startswith("page lines 49-50")
 assert "based on the Bulaq 1323 printing" in w["bibliographic_label"]
 assert "Separate digital witness" in w["relation_to_bulaq_1329_scan"]
 assert "does not locate or authenticate" in w["relation_to_bulaq_1329_scan"]
+a=d["source_review"]["bulaq_1329_scan_access_attempt"]
+assert "239-page PDF" in a["metadata_observation"]
+assert "No printed page assigned" in a["locator_decision"]
+assert "screenshot viewer" in a["outcome"]
 assert "print behind live Arabic row" in d["source_review"]["edition_limit"]
 print("PASS: R10 source/live boundary retained; 74 claims, 48 holds, no live writes.")
