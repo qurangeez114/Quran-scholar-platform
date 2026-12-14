@@ -46,3 +46,12 @@ assert d["approval_and_publication"]["published"] is False
 assert d["approval_and_publication"]["ui_validation"] == "not performed"
 assert any("Bulaq 1329 scan" in x for x in d["unresolved"])
 print("PASS: Columbia ACO p.207 scan locator recorded; live lineage unresolved; 74 claims/48 holds retained; no live writes.")
+
+
+# Cross-witness boundary and provenance remain separate assertions.
+d2=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+cmp=d2["source_review"]["comparison_result"]
+assert cmp["live_row_id"] == 48457
+assert cmp["live_row_md5"] == "56aa011d81a20c7c3a557d76a6305007"
+assert "After diacritic removal" in cmp["result"]
+assert "source_url NULL" in " ".join(cmp["not_established"])
