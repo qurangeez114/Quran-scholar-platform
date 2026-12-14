@@ -39,7 +39,7 @@ def validate_new(d):
     common(d)
     assert d["status"] == "staged_scan_visual_check_disconfirms_candidate_locator"
     assert d["preflight"]["matrix_blob"] == "c867554bad096b2c3c66cd4d55266ef58929f42d"
-    assert d["preflight"]["closure_readiness_blob"] == "a11c785d921c8f34b96fc8d4403a05d316800165"
+    assert d["preflight"]["closure_readiness_blob"] == "cbc3e6bd60c552de630fc872e94d02bb84d42373"
     scan=d["scan_visual_check"]
     assert [(x["pdf_page"],x["printed_page"]) for x in scan["observations"]] == [(184,181),(185,182)]
     assert all("al-Qāriʿah" in x["visible_text"] for x in scan["observations"])
