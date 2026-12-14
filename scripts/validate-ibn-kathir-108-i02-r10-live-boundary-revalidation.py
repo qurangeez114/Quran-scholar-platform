@@ -55,3 +55,10 @@ assert cmp["live_row_id"] == 48457
 assert cmp["live_row_md5"] == "56aa011d81a20c7c3a557d76a6305007"
 assert "After diacritic removal" in cmp["result"]
 assert "source_url NULL" in " ".join(cmp["not_established"])
+
+
+d3=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+fn=d3["source_review"]["footnote_bibliography_check"]
+assert fn["locator"].startswith("displayed lines 4 and 8")
+assert "does not identify the referenced Tabari edition" in fn["boundary"]
+assert "12/717" in fn["observation"]
