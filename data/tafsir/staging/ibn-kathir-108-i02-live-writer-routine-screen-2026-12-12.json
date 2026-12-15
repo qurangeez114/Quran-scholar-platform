@@ -1,0 +1,140 @@
+{
+  "schema_version": "quranhikma-ibn-kathir-108-live-writer-routine-screen-v1",
+  "checkpoint_id": "ibn-kathir-108-i02-live-routine-writer-screen-2026-12-12",
+  "date_pt": "2026-12-12",
+  "timezone": "America/Los_Angeles",
+  "as_of_utc": "2026-12-13T02:59:28Z",
+  "scope": "QuranHikma Tafsir only; separate from Global Equb",
+  "repository": {
+    "full_name": "qurangeez114/Quran-scholar-platform",
+    "main_sha": "09fe27a535fa38fa407bfaf46a72fdaaa9ade39e",
+    "draft_pr": 540,
+    "branch": "research/tafsir-108-ibn-kathir-i02-r10-tabari-edition-scope-20261209"
+  },
+  "baseline": {
+    "matrix_blob": "c867554bad096b2c3c66cd4d55266ef58929f42d",
+    "claims": 74,
+    "active_holds": 48,
+    "readiness_blob": "a11c785d921c8f34b96fc8d4403a05d316800165",
+    "ibn_kathir_active_holds": 8,
+    "ibn_kathir_resolved_holds": 0
+  },
+  "target": {
+    "claim_id": "108-I02",
+    "route_id": "108-I02-R10",
+    "row_id": 48457,
+    "sura": 108,
+    "aya": 1
+  },
+  "live_readonly": {
+    "project_id": "ylosytbxpzxzwfzjpaej",
+    "row_48457": {
+      "scholar_key": "ibn_kathir",
+      "language": "ar",
+      "source_url": null,
+      "fetched_at": "2026-06-04T19:56:28.898801Z",
+      "content_md5": "56aa011d81a20c7c3a557d76a6305007",
+      "content_norm_md5": "5c53616f27d97edf50da747070ad3bf2"
+    },
+    "row_38030": {
+      "scholar_key": "qurtubi",
+      "language": "en",
+      "source_url": "671",
+      "content_md5": "a2ed72b9348cbf3c4fbcfff5e7567bb7"
+    },
+    "sura108_accuracy_analysis_rows": 0,
+    "writes": 0
+  },
+  "database_write_path_screen": {
+    "table": "public.tafsir_entries",
+    "trigger": {
+      "name": "trg_tafsir_entries_fts_en",
+      "events": [
+        "BEFORE INSERT",
+        "BEFORE UPDATE"
+      ],
+      "function": "public.qh_tafsir_fts_en_trg()",
+      "effect": "Sets fts_en for English rows and content_norm for Arabic/Tigrinya rows; does not set source_url or identify the insert actor."
+    },
+    "source_ingest_routine": {
+      "signature": "public.seed_ibn_kathir_arabic(start_sura integer, end_sura integer)",
+      "language": "plpgsql",
+      "source_url_template": "https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/ar-tafsir-ibn-kathir/{sura}/{aya}.json",
+      "input_field": "JSON text field",
+      "transformations": [
+        "remove [[...]] markup",
+        "collapse 3+ newline sequences to 2"
+      ],
+      "insert_columns": [
+        "sura",
+        "aya",
+        "scholar_key",
+        "scholar_name",
+        "tradition",
+        "language",
+        "content",
+        "source_name"
+      ],
+      "omitted_columns": [
+        "source_url",
+        "fetched_at"
+      ],
+      "conflict_behavior": "ON CONFLICT DO NOTHING",
+      "implication": "If invoked for sura 108 while the row was absent, this is a plausible route that would insert without source_url and allow fetched_at default. The live null source_url and timestamp correlate with that shape but do not prove invocation or exclude later external/manual writes."
+    },
+    "other_matching_routines": [
+      "public.analyze_tafsir_verse(integer,integer) references tafsir_entries and writes tafsir_accuracy_analysis, not tafsir_entries"
+    ],
+    "evidence_boundary": "Catalog definitions show current routine/trigger behavior only; no execution history or caller identity was available in this SELECT-only screen."
+  },
+  "prior_screen": {
+    "tracked_main_migrations": 44,
+    "matching_tafsir_table_references": 0,
+    "available_postgres_log_window_hours": 24,
+    "log_rowid_events": 5,
+    "all_log_commands": "SELECT"
+  },
+  "source_anchors": [
+    {
+      "label": "Supabase catalog routine",
+      "reference": "pg_get_functiondef(public.seed_ibn_kathir_arabic(integer,integer))"
+    },
+    {
+      "label": "Supabase catalog trigger",
+      "reference": "information_schema.triggers and pg_get_functiondef(public.qh_tafsir_fts_en_trg())"
+    },
+    {
+      "label": "latest blocker matrix",
+      "url": "https://github.com/qurangeez114/Quran-scholar-platform/blob/09fe27a535fa38fa407bfaf46a72fdaaa9ade39e/data/tafsir/staging/surah-108-chapter-closure-blocker-matrix-2026-11-11.json"
+    },
+    {
+      "label": "six-scholar readiness",
+      "url": "https://github.com/qurangeez114/Quran-scholar-platform/blob/09fe27a535fa38fa407bfaf46a72fdaaa9ade39e/data/tafsir/staging/surah-108-six-scholar-closure-readiness-final-2026-11-11.json"
+    },
+    {
+      "label": "PR #470",
+      "url": "https://github.com/qurangeez114/Quran-scholar-platform/pull/470"
+    }
+  ],
+  "actions": [
+    "Refreshed current main, open Tafsir PRs, PR #470 and #540 status, dated blocker/readiness files, stage checkpoint, and live read-only row/count.",
+    "Inspected public triggers on tafsir_entries and stored routines whose definitions reference the table; found one candidate Ibn Kathir seeder and a computed-field trigger.",
+    "Fetched the seeder and trigger definitions; did not invoke either function or run any write statement."
+  ],
+  "status": {
+    "staged": true,
+    "independent_review": "pending",
+    "scholarly_approval": "pending",
+    "published": false,
+    "ui_validated": false,
+    "live_change": false
+  },
+  "unresolved_holds": [
+    "108-I02 exact source/version provenance",
+    "whether seed_ibn_kathir_arabic was invoked for sura 108",
+    "writer identity for row 48457",
+    "possible post-insert mutation",
+    "historical audit outside the available log query window"
+  ],
+  "next_bounded_step": "Check migration history/versioning and any authorized retained execution/audit logs for the live seed routine around 2026-06-04; preserve the provenance hold unless a row-specific execution record is found and independently reviewed."
+}
