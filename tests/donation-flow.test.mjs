@@ -50,12 +50,14 @@ test('home menu links to the Support page and counts as a donate click',()=>{
  assert.match(html,/<a href="support\.html" data-qh-money="donate"[^>]*>Support<\/a>/);
 });
 
-test('phones get a pinned Donate tab in the bottom nav instead of a floating pill',()=>{
+test('Donate is a pinned tab in the bottom nav at every width instead of a floating pill',()=>{
  const chrome=read('site-chrome.js');
  assert.doesNotThrow(()=>new Function(chrome));
  assert.match(chrome,/bnav-donate[^']*' \+ \(file\(\) === 'support\.html'/);
  assert.match(chrome,/href="\/support\.html" data-qh-money="donate"/);
  assert.match(chrome,/\.bnav-donate\{position:sticky!important;right:0!important/);
- assert.match(chrome,/min-width:769px\)\{#bottom-nav \.bnav-donate\{display:none/);
+ assert.doesNotMatch(chrome,/min-width:769px\)\{#bottom-nav \.bnav-donate\{display:none/,'desktop keeps the tab');
+ assert.match(chrome,/body:has\(#bottom-nav \.bnav-donate\) #quranhikma-global-donate/,'no floating pill on any width when the tab exists');
+ assert.doesNotMatch(read('donate-global.js'),/position:fixed/,'fallback link sits in the page, not over it');
  assert.match(read('mobile-floating-layout.js'),/body:has\(#bottom-nav \.bnav-donate\) #quranhikma-global-donate \{ display: none/);
 });

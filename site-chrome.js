@@ -118,7 +118,9 @@
         '@media(min-width:900px){#bottom-nav .bnav-btn{flex-basis:56px!important;min-width:56px!important;max-width:56px!important;width:56px!important}}' +
         '#bottom-nav .bnav-donate{position:sticky!important;right:0!important;margin-left:auto!important;z-index:1!important;background:#7d5f14!important;color:#fff!important;border-right:0!important;box-shadow:-3px 0 8px rgba(0,0,0,.14)!important}' +
         '#bottom-nav .bnav-donate.active{background:#5e470f!important;color:#fff!important}' +
-        '@media(min-width:769px){#bottom-nav .bnav-donate{display:none!important}}';
+        '#bottom-nav .bnav-tool{cursor:pointer!important;font-family:Arial,sans-serif!important}' +
+        // Floating controls now live in this bar, so none sit over the page.
+        'body:has(#bottom-nav .bnav-donate) #quranhikma-global-donate,body.qh-nav-history #qhist-btn,body.qh-nav-history #fab-menu{display:none!important}';
       document.head.appendChild(st);
     }
     var existing = document.getElementById('bottom-nav');
@@ -132,16 +134,45 @@
     }
   }
 
+  // Bottom-menu item for site-wide tools (History, Account), placed just before
+  // Donate so it never floats over the page.
+  function navTool(id, icon, text, label) {
+    var nav = document.getElementById('bottom-nav');
+    if (!nav) return null;
+    var el = document.createElement(id === 'qh-account-btn' ? 'a' : 'button');
+    if (el.tagName === 'BUTTON') el.type = 'button';
+    el.id = id;
+    el.className = 'bnav-btn bnav-tool';
+    el.setAttribute('aria-label', label);
+    el.innerHTML = '<span class="bni">' + icon + '</span><span class="bnav-tool-text"></span>';
+    el.querySelector('.bnav-tool-text').textContent = text;
+    var donate = nav.querySelector('.bnav-donate');
+    nav.insertBefore(el, donate || null);
+    return el;
+  }
+
   function addClock() {
-    if (document.querySelector('[onclick*="qhikmaOpenModal"], #qhist-badge, #qh-clock-btn')) return;
-    var b = document.createElement('button');
-    b.id = 'qh-clock-btn'; b.type = 'button'; b.title = 'Activity History'; b.textContent = '🕐';
-    b.setAttribute('aria-label', 'Activity History');
-    b.style.cssText = 'background:none;border:1px solid #E8C97B;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:18px;color:#C9A84C;display:flex;align-items:center;justify-content:center;flex-shrink:0;';
-    b.onclick = function () { if (window.qhikmaOpenModal) window.qhikmaOpenModal(); };
+    if (document.querySelector('#qh-clock-btn, [onclick*="qhikmaOpenModal"], [onclick*="toggleHistory"]')) return;
     var h = document.querySelector('header');
-    if (h) { h.appendChild(b); }
-    else { b.style.cssText += 'position:fixed;top:10px;right:10px;z-index:9998;background:#FDFAF4;'; document.body.appendChild(b); }
+    // Pages with their own history drawer (#qhist-btn) used a floating circle; the
+    // drawer now opens from the bottom menu instead.
+    if (h && !document.getElementById('qhist-btn')) {
+      var b = document.createElement('button');
+      b.id = 'qh-clock-btn'; b.type = 'button'; b.title = 'Activity History'; b.textContent = '🕐';
+      b.setAttribute('aria-label', 'Activity History');
+      b.style.cssText = 'background:none;border:1px solid #E8C97B;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:18px;color:#C9A84C;display:flex;align-items:center;justify-content:center;flex-shrink:0;';
+      b.onclick = function () { if (window.qhikmaOpenModal) window.qhikmaOpenModal(); };
+      h.appendChild(b);
+      return;
+    }
+    var t = navTool('qh-clock-btn', '🕐', 'History', 'Activity History');
+    if (!t) return;
+    document.body.classList.add('qh-nav-history');
+    t.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (document.getElementById('qhist-drawer') && typeof window.qnavToggleHist === 'function') window.qnavToggleHist();
+      else if (window.qhikmaOpenModal) window.qhikmaOpenModal();
+    });
   }
 
   // Accessibility: skip link to the main landmark and a visible keyboard focus ring.
@@ -162,23 +193,30 @@
 
   function addAccount() {
     if (document.getElementById('qh-account-btn')) return;
-    var a = document.createElement('a');
-    a.id = 'qh-account-btn'; a.href = '/account.html'; a.title = 'Log in / My account';
-    a.textContent = '👤';
+    var h = document.querySelector('header');
+    var a;
+    if (h) {
+      a = document.createElement('a');
+      a.id = 'qh-account-btn'; a.textContent = '👤';
+      a.style.cssText = 'text-decoration:none;border:1px solid #E8C97B;border-radius:50%;width:36px;height:36px;font-size:18px;color:#C9A84C;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:none;';
+      h.appendChild(a);
+    } else {
+      a = navTool('qh-account-btn', '👤', 'Log in', 'Log in or open your account');
+      if (!a) return;
+    }
+    a.href = '/account.html';
     // Signed-in visitors see "My account", not a login prompt next to "Log out".
     function label() {
       var signedIn = false;
       try { var raw = localStorage.getItem('sb-ylosytbxpzxzwfzjpaej-auth-token'); var t = raw && JSON.parse(raw); signedIn = !!(t && t.access_token && (!t.expires_at || t.expires_at * 1000 > Date.now() || t.refresh_token)); } catch (e) {}
       a.title = signedIn ? 'My account' : 'Log in / My account';
       a.setAttribute('aria-label', signedIn ? 'Open my account' : 'Log in or open your account');
+      var txt = a.querySelector('.bnav-tool-text');
+      if (txt) txt.textContent = signedIn ? 'Account' : 'Log in';
     }
     label();
     window.addEventListener('storage', function (e) { if (!e.key || e.key.indexOf('auth-token') !== -1) label(); });
     setInterval(label, 5000);
-    a.style.cssText = 'text-decoration:none;border:1px solid #E8C97B;border-radius:50%;width:36px;height:36px;font-size:18px;color:#C9A84C;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:none;';
-    var h = document.querySelector('header');
-    if (h) { h.appendChild(a); }
-    else { a.style.cssText += 'position:fixed;top:10px;right:56px;z-index:9998;background:#FDFAF4;'; var nv = document.createElement('nav'); nv.setAttribute('aria-label', 'Account'); nv.appendChild(a); document.body.appendChild(nv); }
   }
 
   function addSchoolNav() {
