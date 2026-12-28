@@ -36,13 +36,36 @@ test('Quiz builder saves answers, explanations, and 90% pass threshold',()=>{
  assert.match(p,/\.from\('qh_quizzes'\)\.update/);
  assert.match(p,/\.from\('qh_quizzes'\)\.insert/);
 });
-test('Student must finish final reworded check before graded save',()=>{
+test('Student must finish final reworded check before graded save',async()=>{
  const p=html('lesson.html');
- const part=p.slice(p.indexOf("quizStage === 'practice' && hasReworded"));
- // The final stage is entered with newQuizAttempt('final') (fresh shuffle) since the quiz-shuffle change.
- const finalAt=Math.max(part.indexOf("quizStage='final'"),part.indexOf("newQuizAttempt('final')"));
- assert.ok(finalAt>0);
- assert.ok(finalAt<part.indexOf("await submitQuiz("));
+ // The grading endpoint now receives a save flag; the old submitQuiz call no longer exists.
+ // Exercise the actual save decision and RPC payload for all stage/preview combinations.
+ const rule=p.match(/const saveAttempt = ([^;]+);/)?.[1];
+ assert.ok(rule,'Expected server grading save decision');
+ const decide=vm.runInNewContext('(preview,quizStage,hasReworded)=>('+rule+')');
+ const begin=p.indexOf('async function gradeOnServer('),end=p.indexOf('function applyServerAnswers',begin);
+ assert.ok(begin>=0&&end>begin);
+ const calls=[];
+ const grade=vm.runInNewContext(p.slice(begin,end)+';gradeOnServer;',{
+   supabase:{rpc:async(name,args)=>{calls.push({name,args});return {data:{score:90}};}}
+ });
+ for(const [preview,stage,variants,expected] of [
+   [false,'practice',true,false],[false,'final',true,true],[false,'practice',false,true],
+   [true,'practice',true,false],[true,'final',true,false],[true,'practice',false,false]
+ ]){
+   assert.equal(decide(preview,stage,variants),expected);
+   await grade('quiz1',['A'],stage,decide(preview,stage,variants));
+   const {name,args}=calls.at(-1);
+   assert.equal(name,'qh_grade_quiz');
+   assert.equal(args.p_save,expected);
+   assert.equal(args.p_stage,stage==='final'?'final':'original');
+ }
+ const callAt=p.indexOf('await gradeOnServer(currentQuiz.id, answersOriginal, quizStage, saveAttempt)');
+ const practiceAt=p.indexOf("if (quizStage === 'practice' && hasReworded)",callAt);
+ const finalAt=p.indexOf("newQuizAttempt('final')",practiceAt);
+ const returnAt=p.indexOf('return;',finalAt);
+ const progressAt=p.indexOf('await updateStudentProgress(',callAt);
+ assert.ok(callAt>=0&&practiceAt>callAt&&finalAt>practiceAt&&returnAt>finalAt&&progressAt>returnAt,'Practice returns before saving lesson progress');
  assert.match(p,/passed \|\| Boolean\(existing\?\.completed\)/);
 });
 test('YouTube playback is tracked separately from earned completion',()=>{
