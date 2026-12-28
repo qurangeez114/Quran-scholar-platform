@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dawah Training teaching draft · QuranHikma</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#f3f6f8;color:#173446}main{max-width:830px;margin:auto;padding:24px 18px 48px}a{color:#176d69}h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.25}h2{font-size:1.2rem}section{background:white;border:1px solid #dce4e7;border-radius:12px;padding:20px;margin:18px 0}li{margin:8px 0}button{border:0;border-radius:7px;padding:12px 18px;font:inherit;font-weight:650;background:#176d69;color:white;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,a:focus-visible{outline:3px solid #b98325;outline-offset:3px}progress{width:100%;accent-color:#176d69}#status{overflow-wrap:anywhere}#review{display:block;margin-top:12px}[hidden]{display:none!important}
+</style>
+<script src="/site-chrome.js" defer></script>
+</head>
+<body>
+<main>
+<a href="/admin/courses.html">← Manage Courses</a>
+<h1>Critical Study of Dawah Training</h1>
+<p>Unit 1: Foundations · Instructor teaching draft</p>
+<p id="status" role="status" aria-live="polite">Checking instructor access…</p>
+<section id="pack" hidden>
+<h2>Teaching unit</h2>
+<p>Independent teaching notes based on PDF pages 3–6 of Bilal Philips' <em>Dawah Training</em> (Australian Islamic Library copy). Students need an authorized copy of the reading. The book itself is not included.</p>
+<h2>Learning outcomes</h2>
+<ul id="outcomes"></ul>
+<h2>Lessons</h2>
+<ol id="lessons"></ol>
+<p>The self-check is ungraded. Use the private Quiz Builder to prepare any scored assessment; ask an administrator to finish the syllabus and review sources before publishing.</p>
+<button type="button" id="install" disabled>Import as my private draft</button>
+<p>Only your own matching, unchanged private draft can be resumed. Do not run the import on multiple devices at once. Existing edited or published courses will not be overwritten.</p>
+<progress id="progress" max="5" value="0" hidden aria-label="Lessons imported"></progress>
+<a id="review" hidden>Open your draft in Lesson Manager</a>
+</section>
+</main>
+<script type="module">
+import {supabase} from '../accounts/client.js';
+import {requireTeachingAccess} from '../accounts/lms-access.js';
+import * as api from '../courses-api.js';
+import {DAWAH_PACK,installDawahDraft} from '../accounts/dawah-study-pack.js';
+
+const $=id=>document.getElementById(id);
+const setStatus=message=>{$('status').textContent=message;};
+function list(id,items){for(const value of items){const li=document.createElement('li');li.textContent=value;$(id).append(li);}}
+async function instructor(){
+  await requireTeachingAccess();
+  const {data,error}=await supabase.auth.getUser();
+  if(error||!data?.user?.id)throw Error('Unable to verify instructor account.');
+  return data.user.id;
+}
+let importing=false;
+async function run(){
+  if(importing)return;
+  importing=true;$('install').disabled=true;$('review').hidden=true;$('progress').hidden=false;$('progress').value=0;
+  setStatus('Checking your private drafts…');
+  try{
+    const actor=await instructor();
+    const install=()=>installDawahDraft(api,actor,(done,total,courseId)=>{
+      $('progress').max=total;$('progress').value=done;
+      $('review').href='/admin/lesson-manager.html?course='+encodeURIComponent(courseId);
+      $('review').hidden=false;
+      setStatus('Prepared '+done+' of '+total+' lessons.');
+    });
+    const result=navigator.locks
+      ? await navigator.locks.request('qh-dawah-unit1-'+actor,install)
+      : await install();
+    $('review').href='/admin/lesson-manager.html?course='+encodeURIComponent(result.courseId);
+    $('review').hidden=false;
+    setStatus(result.total+' lessons ready in your private draft. Review the content and complete the syllabus before publishing.');
+  }catch(error){
+    setStatus('Import stopped: '+(error?.message||'Please retry')+' Existing work was not overwritten. Check Manage Courses before retrying.');
+  }finally{importing=false;$('install').disabled=false;}
+}
+try{
+  await instructor();
+  list('outcomes',DAWAH_PACK.outcomes);
+  list('lessons',DAWAH_PACK.lessons.map(l=>l.title.replace(/^\d+\. /,'')));
+  $('pack').hidden=false;$('install').disabled=false;
+  $('install').addEventListener('click',run);
+  setStatus('Ready to import. Nothing is published automatically.');
+}catch(error){setStatus(error?.message||'Instructor sign-in required.');}
+</script>
+</body>
+</html>
