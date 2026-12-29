@@ -1,0 +1,26 @@
+"""REST entries, analysis, Ibn Kathir p497 and Muslim 400a Arabic (vocalized)."""
+import json, sys, re, hashlib
+from pathlib import Path
+d=json.loads((Path(__file__).resolve().parents[1]/'data/tafsir/staging/108-mosque-2026-12-29.json').read_text())
+rows,analysis=[json.loads(Path(f).read_text()) for f in sys.argv[1:3]]
+r={x['id']:x['content'] for x in rows}
+assert len(rows)==len(r)==27 and analysis==[]
+v=d['live']
+for key,h in {**v['qurtubi_control_hashes'],48457:v['arabic_md5'],5261:v['tabari_md5'],11079:v['ibn_kathir_content_md5_each']}.items():
+    assert hashlib.md5(r[int(key)].encode()).hexdigest()==h
+k,t=[re.sub('[ً-ْ]','',r[i]) for i in (48457,5261)]
+w=d['sources'][0]
+a,m=[' '.join(re.sub('[ً-ْ]','',Path(p).read_text()).split()) for p in sys.argv[3:5]]
+e=re.sub('[ً-ْ]','',r[11079])
+o=d['opening']
+for s in (a,k):
+    left,right=s.split(w['transition'],1)
+    assert 'أغفى' in left and 'في المسجد' not in left
+    frame=right.split('أنزلت',1)[0]
+    assert o['quoted'] in frame and 'ذات يوم' not in frame
+assert m.index('علي بن حجر السعدي') < m.index('أبو بكر بن أبي شيبة') < m.index('واللفظ له') < m.index(o['base']) < m.index(o['addition'])
+assert 'في المسجد' not in m.split('زاد ابن حجر')[0]
+prefix=e.split(o['englishRow'])[0]
+assert prefix.endswith('the Most Merciful.\n«') and not re.search('mosque|مسجد|أغفى',prefix,re.I)
+assert all(str(x['source_url'])=='671' for x in rows if x['id'] in (13239,38030))
+print('PASS')
